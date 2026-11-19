@@ -59,39 +59,7 @@ history = [
     {"role": "system", "content": system_prompt,
     }]
 
-<<<<<<< HEAD
-async def ask_llm(user_text):
-
-    history.append({
-        "role": "user",
-        "content": user_text
-    })
-
-    response = await client.chat(
-        model=MODEL,
-        messages=history,
-        format=GameResponse.model_json_schema(),
-        stream=False,
-        options={
-            "temperature": 0.2
-        }
-    )
-
-    # Parse and validate the JSON response
-    result = GameResponse.model_validate_json(
-        response.message.content
-    )
-
-    # Store the complete JSON response in conversation history
-    history.append({
-        "role": "assistant",
-        "content": result.model_dump_json()
-    })
-
-    return result
-=======
 import json
->>>>>>> 1c40ee060f99d5f5dd085dd8b39bf79293d963ca
 
 async def ask_llm(user_text):
 
@@ -487,32 +455,51 @@ async def game():
             if "goodbye" in heard.lower():
                 await speak("Goodbye!")
                 break
-<<<<<<< HEAD
+
             result = await ask_llm(heard)
             
             print("\n--- GAME STATE ---")
             print(result.model_dump_json(indent=2))
 
             print("\nFurhat says:", result.content)
+            params = {
+                        "BROW_UP_LEFT": 0.8,
+                        "BROW_UP_RIGHT": 0.8,
+                        "SMILE_OPEN": 0.5,
+                        "LOOK_LEFT": 0.3
+                    }
+            await furhat.request_face_params(params)
 
             await speak(result.content)
+            # await asyncio.sleep(2)
+            await furhat.request_face_reset()
 
             if result.game_over:
                 await speak("That was fun! Thanks for playing.")
                 break
-=======
-            async for sentence in ask_llm(heard):
-                print("Saying:", sentence)
-                await express_confidence()     # starts the gesture, speech runs alongside
-                await speak(sentence)
->>>>>>> 1c40ee060f99d5f5dd085dd8b39bf79293d963ca
+
+            # async for sentence in ask_llm(heard):
+            #     print("Saying:", sentence)
+            #     # await express_confidence()     # starts the gesture, speech runs alongside
+                
+            #     await speak(sentence)
+            #     params = {
+            #                 "BROW_UP_LEFT": 0.8,
+            #                 "BROW_UP_RIGHT": 0.8,
+            #                 "SMILE_OPEN": 0.5,
+            #                 "LOOK_LEFT": 0.3
+            #             }
+            #     await furhat.request_face_params(params)
+
+            #     await asyncio.sleep(2)
+            #     await furhat.request_face_reset()
     finally:
         try:
             await furhat.request_listen_stop()
         except Exception:
             pass
         await furhat.disconnect()
-
+#correct
 
 async def main():
     global ui
