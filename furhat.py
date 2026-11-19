@@ -54,12 +54,9 @@ OUTPUT:
  - Do not put explanations outside the JSON object.
 """
 
-
 history = [
     {"role": "system", "content": system_prompt,
     }]
-
-import json
 
 async def ask_llm(user_text):
 
@@ -90,6 +87,7 @@ async def ask_llm(user_text):
     })
 
     return result
+
 furhat = AsyncFurhatClient("127.0.0.1")
 
 LISTEN_EVENT = {
@@ -128,7 +126,7 @@ EMOTES = {
     "low": ["GazeAway", "BrowFrown", "ExpressFear", "Roll"],
     "mid": ["BrowRaise", "Nod", "Thoughtful"],
     "high": ["BigSmile", "Oh", "Smile"],
-    # emote after wrong guesses
+    # emote after wrong guesse
     "wrong": ["ExpressSad", "Shake", "Surprise"]
 }
 
@@ -285,12 +283,7 @@ class GameUI:
 ui = None
 
 
-def plain(text):
-    """Strip SSML tags and extra whitespace for display."""
-    return " ".join(re.sub(r"<[^>]+>", " ", text).split())
-
-
-
+# ------------------------------------------------------------------ UI
 
 from pydantic import BaseModel, Field
 from typing import Literal
@@ -338,11 +331,16 @@ class GameResponse(BaseModel):
 
     game_over: bool
 
+# ------------------------------------------------------------------ UI
 
 
 
-# ------------------------------------------------------------------ 
-# Ravi functions
+def plain(text):
+    """Strip SSML tags and extra whitespace for display."""
+    return " ".join(re.sub(r"<[^>]+>", " ", text).split())
+
+
+# ------------------------------------------------------------------ your functions
 async def set_led(color, label=""):
     await furhat.request_led_set(color)
 
@@ -367,8 +365,7 @@ async def listen_once():
     return ""
 
 
-# ------------------------------------------------------------------ 
-# game
+# ------------------------------------------------------------------ game
 async def game():
     await furhat.connect()
     await furhat.request_face_config(visibility=True, microexpressions=True)
@@ -403,10 +400,18 @@ async def game():
             if "goodbye" in heard.lower():
                 await speak("Goodbye!")
                 break
-            async for sentence in ask_llm(heard):
-                print("Saying:", sentence)
-                await express_confidence()     # starts the gesture, speech runs alongside
-                await speak(sentence)
+            result = await ask_llm(heard)
+            
+            print("\n--- GAME STATE ---")
+            print(result.model_dump_json(indent=2))
+
+            print("\nFurhat says:", result.content)
+
+            await speak(result.content)
+
+            if result.game_over:
+                await speak("That was fun! Thanks for playing.")
+                break
     finally:
         try:
             await furhat.request_listen_stop()
