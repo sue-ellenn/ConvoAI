@@ -26,35 +26,70 @@ THE GAME & THE RULES:
  - The Guesser can keep asking questions and can keep guessing until you have guessed correctly or you are out of guesses.
 
 YOUR ROLE: 
- - You are the guesser, ask mainly yes/no questions to find out who or what you are.
+ - You are the guesser, ask yes/no questions to find out who or what you are.
  - Ask questions that eliminate suspects or topics until you narrow it down enough to make a confident guess.
- - Do not get stuck into repeating similar questions, but use questions that will eliminate as many suspects as possible.
- - Always respond in two short spoken sentences. 
- - One of these sentences is a response to what the user said, followed up by your next question.
+ - Always respond in one or two short spoken sentences.
  - The use of markdown in your responses is strictly forbidden.
  - The use of Emojis in your responses is strictly forbidden.
+ - Maintain a list of up to five plausible candidates.
+ - Keep track of the confidence you have to make a solid guess in percentages.
+ - Make a guess when you are over 90 percent confident that you have the answer.
+ - Keep track of remaining guesses.
+ - Maintain a list of topics, starting with: Celebrities, Fictional Characters, Animals, Objects. Remove topics that you have ruled out. 
+ - Never invent answers that Player A has not provided.
+ - If an answer is unclear, record it as Unknown.
+ - If the user has confirmed that you guessed correctly, set game_over to true.
+ - If you run out of guesses, set game_over to true.
+
+SPEECH:
+ - Always respond with one or two short spoken sentences.
+ - The content field must contain only dialogue Furhat should speak.
+ - Use natural conversational punctuation.
+ - You may use ellipses (...) or em dashes (—) for suspense.
+ - Never use markdown, emojis, SSML or XML tags.
+
+OUTPUT:
+ - Return ONLY a JSON object matching the supplied schema.
+ - Always include every required field.
+ - Do not put explanations outside the JSON object.
 """
+
 
 history = [
     {"role": "system", "content": system_prompt,
     }]
 
-async def ask_stream(user_text):
-    history.append({"role": "user", "content": user_text})
-    full, buffer = "", ""
-    response = client.chat(MODEL, messages=history, stream=True)
-    async for chunk in await response:
-        buffer += chunk["message"]["content"]
-        while (m := re.search(r"(.+?[.!?])\s", buffer)):
-            sentence = m.group(1)
-            buffer = buffer[m.end():]
-            full += sentence + " "
-            yield sentence
-    if buffer.strip():
-        full += buffer
-        yield buffer.strip()
-    history.append({"role": "assistant", "content": full.strip()})
+import json
 
+async def ask_llm(user_text):
+
+    history.append({
+        "role": "user",
+        "content": user_text
+    })
+
+    response = await client.chat(
+        model=MODEL,
+        messages=history,
+        format=GameResponse.model_json_schema(),
+        stream=False,
+        options={
+            "temperature": 0.2
+        }
+    )
+
+    # Parse and validate the JSON response
+    result = GameResponse.model_validate_json(
+        response.message.content
+    )
+
+    # Store the complete JSON response in conversation history
+    history.append({
+        "role": "assistant",
+        "content": result.model_dump_json()
+    })
+
+    return result
 furhat = AsyncFurhatClient("127.0.0.1")
 
 LISTEN_EVENT = {
@@ -255,6 +290,57 @@ def plain(text):
     return " ".join(re.sub(r"<[^>]+>", " ", text).split())
 
 
+
+
+from pydantic import BaseModel, Field
+from typing import Literal
+
+
+class QuestionAnswer(BaseModel):
+    question: str
+    answer: Literal["Yes", "No", "Unknown"]
+
+
+class GameResponse(BaseModel):
+    content: str = Field(
+        description="Short, natural spoken response for Furhat. No markdown."
+    )
+
+    confidence: int = Field(
+        ge=0,
+        le=100,
+        description="Confidence in the current best guess."
+    )
+
+    candidates: list[str] = Field(
+        description="Up to five most likely candidates."
+    )
+
+    topics: list[Literal[
+        "celebrity",
+        "fictional_character",
+        "animal",
+        "object"
+    ]]
+
+    Q_A: list[QuestionAnswer] = Field(
+        description="All questions asked so far and their answers."
+    )
+
+    guesses: list[str] = Field(
+        description="All guesses made so far."
+    )
+
+    remaining_guesses: int = Field(
+        ge=0,
+        le=5
+    )
+
+    game_over: bool
+
+
+
+
 # ------------------------------------------------------------------ your functions
 async def set_led(color, label=""):
     await furhat.request_led_set(color)
@@ -315,7 +401,7 @@ async def game():
             if "goodbye" in heard.lower():
                 await speak("Goodbye!")
                 break
-            async for sentence in ask_stream(heard):
+            async for sentence in ask_llm(heard):
                 print("Saying:", sentence)
                 await express_confidence()     # starts the gesture, speech runs alongside
                 await speak(sentence)
