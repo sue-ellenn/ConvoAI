@@ -54,9 +54,44 @@ OUTPUT:
  - Do not put explanations outside the JSON object.
 """
 
+
 history = [
     {"role": "system", "content": system_prompt,
     }]
+
+<<<<<<< HEAD
+async def ask_llm(user_text):
+
+    history.append({
+        "role": "user",
+        "content": user_text
+    })
+
+    response = await client.chat(
+        model=MODEL,
+        messages=history,
+        format=GameResponse.model_json_schema(),
+        stream=False,
+        options={
+            "temperature": 0.2
+        }
+    )
+
+    # Parse and validate the JSON response
+    result = GameResponse.model_validate_json(
+        response.message.content
+    )
+
+    # Store the complete JSON response in conversation history
+    history.append({
+        "role": "assistant",
+        "content": result.model_dump_json()
+    })
+
+    return result
+=======
+import json
+>>>>>>> 1c40ee060f99d5f5dd085dd8b39bf79293d963ca
 
 async def ask_llm(user_text):
 
@@ -87,7 +122,6 @@ async def ask_llm(user_text):
     })
 
     return result
-
 furhat = AsyncFurhatClient("127.0.0.1")
 
 LISTEN_EVENT = {
@@ -126,7 +160,7 @@ EMOTES = {
     "low": ["GazeAway", "BrowFrown", "ExpressFear", "Roll"],
     "mid": ["BrowRaise", "Nod", "Thoughtful"],
     "high": ["BigSmile", "Oh", "Smile"],
-    # emote after wrong guesse
+    # emote after wrong guesses
     "wrong": ["ExpressSad", "Shake", "Surprise"]
 }
 
@@ -340,7 +374,59 @@ def plain(text):
     return " ".join(re.sub(r"<[^>]+>", " ", text).split())
 
 
-# ------------------------------------------------------------------ your functions
+
+
+from pydantic import BaseModel, Field
+from typing import Literal
+
+
+class QuestionAnswer(BaseModel):
+    question: str
+    answer: Literal["Yes", "No", "Unknown"]
+
+
+class GameResponse(BaseModel):
+    content: str = Field(
+        description="Short, natural spoken response for Furhat. No markdown."
+    )
+
+    confidence: int = Field(
+        ge=0,
+        le=100,
+        description="Confidence in the current best guess."
+    )
+
+    candidates: list[str] = Field(
+        description="Up to five most likely candidates."
+    )
+
+    topics: list[Literal[
+        "celebrity",
+        "fictional_character",
+        "animal",
+        "object"
+    ]]
+
+    Q_A: list[QuestionAnswer] = Field(
+        description="All questions asked so far and their answers."
+    )
+
+    guesses: list[str] = Field(
+        description="All guesses made so far."
+    )
+
+    remaining_guesses: int = Field(
+        ge=0,
+        le=5
+    )
+
+    game_over: bool
+
+
+
+
+# ------------------------------------------------------------------ 
+# Ravi functions
 async def set_led(color, label=""):
     await furhat.request_led_set(color)
 
@@ -365,7 +451,8 @@ async def listen_once():
     return ""
 
 
-# ------------------------------------------------------------------ game
+# ------------------------------------------------------------------ 
+# game
 async def game():
     await furhat.connect()
     await furhat.request_face_config(visibility=True, microexpressions=True)
@@ -400,6 +487,7 @@ async def game():
             if "goodbye" in heard.lower():
                 await speak("Goodbye!")
                 break
+<<<<<<< HEAD
             result = await ask_llm(heard)
             
             print("\n--- GAME STATE ---")
@@ -412,6 +500,12 @@ async def game():
             if result.game_over:
                 await speak("That was fun! Thanks for playing.")
                 break
+=======
+            async for sentence in ask_llm(heard):
+                print("Saying:", sentence)
+                await express_confidence()     # starts the gesture, speech runs alongside
+                await speak(sentence)
+>>>>>>> 1c40ee060f99d5f5dd085dd8b39bf79293d963ca
     finally:
         try:
             await furhat.request_listen_stop()
