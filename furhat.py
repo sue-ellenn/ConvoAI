@@ -128,7 +128,7 @@ EMOTES = {
     "low": ["GazeAway", "BrowFrown", "ExpressFear", "Roll"],
     "mid": ["BrowRaise", "Nod", "Thoughtful"],
     "high": ["BigSmile", "Oh", "Smile"],
-    # emote after wrong guesse
+    # emote after wrong guesses
     "wrong": ["ExpressSad", "Shake", "Surprise"]
 }
 
@@ -341,7 +341,8 @@ class GameResponse(BaseModel):
 
 
 
-# ------------------------------------------------------------------ your functions
+# ------------------------------------------------------------------ 
+# Ravi functions
 async def set_led(color, label=""):
     await furhat.request_led_set(color)
 
@@ -366,7 +367,8 @@ async def listen_once():
     return ""
 
 
-# ------------------------------------------------------------------ game
+# ------------------------------------------------------------------ 
+# game
 async def game():
     await furhat.connect()
     await furhat.request_face_config(visibility=True, microexpressions=True)
