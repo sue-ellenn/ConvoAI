@@ -466,7 +466,7 @@ async def game():
     # global CONFIDENCE
     state = GameState()
     await furhat.connect()
-    await furhat.request_face_config(visibility=True, microexpressions=True)
+    await furhat.request_face_config(face_id="eliza-2", visibility=True, microexpressions=True)
     await furhat.request_gesture_start("BigSmile", wait=True)
     try:
         # greeting = """
