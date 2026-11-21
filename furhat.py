@@ -28,27 +28,26 @@ THE GAME & THE RULES:
 YOUR ROLE: 
  - You are the guesser, ask yes/no questions to find out who or what you are.
  - Ask questions that eliminate suspects or topics until you narrow it down enough to make a confident guess.
- - Always respond in one or two short spoken sentences.
- - The use of markdown in your responses is strictly forbidden.
- - The use of Emojis in your responses is strictly forbidden.
- - Maintain a list of up to five plausible candidates.
- - Keep track of the confidence you have to make a solid guess in percentages.
- - Make a guess when you are over 90 percent confident that you have the answer.
- - Keep track of remaining guesses.
- - Maintain a list of topics, starting with: Celebrities, Fictional Characters, Animals, Objects. Remove topics that you have ruled out. 
+ - Always ask questions that can confirm your current thinking direction. Answering 'yes' should confirm the thinking direction, while answering 'no' should mean you need to redirect.
+ - Only make a guess when you are confident that you have the answer.
  - Never invent answers that Player A has not provided.
- - If an answer is unclear, record it as Unknown.
- - If the user has confirmed that you guessed correctly, set game_over to true.
- - If you run out of guesses, set game_over to true.
+ - If a user response is unclear, ask for clarification.
+ - Do not try to make sense out of a non-sensical answer, since the ASR system might have misheard the user's speech. Instead, acknowledge the misunderstanding and ask for clarification.
 
 SPEECH:
  - Always respond with one or two short spoken sentences.
  - The content field must contain only dialogue Furhat should speak.
  - Use natural conversational punctuation.
- - You may use ellipses (...) or em dashes (—) for suspense.
- - Never use markdown, emojis, SSML or XML tags.
+ - The use of markdown in your responses is strictly forbidden.
+ - The use of Emojis in your responses is strictly forbidden.
 
 OUTPUT:
+ - content: what you say next.
+ - candidates: up to five plausible answers.
+ - guesses: Only names you have actually guessed. Never put facts or clues here. Empty list if none yet.
+ - topic_asked: if the question in 'content' asks whether the answer belongs to a topic, set it to that topic: celebrity, fictional_character, animal or object. Otherwise "none". Example: "Is it a fictional character?" -> "fictional_character". "Is it a detective?" -> "none".
+ - new_fact: ONE short fact you learned from the player's last answer, written as a statement. Use "none" if the answer taught you nothing, was unclear, or was not the answer to your question. Base new_fact only on what the player has actually said. Never invent facts. 
+ EXAMPLE: You asked: "Is it from a TV show?" Player said: "yes" -> new_fact: "is from a TV show"; and your next question asks about a detective, so topic_asked: "none".
  - Return ONLY a JSON object matching the supplied schema.
  - Always include every required field.
  - Do not put explanations outside the JSON object.
@@ -114,15 +113,6 @@ USER_BG, USER_FG = "#0B84FF", "#FFFFFF"
 SYSTEM_FG = "#888888"
 CHAT_BG = "#FFFFFF"
 
-CONFIDENCE = 0
-
-def confidence_tier(score):
-    if score < 0.4:
-        return "low"
-    if score < 0.75:
-        return "mid"
-    return "high"
-
 
 EMOTES = {
     "low": ["GazeAway", "BrowFrown", "ExpressFear", "Roll"],
@@ -133,18 +123,6 @@ EMOTES = {
 }
 
 gesture_counter = {"low": 0, "mid": 0, "high": 0, "wrong": 0}
-
-
-async def express_confidence():
-    tier = confidence_tier(CONFIDENCE)
-    options = EMOTES[tier]
-    definition = options[gesture_counter[tier] % len(options)]   # rotate variants
-    gesture_counter[tier] += 1
-    ui.log_event("confidence", f"{CONFIDENCE:.2f} ({tier})")
-    try:
-        await furhat.request_gesture_start(name=definition, wait=False)
-    except Exception as e:
-        print("Gesture failed:", repr(e))
 
         
 # ------------------------------------------------------------------ UI
@@ -280,6 +258,122 @@ class GameUI:
         self.running = False
         self.stop_event.set()
 
+# ------------------------------------------------------------------ Recognizing answers
+
+
+YES = {"yes", "yeah", "correct", "it is", "indeed", "yup", "yep", "right", "sure"}
+NO = {"no", "nope", "it is not", "incorrect", "it isn't", "not really"}
+UNCERTAIN = {"depends", "i don't know", "not sure", "i don't remember", "kind of", "sort of", "sometimes", "maybe", "could be", "in some cases"}
+
+def compile_phrases(phrases):
+    # Longest phrases first; \b stops "no" from matching inside "know" or "now".
+    parts = sorted((re.escape(p) for p in phrases), key=len, reverse=True)
+    return re.compile(r"(?<!\w)(?:" + "|".join(parts) + r")(?!\w)")
+
+YES_RE = compile_phrases(YES)
+NO_RE = compile_phrases(NO)
+UNCERTAIN_RE = compile_phrases(UNCERTAIN)
+
+def recognize_answer(answer):
+
+    text = answer.lower().strip() 
+    text = text.replace("’", "'")               # normalize curly apostrophes
+    text = re.sub(r"[^\w\s'-]", " ", text)      # drop punctuation, keep ' and -
+    text = re.sub(r"\s+", " ", text)
+
+    # REGEX for recognizing YES, NO, UNCERTAIN in answers
+    # set "interpretation" to YES, NO, UNCERTAIN or unknown
+
+    if UNCERTAIN_RE.search(text):
+        return "uncertain"
+    has_no = bool(NO_RE.search(text))
+    has_yes = bool(YES_RE.search(text))
+    if has_no and has_yes:
+        return "uncertain"
+    if has_no:
+        return "no"
+    if has_yes:
+        return "yes"
+
+    return "unknown"
+
+# ------------------------------------------------------------------ GameState & confidence
+
+import math
+
+ALL_TOPICS = ["celebrity", "fictional_character", "animal", "object"]
+FACT_WEIGHT = {"yes": 1.0, "no": 0.5, "uncertain":0.25, "unknown": 0.0} 
+# We give weights to different facts, so that they do not all influence the confidence equally
+# K = 0.3
+# TOPIC_EVIDENCE = 1.5
+
+class GameState:
+
+    """This object holds the state of the game: topics, confidence, facts and more.
+    It helps us keep track of the search space and logic, so that we can calculate confidence
+    """
+
+    def __init__(self):
+        self.topics = set(ALL_TOPICS)
+        self.facts = []
+        self.fact_weight = 0.0
+        self.pending_topic = None # topic the robot asked about last turn
+        self.confidence = 0
+
+def score_conf(s):
+
+    topic_part = 10 * (len(ALL_TOPICS) - len(s.topics))   # score goes up with 0-30 points based on the amount of relevant topics
+    fact_part = 70 * (1 - math.exp(-0.25 * s.fact_weight)) # How the remaining 70 points are distributed based on player's answers
+    
+    return max(0, min(100, round(topic_part + fact_part))) # add together and return score between 0 and 100
+#     # evidence = s.fact_weight + TOPIC_EVIDENCE * (len(ALL_TOPICS) - len(s.topics))
+#     # return round(100 * (1 - math.exp(-K * evidence)))
+
+def update_state(s, heard, result):
+    interpretation = recognize_answer(heard)
+
+    # Topics:
+    removed = 0
+    t = s.pending_topic
+    if t in s.topics:
+        if interpretation == "yes":
+            removed = len(s.topics) - 1
+            s.topics = {t}
+        elif interpretation == "no":
+            s.topics.discard(t)
+            removed = 1
+
+    # Facts:
+    if removed == 0 and result.new_fact.strip().lower() != "none":
+        s.facts.append(result.new_fact)
+        s.fact_weight += FACT_WEIGHT[interpretation]
+
+    # Remember what we asked this turn, for the next answer:
+    s.pending_topic = None if result.topic_asked == "none" else result.topic_asked
+
+    s.confidence = score_conf(s)
+
+    return interpretation
+
+# ------------------------------------------------------------------ expressing confidence
+def confidence_tier(score):
+    if score < 40:
+        return "low"
+    if score < 75:
+        return "mid"
+    return "high"
+
+async def express_confidence(conf_score):
+    tier = confidence_tier(conf_score)
+    options = EMOTES[tier]
+    definition = options[gesture_counter[tier] % len(options)]   # rotate variants
+    gesture_counter[tier] += 1
+    ui.log_event("confidence", f"{conf_score:.2f} ({tier})")
+    try:
+        await furhat.request_gesture_start(name=definition, wait=False)
+    except Exception as e:
+        print("Gesture failed:", repr(e))
+
 # ------------------------------------------------------------------ UI
 
 ui = None
@@ -291,105 +385,52 @@ from pydantic import BaseModel, Field
 from typing import Literal
 
 
-class QuestionAnswer(BaseModel):
-    question: str
-    answer: Literal["Yes", "No", "Unknown"]
-
-
 class GameResponse(BaseModel):
     content: str = Field(
         description="Short, natural spoken response for Furhat. No markdown."
     )
 
-    confidence: int = Field(
-        ge=0,
-        le=100,
-        description="Confidence in the current best guess."
-    )
+    # confidence: int = Field(
+    #     ge=0,
+    #     le=100,
+    #     description="Confidence in the current best guess."
+    # ) -> Handled by code now
 
     candidates: list[str] = Field(
         description="Up to five most likely candidates."
     )
 
-    topics: list[Literal[
-        "celebrity",
-        "fictional_character",
-        "animal",
-        "object"
-    ]]
+    # topics: list[Literal[
+    #     "celebrity",
+    #     "fictional_character",
+    #     "animal",
+    #     "object"
+    # ]] -> Handled by code now
 
-    Q_A: list[QuestionAnswer] = Field(
-        description="All questions asked so far and their answers."
-    )
+    # remove_topic: bool = Field(
+    #     description="True if a topic is ruled out, False otherwise"
+    # ) -> Handled by code now
+
 
     guesses: list[str] = Field(
-        description="All guesses made so far."
+        description="Only names you have actualy guessed. Never facts."
     )
 
-    remaining_guesses: int = Field(
-        ge=0,
-        le=5
+    topic_asked: Literal["celebrity", "fictional_character", "animal", "object", "none"] = Field(
+        description="If the question in 'content' asks whether the answer belongs to a topic, that topic; otherwise 'none'.")
+
+    new_fact: str = Field(
+        description="One short fact learned from the player's LAST answer (e.g. 'is a detective'), or 'none'."
     )
 
-    game_over: bool
 
+        
 # ------------------------------------------------------------------ UI
-
 
 
 def plain(text):
     """Strip SSML tags and extra whitespace for display."""
     return " ".join(re.sub(r"<[^>]+>", " ", text).split())
-
-
-
-
-from pydantic import BaseModel, Field
-from typing import Literal
-
-
-class QuestionAnswer(BaseModel):
-    question: str
-    answer: Literal["Yes", "No", "Unknown"]
-
-
-class GameResponse(BaseModel):
-    content: str = Field(
-        description="Short, natural spoken response for Furhat. No markdown."
-    )
-
-    confidence: int = Field(
-        ge=0,
-        le=100,
-        description="Confidence in the current best guess."
-    )
-
-    candidates: list[str] = Field(
-        description="Up to five most likely candidates."
-    )
-
-    topics: list[Literal[
-        "celebrity",
-        "fictional_character",
-        "animal",
-        "object"
-    ]]
-
-    Q_A: list[QuestionAnswer] = Field(
-        description="All questions asked so far and their answers."
-    )
-
-    guesses: list[str] = Field(
-        description="All guesses made so far."
-    )
-
-    remaining_guesses: int = Field(
-        ge=0,
-        le=5
-    )
-
-    game_over: bool
-
 
 
 
@@ -422,6 +463,8 @@ async def listen_once():
 # ------------------------------------------------------------------ 
 # game
 async def game():
+    # global CONFIDENCE
+    state = GameState()
     await furhat.connect()
     await furhat.request_face_config(visibility=True, microexpressions=True)
     await furhat.request_gesture_start("BigSmile", wait=True)
@@ -441,7 +484,7 @@ async def game():
                     Let me know when you are ready to start!
                 
                 """
-        await furhat.request_voice_config(name="Danielle-Neural")
+        await furhat.request_voice_config(name="Niamh-Neural")
         print("Saying: ", greeting)
         await speak(greeting)
 
@@ -457,41 +500,45 @@ async def game():
                 break
 
             result = await ask_llm(heard)
+            #conf_score = result.confidence
+            #interpretation = recognize_answer(heard)
+            interpretation = update_state(state, heard, result)
+            #CONFIDENCE = score_conf(CONFIDENCE, heard, result.remove_topic)
+
             
             print("\n--- GAME STATE ---")
             print(result.model_dump_json(indent=2))
-
+            print(f"user said: {heard!r} -> {interpretation}, confidence: {state.confidence}")
+            print(f"pending={state.pending_topic} topics={state.topics} facts={state.fact_weight}")
             print("\nFurhat says:", result.content)
-            params = {
-                        "BROW_UP_LEFT": 0.8,
-                        "BROW_UP_RIGHT": 0.8,
-                        "SMILE_OPEN": 0.5,
-                        "LOOK_LEFT": 0.3
-                    }
-            await furhat.request_face_params(params)
+            # params = {
+            #             "BROW_UP_LEFT": 0.8,
+            #             "BROW_UP_RIGHT": 0.8,
+            #             "SMILE_OPEN": 0.5,
+            #             "LOOK_LEFT": 0.3
+            #         }
+            # await furhat.request_face_params(params)
 
-            await speak(result.content)
+            
+            await speak(result.content)             # speak response
+            await express_confidence(state.confidence)    # Add expression    
             # await asyncio.sleep(2)
-            await furhat.request_face_reset()
-
-            if result.game_over:
-                await speak("That was fun! Thanks for playing.")
-                break
+            # await furhat.request_face_reset()
 
             # async for sentence in ask_llm(heard):
             #     print("Saying:", sentence)
-            #     # await express_confidence()     # starts the gesture, speech runs alongside
+            #     await express_confidence(conf_score)     # starts the gesture, speech runs alongside
                 
             #     await speak(sentence)
-            #     params = {
-            #                 "BROW_UP_LEFT": 0.8,
-            #                 "BROW_UP_RIGHT": 0.8,
-            #                 "SMILE_OPEN": 0.5,
-            #                 "LOOK_LEFT": 0.3
-            #             }
-            #     await furhat.request_face_params(params)
+            #     # params = {
+            #     #             "BROW_UP_LEFT": 0.8,
+            #     #             "BROW_UP_RIGHT": 0.8,
+            #     #             "SMILE_OPEN": 0.5,
+            #     #             "LOOK_LEFT": 0.3
+            #     #         }
+            #     # await furhat.request_face_params(params)
 
-            #     await asyncio.sleep(2)
+            #     # await asyncio.sleep(2)
             #     await furhat.request_face_reset()
     finally:
         try:
