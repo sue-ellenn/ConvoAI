@@ -6,6 +6,7 @@ import time
 import tkinter as tk
 from datetime import datetime
 import ollama
+import random
 
 print(ollama.list())
 
@@ -114,15 +115,110 @@ SYSTEM_FG = "#888888"
 CHAT_BG = "#FFFFFF"
 
 
+
 EMOTES = {
-    "low": ["GazeAway", "BrowFrown", "ExpressFear", "Roll"],
-    "mid": ["BrowRaise", "Nod", "Thoughtful"],
-    "high": ["BigSmile", "Oh", "Smile"],
-    # emote after wrong guesses
-    "wrong": ["ExpressSad", "Shake", "Surprise"]
+    "low": {
+        "GazeAway": [({"GAZE_PAN": 14, "GAZE_TILT": 4, "BROW_DOWN_LEFT": 0.5, "BROW_DOWN_RIGHT": 0.5}, 1.8)],
+        "BrowFrown": [({"BROW_DOWN_LEFT": 0.9, "BROW_DOWN_RIGHT": 0.9,
+                        "BROW_IN_LEFT": 0.8, "BROW_IN_RIGHT": 0.8, "EYE_SQUINT_LEFT": 0.3,
+                        "EYE_SQUINT_RIGHT": 0.3}, 1.8)],
+        "Puzzled": [({"NECK_ROLL": 12, "BROW_UP_LEFT": 0.8, "BROW_DOWN_RIGHT": 0.6, "GAZE_PAN": 10}, 1.6),
+                    ({"NECK_ROLL": -8, "BROW_UP_LEFT": 0.5, "BROW_DOWN_RIGHT": 0.4, "GAZE_PAN": -8}, 1.4)],
+        "Worried": [({"EXPR_FEAR": 0.5, "BROW_IN_LEFT": 0.8, "BROW_IN_RIGHT": 0.8, "NECK_ROLL": 8,
+                      "GAZE_TILT": 6}, 1.8)],
+    },
+    "mid": {
+        "BrowRaise": [({"BROW_UP_LEFT": 0.6, "BROW_UP_RIGHT": 0.6, "GAZE_PAN": 0, "GAZE_TILT": 0}, 1.5)],
+        "Thoughtful": [({"BROW_UP_LEFT": 0.4, "BROW_DOWN_RIGHT": 0.2, "GAZE_PAN": 8, "GAZE_TILT": -4,
+                         "NECK_ROLL": 4}, 1.2),
+                       ({"GAZE_PAN": 0, "GAZE_TILT": 0, "SMILE_CLOSED": 0.3}, 1.0)],
+        "SmallNod": [({"NECK_TILT": 6, "SMILE_CLOSED": 0.3}, 0.5),
+                     ({"NECK_TILT": -1, "SMILE_CLOSED": 0.3}, 0.5)],
+    },
+    "high": {
+        "SlowNod": [({"GAZE_PAN": 0, "GAZE_TILT": 0, "NECK_PAN": 0, "SMILE_CLOSED": 0.6, "NECK_TILT": 8}, 0.8),
+                    ({"NECK_TILT": -2, "SMILE_CLOSED": 0.6}, 0.8),
+                    ({"NECK_TILT": 6, "SMILE_CLOSED": 0.6}, 0.8)],
+        "Smile": [({"SMILE_OPEN": 0.7, "BROW_UP_LEFT": 0.4, "BROW_UP_RIGHT": 0.4,
+                    "GAZE_PAN": 0, "GAZE_TILT": 0}, 2.0)],
+        "Oh": [({"SURPRISE": 0.5, "BROW_UP_LEFT": 0.8, "BROW_UP_RIGHT": 0.8, "SMILE_OPEN": 0.4}, 1.2)],
+    },
+    "yes": {
+        "Smile": [({"SMILE_OPEN": 0.9, "BROW_UP_LEFT": 0.5, "BROW_UP_RIGHT": 0.5, "NECK_TILT": 6}, 0.6),
+                  ({"NECK_TILT": -1, "SMILE_OPEN": 0.9}, 1.2)],
+    },
+    "no": {   
+        "Confused": [({"BROW_DOWN_LEFT": 0.7, "BROW_UP_RIGHT": 0.6, "NECK_ROLL": 10,
+                       "GAZE_PAN": 10, "EYE_SQUINT_LEFT": 0.2}, 1.8)],
+    },
+    "wrong": {   
+        "ExpressSad": [({"EXPR_SAD": 0.8, "BROW_IN_LEFT": 0.7, "BROW_IN_RIGHT": 0.7,
+                         "GAZE_TILT": 8, "NECK_TILT": 6}, 2.0)],
+        "Shake": [({"NECK_PAN": 10, "EXPR_SAD": 0.4}, 0.4), ({"NECK_PAN": -10, "EXPR_SAD": 0.4}, 0.4),
+                  ({"NECK_PAN": 8, "EXPR_SAD": 0.4}, 0.4), ({"NECK_PAN": 0, "EXPR_SAD": 0.4}, 0.8)],
+        "Surprise": [({"SURPRISE": 0.8, "BROW_UP_LEFT": 0.9, "BROW_UP_RIGHT": 0.9}, 1.2)],
+    },
 }
 
 gesture_counter = {"low": 0, "mid": 0, "high": 0, "wrong": 0}
+
+def scale_emote(confidence, tier):
+    if tier == "low":     # 0.0 -> 1.0, 0.4 -> 0.2
+        return max(0.2, 1.0 - confidence / 0.4)
+    if tier == "mid":     # subtle: 0.5 -> 0.8
+        return 0.5 + 0.3 * (confidence - 0.4) / 0.35
+    return 0.6 + 0.4 * (confidence - 0.75) / 0.25       # high: 0.6 -> 1.0
+
+SIDE_KEYS = ("GAZE_PAN", "NECK_ROLL", "NECK_PAN")   # mirrored randomly left/right
+_emote_task = None
+
+def scale_params(params, k, side):
+    out = {}
+    for key, val in params.items():
+        v = val * k
+        if key in SIDE_KEYS:
+            v *= side
+        out[key] = round(v, 3)
+    return out
+
+async def _play(steps, k):
+    side = random.choice([-1, 1])
+    try:
+        for params, hold in steps:
+            await furhat.request_face_params(scale_params(params, k, side))
+            await asyncio.sleep(hold)
+    except asyncio.CancelledError:
+        raise
+    except Exception as e:
+        print("Emote failed:", repr(e))
+    finally:
+        try:
+            await furhat.request_face_reset()
+        except Exception:
+            pass
+
+def play_emote(category, confidence, k=None):
+    """Starts an emote in the background (does not block speech)."""
+    global _emote_task
+    if _emote_task and not _emote_task.done():
+        _emote_task.cancel()
+    if k is None:
+        tier = category
+        k = scale_emote(confidence, tier)
+    name = random.choice(list(EMOTES[category]))
+    ui.log_event("emote", f"{category}/{name} k={k:.2f} conf={confidence:.2f}")
+    _emote_task = asyncio.create_task(_play(EMOTES[category][name], k))
+
+async def express_confidence(confidence):
+    play_emote(confidence_tier(confidence))
+
+def react_to_answer(heard, confidence, was_guess=False):
+    words = set(re.findall(r"[a-z']+", heard.lower()))
+    if words & {"no", "nope", "nah", "wrong", "incorrect"}:
+        play_emote("wrong" if was_guess else "no", k=0.8)
+    elif words & {"yes", "yeah", "yep", "correct", "right", "yup"}:
+        play_emote("yes", k=0.6 + 0.4 * confidence)
+
 
         
 # ------------------------------------------------------------------ UI
@@ -363,17 +459,6 @@ def confidence_tier(score):
         return "mid"
     return "high"
 
-async def express_confidence(conf_score):
-    tier = confidence_tier(conf_score)
-    options = EMOTES[tier]
-    definition = options[gesture_counter[tier] % len(options)]   # rotate variants
-    gesture_counter[tier] += 1
-    ui.log_event("confidence", f"{conf_score:.2f} ({tier})")
-    try:
-        await furhat.request_gesture_start(name=definition, wait=False)
-    except Exception as e:
-        print("Gesture failed:", repr(e))
-
 # ------------------------------------------------------------------ UI
 
 ui = None
@@ -390,26 +475,9 @@ class GameResponse(BaseModel):
         description="Short, natural spoken response for Furhat. No markdown."
     )
 
-    # confidence: int = Field(
-    #     ge=0,
-    #     le=100,
-    #     description="Confidence in the current best guess."
-    # ) -> Handled by code now
-
     candidates: list[str] = Field(
         description="Up to five most likely candidates."
     )
-
-    # topics: list[Literal[
-    #     "celebrity",
-    #     "fictional_character",
-    #     "animal",
-    #     "object"
-    # ]] -> Handled by code now
-
-    # remove_topic: bool = Field(
-    #     description="True if a topic is ruled out, False otherwise"
-    # ) -> Handled by code now
 
 
     guesses: list[str] = Field(
@@ -467,7 +535,7 @@ async def game():
     state = GameState()
     await furhat.connect()
     await furhat.request_face_config(face_id="eliza-2", visibility=True, microexpressions=True)
-    await furhat.request_gesture_start("BigSmile", wait=True)
+    await furhat.request_gesture_start("BigSmile", wait=False)
     try:
         # greeting = """
         # <speak>
@@ -479,9 +547,8 @@ async def game():
 
         greeting = """
                 
-                    Hi! Welcome to 'Who Am I with Furhat'.
-                    Take a celebrity, fictional character, animal or object in mind and I will try to guess it.
-                    Let me know when you are ready to start!
+                    Hi, I'm Lisa/! Are you ready for a game of “Who am I”? 
+                    Take any celebrity, fictional character, animal or object in mind and I will try to guess it.
                 
                 """
         await furhat.request_voice_config(name="Niamh-Neural")
@@ -519,27 +586,9 @@ async def game():
             #         }
             # await furhat.request_face_params(params)
 
-            
+            await express_confidence(state.confidence)    # Add expression 
             await speak(result.content)             # speak response
-            await express_confidence(state.confidence)    # Add expression    
-            # await asyncio.sleep(2)
-            # await furhat.request_face_reset()
 
-            # async for sentence in ask_llm(heard):
-            #     print("Saying:", sentence)
-            #     await express_confidence(conf_score)     # starts the gesture, speech runs alongside
-                
-            #     await speak(sentence)
-            #     # params = {
-            #     #             "BROW_UP_LEFT": 0.8,
-            #     #             "BROW_UP_RIGHT": 0.8,
-            #     #             "SMILE_OPEN": 0.5,
-            #     #             "LOOK_LEFT": 0.3
-            #     #         }
-            #     # await furhat.request_face_params(params)
-
-            #     # await asyncio.sleep(2)
-            #     await furhat.request_face_reset()
     finally:
         try:
             await furhat.request_listen_stop()
