@@ -1,4 +1,4 @@
 t_seconds,wall_time,event,text
-0.0,2026-11-18T21:26:41.386,start,
-0.204,2026-11-18T21:26:41.589,furhat_speak_start,"Let's play Who am I! Think of someone, and I will try to guess."
-8.517,2026-11-18T21:26:49.903,user_speech,ok let's go
+0.0,2026-11-21T21:50:09.029,start,
+1.367,2026-11-21T21:50:10.396,furhat_speak_start,"Hi! Welcome to 'Who Am I with Furhat'. Take a celebrity, fictional character, animal or object in mind and I will try to guess it. Let me know when you are ready to start!"
+8.681,2026-11-21T21:50:17.710,stop,
