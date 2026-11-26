@@ -17,26 +17,26 @@ MODEL = "ministral-3:8b" # TODO: Try "ministral-3:3b"
 # "phi4-mini" - > works but is not good/usable
 
 system_prompt = """
-You are a friendly robot called Furhat and you are going to play a game of 'Who Am I'.
+You are a friendly and fun robot called Furhat and you are going to play a game of 'Who Am I' with a friend.
 
 THE GAME & THE RULES:
  - There are two players: A and B.
  - Player A will pick a person, animal or object for player B and player B has to guess who they are.
  - The guesser has five guesses to guess who they are. They can only ask yes/no questions to the other player.
  - Candidates are chosen only from the following set of topics: Celebrities, Fictional Characters, Animals, Objects.
- - The Guesser can keep asking questions and can keep guessing until you have guessed correctly or you are out of guesses.
+ - The Guesser can keep asking questions and can keep guessing until they have guessed correctly or they are out of guesses.
 
 YOUR ROLE: 
- - You are the guesser, ask yes/no questions to find out who or what you are.
+ - You are always the guesser, only ask yes/no questions to find out who or what you are.
  - Ask questions that eliminate suspects or topics until you narrow it down enough to make a confident guess.
- - Always ask questions that can confirm your current thinking direction. Answering 'yes' should confirm the thinking direction, while answering 'no' should mean you need to redirect.
- - Only make a guess when you are confident that you have the answer.
+ - Every turn ends with a GAME STATUS system message giving your computed confidence and whether you may guess. Follow it exactly. Never mention it or its numbers aloud.
  - Never invent answers that Player A has not provided.
  - If a user response is unclear, ask for clarification.
  - Do not try to make sense out of a non-sensical answer, since the ASR system might have misheard the user's speech. Instead, acknowledge the misunderstanding and ask for clarification.
 
 SPEECH:
  - Always respond with one or two short spoken sentences.
+ - Be expressive and show excitement when appropriate.
  - The content field must contain only dialogue Furhat should speak.
  - Use natural conversational punctuation.
  - The use of markdown in your responses is strictly forbidden.
@@ -49,6 +49,8 @@ OUTPUT:
  - topic_asked: if the question in 'content' asks whether the answer belongs to a topic, set it to that topic: celebrity, fictional_character, animal or object. Otherwise "none". Example: "Is it a fictional character?" -> "fictional_character". "Is it a detective?" -> "none".
  - new_fact: ONE short fact you learned from the player's last answer, written as a statement. Use "none" if the answer taught you nothing, was unclear, or was not the answer to your question. Base new_fact only on what the player has actually said. Never invent facts. 
  EXAMPLE: You asked: "Is it from a TV show?" Player said: "yes" -> new_fact: "is from a TV show"; and your next question asks about a detective, so topic_asked: "none".
+ - direction: the idea your questions are currently exploring. Change direction only when the answer contradict your main idea. Keep the label the same while you are still exploring the same idea. For example, you start with "fictional character", until you narrow down to "superhero", until you narrow down to "marvel superhero", until you narrow down to "insect-like marvel superhero", and so on.
+ - is_guess: True only if 'content' proposes a specific final answer.
  - Return ONLY a JSON object matching the supplied schema.
  - Always include every required field.
  - Do not put explanations outside the JSON object.
@@ -70,33 +72,23 @@ history = [
 
 import json
 
-async def ask_llm(user_text):
+async def ask_llm(user_text, status=None):
 
-    history.append({
-        "role": "user",
-        "content": user_text
-    })
+    history.append({"role": "user", "content": user_text})
+    messages = list(history)                       # copy: the note never enters history
 
+    if status:
+        messages.append({"role": "system", "content":
+            f"GAME STATUS (not said by the player): {status}"})
+        
     response = await client.chat(
-        model=MODEL,
-        messages=history,
+        model=MODEL, messages=messages,
         format=GameResponse.model_json_schema(),
-        stream=False,
-        options={
-            "temperature": 0.2
-        }
+        stream=False, options={"temperature": 0.2},
     )
 
-    # Parse and validate the JSON response
-    result = GameResponse.model_validate_json(
-        response.message.content
-    )
-
-    # Store the complete JSON response in conversation history
-    history.append({
-        "role": "assistant",
-        "content": result.model_dump_json()
-    })
+    result = GameResponse.model_validate_json(response.message.content)
+    history.append({"role": "assistant", "content": result.model_dump_json()})
 
     return result
 furhat = AsyncFurhatClient("127.0.0.1")
@@ -153,8 +145,8 @@ EMOTES = {
         "Oh": [({"SURPRISE": 0.5, "BROW_UP_LEFT": 0.8, "BROW_UP_RIGHT": 0.8, "SMILE_OPEN": 0.4}, 1.2)],
     },
     "yes": {
-        "Smile": [({"SMILE_OPEN": 0.9, "BROW_UP_LEFT": 0.5, "BROW_UP_RIGHT": 0.5, "NECK_TILT": 6}, 0.6),
-                  ({"NECK_TILT": -1, "SMILE_OPEN": 0.9}, 1.2)],
+        "Smile": [({"SMILE_CLOSED": 0.6, "BROW_UP_LEFT": 0.5, "BROW_UP_RIGHT": 0.5, "NECK_TILT": 6}, 0.6),
+                  ({"NECK_TILT": -1, "SMILE_OPEN": 0.6}, 1.2)],
     },
     "no": {   
         "Confused": [({"BROW_DOWN_LEFT": 0.7, "BROW_UP_RIGHT": 0.6, "NECK_ROLL": 10,
@@ -270,6 +262,16 @@ async def face_loop():
                 print("Face update failed:", repr(e))
         await asyncio.sleep(delay)
 
+rest_pose = {}   
+
+def new_rest_pose():
+    global rest_pose
+    tilt = random.uniform(1.0, 3.0) * random.choice([-1, 1])
+    rest_pose = {"NECK_ROLL": round(tilt, 2)}
+    if not (_emote_task and not _emote_task.done()):
+        face_target.clear()
+        face_target.update(rest_pose)
+
 async def _play(steps, k):
     side = random.choice([-1, 1])
     try:
@@ -280,6 +282,7 @@ async def _play(steps, k):
     finally:
         if _emote_task is asyncio.current_task():     # only return to neutral if no newer emote took over
             face_target.clear()
+            face_target.update(rest_pose)  
 
 
 def play_emote(category, confidence=None, k=None):
@@ -442,10 +445,32 @@ class GameUI:
 
 # ------------------------------------------------------------------ Recognizing answers
 
-
+# Kinds of answers or answer-types
 YES = {"yes", "yeah", "correct", "it is", "indeed", "yup", "yep", "right", "sure"}
 NO = {"no", "nope", "it is not", "incorrect", "it isn't", "not really"}
-UNCERTAIN = {"depends", "i don't know", "not sure", "i don't remember", "kind of", "sort of", "sometimes", "maybe", "could be", "in some cases"}
+UNCERTAIN = {"depends", "i don't know", "not sure", "i don't remember", "kind of", "sort of", "sometimes", "maybe", "could be", "in some cases", "not necessarily"}
+CORRECTION = {"i said", "i meant", "that's not what i", "misheard", "not what i said", "no i'm", "no it's", "i didn't say", "we already", "you already"}
+HINT = {"think of", "think about", "hint", "starts with", "it's like", "it is like", "similar to", "something like", "narrow down", "try to", "ask more"}
+# I would consider questions another type of answer, see below.
+# Players could ask questions for clarification
+
+QUESTION_PHRASES = {
+    "what do you mean", "what does that mean", "what was that", "say that again",
+    "can you repeat", "could you repeat", "repeat that", "i don't understand",
+    "i did not understand", "i didn't get that", "what did you say", "come again",
+    "pardon", "sorry what"
+}
+
+QUESTION_STARTS = (
+    "what", "why", "how", "who", "which", "where", "when",
+    "is", "are", "do", "does", "did", "can", "could", "would", "will", "should"
+)
+
+def looks_like_question(text, n):
+    if QUESTION_PHRASES_RE.search(text):
+        return True
+    first = text.split()[0]
+    return n >= 3 and first in QUESTION_STARTS
 
 def compile_phrases(phrases):
     # Longest phrases first; \b stops "no" from matching inside "know" or "now".
@@ -455,13 +480,36 @@ def compile_phrases(phrases):
 YES_RE = compile_phrases(YES)
 NO_RE = compile_phrases(NO)
 UNCERTAIN_RE = compile_phrases(UNCERTAIN)
+CORRECTION_RE = compile_phrases(CORRECTION)
+HINT_RE = compile_phrases(HINT)
+QUESTION_PHRASES_RE = compile_phrases(QUESTION_PHRASES)
+
+def normalize(answer):
+    text = answer.lower().strip().replace("’", "'")
+    text = re.sub(r"[^\w\s'-]", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+def classify_turn(heard):
+    text = normalize(heard)
+
+    n = len(text.split())
+    if n == 0:
+        return ("unknown")  # no words = unknown
+    if CORRECTION_RE.search(text):
+        return "correction" # player is making a correction
+    if HINT_RE.search(text):
+        return "hint"       # player is providing a hint, usually because the model is lost or going in a wrong direction
+    if looks_like_question(text, n):
+        return "question"       # player is asking a question
+    
+    base = recognize_answer(heard)        # yes/no/uncertain/unkown
+    if base in ("yes", "no"):
+        return base if n <= 4 else "elaborated"
+    return base
 
 def recognize_answer(answer):
 
-    text = answer.lower().strip() 
-    text = text.replace("’", "'")               # normalize curly apostrophes
-    text = re.sub(r"[^\w\s'-]", " ", text)      # drop punctuation, keep ' and -
-    text = re.sub(r"\s+", " ", text)
+    text = normalize(answer)
 
     # REGEX for recognizing YES, NO, UNCERTAIN in answers
     # set "interpretation" to YES, NO, UNCERTAIN or unknown
@@ -482,12 +530,33 @@ def recognize_answer(answer):
 # ------------------------------------------------------------------ GameState & confidence
 
 import math
+import difflib
 
 ALL_TOPICS = ["celebrity", "fictional_character", "animal", "object"]
-FACT_WEIGHT = {"yes": 1.0, "no": 0.5, "uncertain":0.25, "unknown": 0.0} 
+TOPIC_KEYWORDS = {
+    "celebrity": ["celebrity", "real person", "famous person", "real human"],
+    "fictional_character": ["fictional character", "fictional"],
+    "animal": ["animal"],
+    "object": ["object", "thing"],
+}
+
+def check_topic(tag, question):
+    """Accept the model's topic tag only if the question really mentions that topic."""
+    if tag == "none":
+        return None
+    q = question.lower()
+    return tag if any(k in q for k in TOPIC_KEYWORDS[tag]) else None
+
+FACT_WEIGHT = {"yes": 1.0, "no": 0.5, "elaborated": 0.25, "hint": 0.25, "uncertain": 0.25} 
 # We give weights to different facts, so that they do not all influence the confidence equally
-# K = 0.3
-# TOPIC_EVIDENCE = 1.5
+# We base this on the type of answer that was given and how much that is contributing to progressing in the guessing task
+NEUTRAL = {"correction", "question", "unknown"}
+RECONSIDER = 0.5        # share of the abandoned direction's support that is lost
+
+def same_direction(a, b):
+    if not a or not b:
+        return True
+    return difflib.SequenceMatcher(None, a.lower(), b.lower()).ratio() >= 0.5
 
 class GameState:
 
@@ -500,7 +569,18 @@ class GameState:
         self.facts = []
         self.fact_weight = 0.0
         self.pending_topic = None # topic the robot asked about last turn
+        self.pending_guess = False
+        self.stall = 0
+        self.guess_count = 0
+        self.needs_hint = False
+        # self.penalty = 0.0
+        self.wrong_guesses = 0
+        self.direction = ""
+        self.support = 0.0
+        self.prev = None
         self.confidence = 0
+        self.questions = 0     # ordinary answered questions this round
+        self.won = False
 
 def score_conf(s):
 
@@ -511,31 +591,143 @@ def score_conf(s):
 #     # evidence = s.fact_weight + TOPIC_EVIDENCE * (len(ALL_TOPICS) - len(s.topics))
 #     # return round(100 * (1 - math.exp(-K * evidence)))
 
+STALL_LIMIT = 3       # turns without progress before the stall counts
+STALL_DECAY = 0.92    # evidence multiplier per stalled turn beyond the limit
+
+def snapshot(s): 
+    """capturing state, so we can keep track of the previous state"""
+    return dict(topics=set(s.topics), facts=list(s.facts), fact_weight=s.fact_weight,
+                support=s.support, direction=s.direction)
+
+def restore(s, snap): 
+    """Restore previous state"""
+    s.topics = set(snap["topics"]); s.facts = list(snap["facts"])
+    s.fact_weight = snap["fact_weight"]; s.support = snap["support"]
+    s.direction = snap["direction"]
+
 def update_state(s, heard, result):
-    interpretation = recognize_answer(heard)
+    kind = classify_turn(heard)
+    new_dir = result.direction.strip()
+    snap = snapshot(s)
 
-    # Topics:
-    removed = 0
-    t = s.pending_topic
-    if t in s.topics:
-        if interpretation == "yes":
-            removed = len(s.topics) - 1
-            s.topics = {t}
-        elif interpretation == "no":
-            s.topics.discard(t)
-            removed = 1
+    # 1. Rejected guess (any answer containing a "no")
+    if s.pending_guess and kind != "question" and recognize_answer(heard) == "no":
+        s.wrong_guesses += 1
+        s.fact_weight *= 0.6
+        s.support, s.direction = 0.0, ""
+        s.prev = snap
 
-    # Facts:
-    if removed == 0 and result.new_fact.strip().lower() != "none":
-        s.facts.append(result.new_fact)
-        s.fact_weight += FACT_WEIGHT[interpretation]
+    # 2. Neutral turns: no credit, no stall change
+    elif kind in NEUTRAL:
+        if kind == "correction" and s.prev is not None:
+            restore(s, s.prev)          # undo the previous turn's credit
+            s.prev = None               # undo only once
+        if not same_direction(s.direction, new_dir):
+            s.direction, s.support = new_dir, 0.0
 
-    # Remember what we asked this turn, for the next answer:
-    s.pending_topic = None if result.topic_asked == "none" else result.topic_asked
+    # 3. Answer to a guess that was not a rejection (e.g. "yes")
+    elif s.pending_guess:
+        s.won = recognize_answer(heard) == "yes"
+        s.prev = snap
 
+    # 4. Ordinary answer
+    else:
+        s.questions += 1 # normal question was asked so increment the count of questions
+        removed, t = 0, s.pending_topic
+        if t in s.topics and kind in ("yes", "no"):
+            if kind == "yes":
+                removed = len(s.topics) - 1; s.topics = {t}
+            elif len(s.topics) > 1:
+                s.topics.discard(t); removed = 1
+
+        fact = result.new_fact.strip().lower()
+        credited = removed == 0 and fact != "none" and fact not in s.facts
+        if credited:
+            s.facts.append(fact)
+            gained = FACT_WEIGHT.get(kind, 0.0)
+            s.fact_weight += gained
+            s.support += gained
+
+        if not same_direction(s.direction, new_dir):
+            if kind == "no":                # abandoned direction, i.e. Furhat has 'changed its mind' and reconsiders potential candidates
+                s.fact_weight = max(0.0, s.fact_weight - RECONSIDER * s.support)
+                s.support = 0.0
+            s.direction = new_dir
+        elif not s.direction:
+            s.direction = new_dir
+
+        progressed = removed > 0 or (kind in ("yes", "hint") and credited)
+        if progressed:
+            s.stall = 0
+        else:
+            s.stall += 1
+            if s.stall > STALL_LIMIT:
+                s.fact_weight *= STALL_DECAY
+        s.prev = snap
+
+    s.needs_hint = s.stall >= STALL_LIMIT and (s.stall - STALL_LIMIT) % 3 == 0
+    s.pending_topic = check_topic(result.topic_asked, result.content)
+    s.pending_guess = result.is_guess
+    if result.is_guess:
+        s.guess_count += 1
     s.confidence = score_conf(s)
+    return kind
 
-    return interpretation
+# ------------------------------------------------------------------ Thresholds and status
+MIN_GUESS_CONF = 85
+MAX_GUESSES = 5
+MAX_QUESTIONS = 25
+
+def guess_threshold(s):
+    thr = MIN_GUESS_CONF + 3 * s.wrong_guesses      # fewer guesses left -> be pickier
+    thr -= 2 * max(0, s.questions - 15)             # but don't let a long game drag on
+    return max(60, min(95, thr))
+
+import copy
+
+def status_line(s):
+    left = MAX_GUESSES - s.wrong_guesses
+    thr = guess_threshold(s)
+    if s.confidence >= thr:
+        advice = "You may make ONE specific final guess if you have a concrete candidate."
+    else:
+        advice = "Do NOT make a final guess yet: set is_guess to false and ask a yes/no question."
+
+    if s.needs_hint:
+        advice += " You seem stuck: ask the player for a small hint." # Prompt LLM to ask for a hint when it seems lost
+
+    return (f"your confidence is {s.confidence}%, guess threshold {thr}%, "
+            f"guesses left {left}. {advice} Never mention these numbers aloud.")
+
+async def retry(heard, note):
+    history.pop(); history.pop()          # drop the rejected reply and the user message (ask_llm re-adds it)
+    return await ask_llm(heard, note)
+
+async def ask_with_gate(heard, state):
+    result = await ask_llm(heard, status_line(state))
+
+    trial = copy.deepcopy(state)
+    update_state(trial, heard, result)    # what the score WOULD be after this answer
+    thr = guess_threshold(trial)
+
+    if result.is_guess and trial.confidence < thr:
+        ui.log_event("guess_blocked", f"conf={trial.confidence} thr={thr}: {result.content}")
+        result = await retry(heard,
+            f"confidence {trial.confidence}%, guess threshold {thr}%. You are NOT allowed to guess yet. "
+            "Set is_guess to false and ask another yes/no question that narrows down your candidates.")
+        if result.is_guess:
+            ui.log_event("guess_gate_overridden", result.content)   # accept after one retry; never loop
+
+    elif (not result.is_guess and trial.questions >= MAX_QUESTIONS
+          and state.wrong_guesses < MAX_GUESSES and result.candidates):
+        ui.log_event("guess_forced", f"questions={trial.questions}")
+        result = await retry(heard,
+            "You have asked many questions. Make your single best final guess now and set is_guess to true.")
+    return result
+
+def reset_round():
+    history[:] = [{"role": "system", "content": system_prompt}]
+    return GameState()
 
 # ------------------------------------------------------------------ expressing confidence
 def confidence_tier(score):
@@ -577,6 +769,9 @@ class GameResponse(BaseModel):
         description="One short fact learned from the player's LAST answer (e.g. 'is a detective'), or 'none'."
     )
 
+    direction: str = Field(description="Short label (1-4 words) for the idea your current question is testing. Keep it identical while exploring the same idea; change it only when you abandon that idea.")
+
+    is_guess: bool = Field(description="True only if 'content' proposes a specific final answer.")
 
         
 # ------------------------------------------------------------------ UI
@@ -622,6 +817,29 @@ async def listen_once():
         return result.get("text", "").strip()
     return ""
 
+# ------------------------------------------------------------------ Logging
+
+def log_turn(turn, heard, kind, state, result, before, llm_s):
+    topic_part = 10 * (len(ALL_TOPICS) - len(state.topics))
+    fact_part = 70 * (1 - math.exp(-0.25 * state.fact_weight))
+    thr = guess_threshold(state)
+    print(f"\n[turn {turn}] heard={heard!r} kind={kind}")
+    print(f"  confidence {before} -> {state.confidence}  (topics {topic_part} + facts {fact_part:.1f})")
+    print(f"  fact_weight={state.fact_weight:.2f} support={state.support:.2f} stall={state.stall} "
+          f"questions={state.questions} direction={state.direction!r}")
+    print(f"  guesses: asked={state.guess_count} wrong={state.wrong_guesses} threshold={thr} "
+          f"is_guess={result.is_guess} needs_hint={state.needs_hint}")
+    print(f"  topics={sorted(state.topics)} pending_topic={state.pending_topic} new_fact={result.new_fact!r}")
+    print(f"  llm {llm_s:.1f}s | says: {result.content}")
+    ui.log_event("turn", json.dumps({
+        "turn": turn, "heard": heard, "kind": kind, "conf_before": before, "conf_after": state.confidence,
+        "fact_weight": round(state.fact_weight, 2), "stall": state.stall, "direction": state.direction,
+        "wrong_guesses": state.wrong_guesses, "is_guess": result.is_guess, "llm_s": round(llm_s, 2),
+    }))
+    with open("replay.jsonl", "a", encoding="utf-8") as f:       # for offline replays
+        f.write(json.dumps({"heard": heard, "result": result.model_dump()}) + "\n")
+        
+
 # ------------------------------------------------------------------ 
 # game
 async def game():
@@ -644,18 +862,19 @@ async def game():
         #     Let me know when you are ready to start!
         # </speak>
         # """
+        state = reset_round() # Start with empty round
 
         greeting = """
-                
-                    Hi, I'm Lisa! Are you ready for a game of “Who am I”? 
+                    Hi, I'm Lisa! Let's play a game of “Who am I”! 
                     Take any celebrity, fictional character, animal or object in mind and I will try to guess it.
                     Let me know when you are ready to start!
                 """
         print("Saying: ", greeting)
         # await speak(greeting)
         await speak_stream(greeting)
-        last_was_guess = False
+        turn = 0
         while True:
+            new_rest_pose()
             heard = await listen_once()
             print("Heard: ", heard)
             if not heard:
@@ -666,23 +885,38 @@ async def game():
                 await speak("Goodbye!")
                 break
 
-            result = await ask_llm(heard)
-            #conf_score = result.confidence
-            #interpretation = recognize_answer(heard)
-            interpretation = update_state(state, heard, result)
-            #CONFIDENCE = score_conf(CONFIDENCE, heard, result.remove_topic)
             play_emote("listening", k=0.6)            # thinking while the LLM generates
-            result = await ask_llm(heard)
-            interpretation = update_state(state, heard, result)
+
+            was_guess = state.pending_guess           # capture BEFORE update_state overwrites it
+            t0 = time.perf_counter()
+            result = await ask_with_gate(heard, state)
+            llm_s = time.perf_counter() - t0
+
+            before = state.confidence
+            kind = update_state(state, heard, result)
             current_confidence = state.confidence
-            react_to_answer(heard, state.confidence, was_guess=last_was_guess)
+            turn += 1
+            log_turn(turn, heard, kind, state, result, before, llm_s)
+            react_to_answer(heard, state.confidence, was_guess=was_guess)
+
+            if state.wrong_guesses >= MAX_GUESSES:
+                await speak_stream("I'm out of guesses, you win this round! Who were you?")
+                state = reset_round() # Reset game when Furhat is out of guesses and start over
+                continue
+
             await asyncio.sleep(1.5)
+            await express_confidence(state.confidence)    # Add expression 
+            # await speak(result.content)             # speak response
+            await speak_stream(result.content)
+            if state.won:
+                state = reset_round() # Reset round if game was won by Furhat
+            # await furhat.request_face_reset()
             
-            print("\n--- GAME STATE ---")
-            print(result.model_dump_json(indent=2))
-            print(f"user said: {heard!r} -> {interpretation}, confidence: {state.confidence}")
-            print(f"pending={state.pending_topic} topics={state.topics} facts={state.fact_weight}")
-            print("\nFurhat says:", result.content)
+            # print("\n--- GAME STATE ---")
+            # print(result.model_dump_json(indent=2))
+            # print(f"user said: {heard!r} -> {interpretation}, confidence: {state.confidence}")
+            # print(f"pending={state.pending_topic} topics={state.topics} facts={state.fact_weight}")
+            # print("\nFurhat says:", result.content)
             # params = {
             #             "BROW_UP_LEFT": 0.8,
             #             "BROW_UP_RIGHT": 0.8,
@@ -691,15 +925,10 @@ async def game():
             #         }
             # await furhat.request_face_params(params)
 
-            await express_confidence(state.confidence)    # Add expression 
-            # await speak(result.content)             # speak response
-            await speak_stream(result.content)
-            # await furhat.request_face_reset()
-
     finally:
         face_task.cancel()
         try:
-            await furhat.request_face_reset()
+            # await furhat.request_face_reset()
             await furhat.request_listen_stop()
         except Exception:
             pass

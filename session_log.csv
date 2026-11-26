@@ -1,4 +1,465 @@
 t_seconds,wall_time,event,text
-0.0,2026-11-21T21:50:09.029,start,
-1.367,2026-11-21T21:50:10.396,furhat_speak_start,"Hi! Welcome to 'Who Am I with Furhat'. Take a celebrity, fictional character, animal or object in mind and I will try to guess it. Let me know when you are ready to start!"
-8.681,2026-11-21T21:50:17.710,stop,
+0.0,2026-11-26T22:47:02.586,start,
+0.376,2026-11-26T22:47:02.962,furhat_speak_start,"Hi, I'm Lisa!"
+1.724,2026-11-26T22:47:04.310,furhat_speak_end,"Hi, I'm Lisa!"
+1.727,2026-11-26T22:47:04.313,furhat_speak_start,Let's play a game of “Who am I”!
+3.636,2026-11-26T22:47:06.221,furhat_speak_end,Let's play a game of “Who am I”!
+3.64,2026-11-26T22:47:06.226,furhat_speak_start,"Take any celebrity, fictional character, animal or object in mind and I will try to guess it."
+9.2,2026-11-26T22:47:11.786,furhat_speak_end,"Take any celebrity, fictional character, animal or object in mind and I will try to guess it."
+9.204,2026-11-26T22:47:11.790,furhat_speak_start,Let me know when you are ready to start!
+11.065,2026-11-26T22:47:13.651,furhat_speak_end,Let me know when you are ready to start!
+11.065,2026-11-26T22:47:13.651,listen_start,
+12.201,2026-11-26T22:47:14.787,emote,listening/AttentiveTilt k=0.60 conf=0
+13.682,2026-11-26T22:47:16.268,user_speech,I'm really
+13.682,2026-11-26T22:47:16.268,emote,listening/ListeningNod k=0.60 conf=0
+23.622,2026-11-26T22:47:26.208,turn,"{""turn"": 1, ""heard"": ""I'm really"", ""kind"": ""unknown"", ""conf_before"": 0, ""conf_after"": 0, ""fact_weight"": 0.0, ""stall"": 0, ""direction"": """", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 9.94}"
+25.123,2026-11-26T22:47:27.709,emote,low/GazeAway k=1.00 conf=0
+25.127,2026-11-26T22:47:27.713,furhat_speak_start,Are you a celebrity?
+26.256,2026-11-26T22:47:28.842,furhat_speak_end,Are you a celebrity?
+26.256,2026-11-26T22:47:28.842,listen_start,
+27.304,2026-11-26T22:47:29.890,emote,listening/Thinking k=0.60 conf=0
+28.662,2026-11-26T22:47:31.248,user_speech,no
+28.662,2026-11-26T22:47:31.248,emote,listening/AttentiveTilt k=0.60 conf=0
+30.861,2026-11-26T22:47:33.447,turn,"{""turn"": 2, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 0, ""conf_after"": 10, ""fact_weight"": 0.0, ""stall"": 0, ""direction"": ""fictional_character"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.2}"
+30.862,2026-11-26T22:47:33.447,emote,no/Confused k=0.80 conf=10
+32.362,2026-11-26T22:47:34.948,emote,low/Puzzled k=0.75 conf=10
+32.366,2026-11-26T22:47:34.952,furhat_speak_start,"Okay, so not a celebrity."
+34.509,2026-11-26T22:47:37.095,furhat_speak_end,"Okay, so not a celebrity."
+34.513,2026-11-26T22:47:37.098,furhat_speak_start,Is it a fictional character then?
+36.249,2026-11-26T22:47:38.835,furhat_speak_end,Is it a fictional character then?
+36.249,2026-11-26T22:47:38.835,listen_start,
+37.169,2026-11-26T22:47:39.754,emote,listening/Interested k=0.60 conf=10
+38.277,2026-11-26T22:47:40.863,user_speech,yes
+38.277,2026-11-26T22:47:40.863,emote,listening/AttentiveTilt k=0.60 conf=10
+40.585,2026-11-26T22:47:43.171,turn,"{""turn"": 3, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 10, ""conf_after"": 30, ""fact_weight"": 0.0, ""stall"": 0, ""direction"": ""fictional_character"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.31}"
+40.585,2026-11-26T22:47:43.171,emote,yes/Smile k=0.72 conf=30
+42.086,2026-11-26T22:47:44.672,emote,low/GazeAway k=0.25 conf=30
+42.089,2026-11-26T22:47:44.675,furhat_speak_start,Is this character from a movie or TV show?
+44.671,2026-11-26T22:47:47.257,furhat_speak_end,Is this character from a movie or TV show?
+44.671,2026-11-26T22:47:47.257,listen_start,
+46.025,2026-11-26T22:47:48.611,emote,listening/Interested k=0.60 conf=30
+48.076,2026-11-26T22:47:50.662,user_speech,yes
+48.076,2026-11-26T22:47:50.662,emote,listening/Thinking k=0.60 conf=30
+51.076,2026-11-26T22:47:53.662,turn,"{""turn"": 4, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 30, ""conf_after"": 45, ""fact_weight"": 1.0, ""stall"": 0, ""direction"": ""fictional_character"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 3.0}"
+51.076,2026-11-26T22:47:53.662,emote,yes/Smile k=0.78 conf=45
+52.578,2026-11-26T22:47:55.163,emote,mid/BrowRaise k=0.54 conf=45
+52.581,2026-11-26T22:47:55.167,furhat_speak_start,"Is this character from a movie that’s part of a larger franchise, like Marvel or Star Wars?"
+57.974,2026-11-26T22:48:00.560,furhat_speak_end,"Is this character from a movie that’s part of a larger franchise, like Marvel or Star Wars?"
+57.974,2026-11-26T22:48:00.560,listen_start,
+59.183,2026-11-26T22:48:01.769,emote,listening/Interested k=0.60 conf=45
+60.167,2026-11-26T22:48:02.752,user_speech,no
+60.167,2026-11-26T22:48:02.752,emote,listening/AttentiveTilt k=0.60 conf=45
+63.224,2026-11-26T22:48:05.810,turn,"{""turn"": 5, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 45, ""conf_after"": 52, ""fact_weight"": 1.5, ""stall"": 1, ""direction"": ""fictional_character"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 3.06}"
+63.224,2026-11-26T22:48:05.810,emote,no/Confused k=0.80 conf=52
+64.725,2026-11-26T22:48:07.310,emote,mid/BrowRaise k=0.60 conf=52
+64.729,2026-11-26T22:48:07.315,furhat_speak_start,Is this character known for being a hero or a villain?
+67.544,2026-11-26T22:48:10.130,furhat_speak_end,Is this character known for being a hero or a villain?
+67.544,2026-11-26T22:48:10.130,listen_start,
+68.718,2026-11-26T22:48:11.304,emote,listening/Interested k=0.60 conf=52
+70.862,2026-11-26T22:48:13.448,user_speech,not really
+70.862,2026-11-26T22:48:13.448,emote,listening/ListeningNod k=0.60 conf=52
+74.14,2026-11-26T22:48:16.726,turn,"{""turn"": 6, ""heard"": ""not really"", ""kind"": ""no"", ""conf_before"": 52, ""conf_after"": 58, ""fact_weight"": 2.0, ""stall"": 2, ""direction"": ""fictional_character"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 3.28}"
+75.64,2026-11-26T22:48:18.226,emote,mid/SmallNod k=0.65 conf=58
+75.643,2026-11-26T22:48:18.229,furhat_speak_start,Does this character have magical or supernatural abilities?
+78.901,2026-11-26T22:48:21.487,furhat_speak_end,Does this character have magical or supernatural abilities?
+78.902,2026-11-26T22:48:21.487,listen_start,
+80.373,2026-11-26T22:48:22.959,emote,listening/ListeningNod k=0.60 conf=58
+82.319,2026-11-26T22:48:24.905,user_speech,not really
+82.319,2026-11-26T22:48:24.905,emote,listening/Thinking k=0.60 conf=58
+84.987,2026-11-26T22:48:27.573,turn,"{""turn"": 7, ""heard"": ""not really"", ""kind"": ""no"", ""conf_before"": 58, ""conf_after"": 63, ""fact_weight"": 2.5, ""stall"": 3, ""direction"": ""fictional_character"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.67}"
+86.488,2026-11-26T22:48:29.073,emote,mid/Thoughtful k=0.70 conf=63
+86.491,2026-11-26T22:48:29.077,furhat_speak_start,Is this character from an animated movie?
+88.865,2026-11-26T22:48:31.451,furhat_speak_end,Is this character from an animated movie?
+88.865,2026-11-26T22:48:31.451,listen_start,
+89.675,2026-11-26T22:48:32.261,emote,listening/ListeningNod k=0.60 conf=63
+90.991,2026-11-26T22:48:33.577,user_speech,no
+90.991,2026-11-26T22:48:33.577,emote,listening/Interested k=0.60 conf=63
+93.72,2026-11-26T22:48:36.306,turn,"{""turn"": 8, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 63, ""conf_after"": 65, ""fact_weight"": 2.76, ""stall"": 4, ""direction"": ""fictional_character"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.73}"
+93.72,2026-11-26T22:48:36.306,emote,no/Confused k=0.80 conf=65
+95.221,2026-11-26T22:48:37.807,emote,mid/SmallNod k=0.71 conf=65
+95.224,2026-11-26T22:48:37.810,furhat_speak_start,"Could you give me a tiny hint, like a word or phrase associated with this character?"
+99.823,2026-11-26T22:48:42.409,furhat_speak_end,"Could you give me a tiny hint, like a word or phrase associated with this character?"
+99.823,2026-11-26T22:48:42.409,listen_start,
+100.888,2026-11-26T22:48:43.474,emote,listening/ListeningNod k=0.60 conf=65
+105.244,2026-11-26T22:48:47.829,emote,listening/Thinking k=0.60 conf=65
+107.936,2026-11-26T22:48:50.522,listen_start,
+108.77,2026-11-26T22:48:51.356,emote,listening/AttentiveTilt k=0.60 conf=65
+113.073,2026-11-26T22:48:55.659,emote,listening/Thinking k=0.60 conf=65
+113.651,2026-11-26T22:48:56.237,user_speech,resource very difficult crimes
+113.651,2026-11-26T22:48:56.237,emote,listening/AttentiveTilt k=0.60 conf=65
+115.861,2026-11-26T22:48:58.447,turn,"{""turn"": 9, ""heard"": ""resource very difficult crimes"", ""kind"": ""unknown"", ""conf_before"": 65, ""conf_after"": 65, ""fact_weight"": 2.76, ""stall"": 4, ""direction"": ""detective_or_investigator"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.21}"
+117.362,2026-11-26T22:48:59.948,emote,mid/SmallNod k=0.71 conf=65
+117.365,2026-11-26T22:48:59.951,furhat_speak_start,Is this character a detective or investigator?
+119.913,2026-11-26T22:49:02.499,furhat_speak_end,Is this character a detective or investigator?
+119.913,2026-11-26T22:49:02.499,listen_start,
+121.342,2026-11-26T22:49:03.927,emote,listening/Thinking k=0.60 conf=65
+122.227,2026-11-26T22:49:04.813,user_speech,yes
+122.227,2026-11-26T22:49:04.813,emote,listening/Interested k=0.60 conf=65
+124.817,2026-11-26T22:49:07.403,turn,"{""turn"": 10, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 65, ""conf_after"": 73, ""fact_weight"": 3.76, ""stall"": 0, ""direction"": ""detective_or_investigator"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.59}"
+124.817,2026-11-26T22:49:07.403,emote,yes/Smile k=0.89 conf=73
+126.319,2026-11-26T22:49:08.905,emote,mid/SmallNod k=0.78 conf=73
+126.322,2026-11-26T22:49:08.908,furhat_speak_start,Is this character known for using a specific gadget or tool to solve crimes?
+130.671,2026-11-26T22:49:13.257,furhat_speak_end,Is this character known for using a specific gadget or tool to solve crimes?
+130.672,2026-11-26T22:49:13.257,listen_start,
+131.912,2026-11-26T22:49:14.497,emote,listening/ListeningNod k=0.60 conf=73
+133.389,2026-11-26T22:49:15.974,user_speech,no
+133.389,2026-11-26T22:49:15.974,emote,listening/Thinking k=0.60 conf=73
+136.471,2026-11-26T22:49:19.056,turn,"{""turn"": 11, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 73, ""conf_after"": 76, ""fact_weight"": 4.26, ""stall"": 1, ""direction"": ""detective_or_investigator"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 3.08}"
+136.471,2026-11-26T22:49:19.057,emote,no/Confused k=0.80 conf=76
+137.971,2026-11-26T22:49:20.557,emote,high/Smile k=0.62 conf=76
+137.974,2026-11-26T22:49:20.560,furhat_speak_start,Are you a fictional character based on a real person?
+140.867,2026-11-26T22:49:23.453,furhat_speak_end,Are you a fictional character based on a real person?
+140.867,2026-11-26T22:49:23.453,listen_start,
+142.173,2026-11-26T22:49:24.759,emote,listening/Thinking k=0.60 conf=76
+144.802,2026-11-26T22:49:27.387,emote,listening/AttentiveTilt k=0.60 conf=76
+144.884,2026-11-26T22:49:27.469,user_speech,amateur
+144.884,2026-11-26T22:49:27.469,emote,listening/Interested k=0.60 conf=76
+149.21,2026-11-26T22:49:31.795,turn,"{""turn"": 12, ""heard"": ""amateur"", ""kind"": ""unknown"", ""conf_before"": 76, ""conf_after"": 76, ""fact_weight"": 4.26, ""stall"": 1, ""direction"": ""detective_or_investigator"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 4.33}"
+150.711,2026-11-26T22:49:33.296,emote,high/Oh k=0.62 conf=76
+150.714,2026-11-26T22:49:33.299,furhat_speak_start,Is this character from a movie released in the last 20 years?
+154.14,2026-11-26T22:49:36.725,furhat_speak_end,Is this character from a movie released in the last 20 years?
+154.14,2026-11-26T22:49:36.726,listen_start,
+154.987,2026-11-26T22:49:37.573,emote,listening/Thinking k=0.60 conf=76
+158.175,2026-11-26T22:49:40.761,emote,listening/Interested k=0.60 conf=76
+159.581,2026-11-26T22:49:42.167,user_speech,yes
+159.581,2026-11-26T22:49:42.167,emote,listening/Interested k=0.60 conf=76
+162.194,2026-11-26T22:49:44.780,turn,"{""turn"": 13, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 76, ""conf_after"": 81, ""fact_weight"": 5.26, ""stall"": 0, ""direction"": ""detective_or_investigator"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.61}"
+162.194,2026-11-26T22:49:44.780,emote,yes/Smile k=0.92 conf=81
+163.695,2026-11-26T22:49:46.281,emote,high/SlowNod k=0.70 conf=81
+163.698,2026-11-26T22:49:46.284,furhat_speak_start,Is this character male?
+165.042,2026-11-26T22:49:47.627,furhat_speak_end,Is this character male?
+165.042,2026-11-26T22:49:47.627,listen_start,
+166.288,2026-11-26T22:49:48.874,emote,listening/ListeningNod k=0.60 conf=81
+167.855,2026-11-26T22:49:50.441,user_speech,yes
+167.856,2026-11-26T22:49:50.441,emote,listening/ListeningNod k=0.60 conf=81
+170.974,2026-11-26T22:49:53.560,turn,"{""turn"": 14, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 81, ""conf_after"": 85, ""fact_weight"": 6.26, ""stall"": 0, ""direction"": ""detective_or_investigator"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 3.12}"
+170.974,2026-11-26T22:49:53.560,emote,yes/Smile k=0.94 conf=85
+172.476,2026-11-26T22:49:55.062,emote,high/SlowNod k=0.76 conf=85
+172.479,2026-11-26T22:49:55.065,furhat_speak_start,Is this character known for wearing a trench coat?
+175.067,2026-11-26T22:49:57.653,furhat_speak_end,Is this character known for wearing a trench coat?
+175.067,2026-11-26T22:49:57.653,listen_start,
+176.238,2026-11-26T22:49:58.824,emote,listening/Thinking k=0.60 conf=85
+179.579,2026-11-26T22:50:02.165,emote,listening/AttentiveTilt k=0.60 conf=85
+179.887,2026-11-26T22:50:02.473,user_speech,I think so
+179.887,2026-11-26T22:50:02.473,emote,listening/Thinking k=0.60 conf=85
+182.9,2026-11-26T22:50:05.486,turn,"{""turn"": 15, ""heard"": ""I think so"", ""kind"": ""unknown"", ""conf_before"": 85, ""conf_after"": 85, ""fact_weight"": 6.26, ""stall"": 0, ""direction"": ""detective_or_investigator"", ""wrong_guesses"": 0, ""is_guess"": true, ""llm_s"": 3.01}"
+184.4,2026-11-26T22:50:06.986,emote,high/Oh k=0.76 conf=85
+184.403,2026-11-26T22:50:06.989,furhat_speak_start,Is this character named **Veronica Mars**?
+186.752,2026-11-26T22:50:09.337,furhat_speak_end,Is this character named **Veronica Mars**?
+186.752,2026-11-26T22:50:09.338,listen_start,
+187.924,2026-11-26T22:50:10.509,emote,listening/AttentiveTilt k=0.60 conf=85
+189.068,2026-11-26T22:50:11.654,user_speech,no
+189.068,2026-11-26T22:50:11.654,emote,listening/Thinking k=0.60 conf=85
+192.035,2026-11-26T22:50:14.621,guess_blocked,conf=73 thr=88: Is this character named **Sherlock Holmes**?
+195.276,2026-11-26T22:50:17.861,turn,"{""turn"": 16, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 85, ""conf_after"": 73, ""fact_weight"": 3.76, ""stall"": 0, ""direction"": """", ""wrong_guesses"": 1, ""is_guess"": false, ""llm_s"": 6.21}"
+195.276,2026-11-26T22:50:17.862,emote,wrong/Surprise k=0.80 conf=73
+196.776,2026-11-26T22:50:19.362,emote,mid/Thoughtful k=0.78 conf=73
+196.779,2026-11-26T22:50:19.365,furhat_speak_start,Is this character from a movie where the main setting is a high school?
+200.213,2026-11-26T22:50:22.799,furhat_speak_end,Is this character from a movie where the main setting is a high school?
+200.213,2026-11-26T22:50:22.799,listen_start,
+201.558,2026-11-26T22:50:24.144,emote,listening/AttentiveTilt k=0.60 conf=73
+202.927,2026-11-26T22:50:25.512,user_speech,no
+202.927,2026-11-26T22:50:25.512,emote,listening/Interested k=0.60 conf=73
+206.67,2026-11-26T22:50:29.256,turn,"{""turn"": 17, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 73, ""conf_after"": 76, ""fact_weight"": 4.26, ""stall"": 1, ""direction"": ""amateur_detective_or_investigator"", ""wrong_guesses"": 1, ""is_guess"": false, ""llm_s"": 3.74}"
+206.67,2026-11-26T22:50:29.256,emote,no/Confused k=0.80 conf=76
+208.17,2026-11-26T22:50:30.756,emote,high/SlowNod k=0.62 conf=76
+208.173,2026-11-26T22:50:30.759,furhat_speak_start,Is this character from a movie where the main character is a teenager?
+211.78,2026-11-26T22:50:34.366,furhat_speak_end,Is this character from a movie where the main character is a teenager?
+211.78,2026-11-26T22:50:34.366,listen_start,
+212.794,2026-11-26T22:50:35.379,emote,listening/Interested k=0.60 conf=76
+214.006,2026-11-26T22:50:36.592,user_speech,no
+214.006,2026-11-26T22:50:36.592,emote,listening/AttentiveTilt k=0.60 conf=76
+217.328,2026-11-26T22:50:39.914,turn,"{""turn"": 18, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 76, ""conf_after"": 79, ""fact_weight"": 4.76, ""stall"": 2, ""direction"": ""amateur_detective_or_investigator"", ""wrong_guesses"": 1, ""is_guess"": false, ""llm_s"": 3.32}"
+217.328,2026-11-26T22:50:39.914,emote,no/Confused k=0.80 conf=79
+218.829,2026-11-26T22:50:41.415,emote,high/Smile k=0.66 conf=79
+218.832,2026-11-26T22:50:41.418,furhat_speak_start,Is this character from a movie where the main character is a lawyer?
+222.347,2026-11-26T22:50:44.932,furhat_speak_end,Is this character from a movie where the main character is a lawyer?
+222.347,2026-11-26T22:50:44.932,listen_start,
+223.819,2026-11-26T22:50:46.405,emote,listening/AttentiveTilt k=0.60 conf=79
+225.265,2026-11-26T22:50:47.851,user_speech,no
+225.265,2026-11-26T22:50:47.851,emote,listening/Interested k=0.60 conf=79
+228.635,2026-11-26T22:50:51.221,turn,"{""turn"": 19, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 79, ""conf_after"": 81, ""fact_weight"": 5.26, ""stall"": 3, ""direction"": ""amateur_detective_or_investigator"", ""wrong_guesses"": 1, ""is_guess"": false, ""llm_s"": 3.37}"
+228.635,2026-11-26T22:50:51.221,emote,no/Confused k=0.80 conf=81
+230.137,2026-11-26T22:50:52.723,emote,high/Smile k=0.70 conf=81
+230.14,2026-11-26T22:50:52.726,furhat_speak_start,Is this character from a movie where the protagonist is a journalist?
+233.725,2026-11-26T22:50:56.311,furhat_speak_end,Is this character from a movie where the protagonist is a journalist?
+233.725,2026-11-26T22:50:56.311,listen_start,
+234.961,2026-11-26T22:50:57.547,emote,listening/Thinking k=0.60 conf=81
+236.55,2026-11-26T22:50:59.136,user_speech,no
+236.55,2026-11-26T22:50:59.136,emote,listening/ListeningNod k=0.60 conf=81
+240.455,2026-11-26T22:51:03.041,turn,"{""turn"": 20, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 81, ""conf_after"": 81, ""fact_weight"": 5.3, ""stall"": 4, ""direction"": ""amateur_detective_or_investigator"", ""wrong_guesses"": 1, ""is_guess"": false, ""llm_s"": 3.91}"
+240.456,2026-11-26T22:51:03.041,emote,no/Confused k=0.80 conf=81
+241.956,2026-11-26T22:51:04.542,emote,high/Smile k=0.70 conf=81
+241.959,2026-11-26T22:51:04.545,furhat_speak_start,I’m narrowing it down but still stuck!
+244.159,2026-11-26T22:51:06.745,furhat_speak_end,I’m narrowing it down but still stuck!
+244.163,2026-11-26T22:51:06.748,furhat_speak_start,"Could you give me one more tiny clue, like a single word or phrase related to this character’s name or appearance?"
+250.497,2026-11-26T22:51:13.083,furhat_speak_end,"Could you give me one more tiny clue, like a single word or phrase related to this character’s name or appearance?"
+250.497,2026-11-26T22:51:13.083,listen_start,
+251.675,2026-11-26T22:51:14.260,emote,listening/AttentiveTilt k=0.60 conf=81
+255.053,2026-11-26T22:51:17.639,emote,listening/Thinking k=0.60 conf=81
+258.223,2026-11-26T22:51:20.808,emote,listening/Thinking k=0.60 conf=81
+258.629,2026-11-26T22:51:21.215,listen_start,
+259.541,2026-11-26T22:51:22.127,emote,listening/Thinking k=0.60 conf=81
+262.586,2026-11-26T22:51:25.171,emote,listening/Interested k=0.60 conf=81
+265.647,2026-11-26T22:51:28.233,emote,listening/Thinking k=0.60 conf=81
+266.631,2026-11-26T22:51:29.217,user_speech,sometimes see where is a very particular hat
+266.631,2026-11-26T22:51:29.217,emote,listening/Interested k=0.60 conf=81
+270.195,2026-11-26T22:51:32.780,turn,"{""turn"": 21, ""heard"": ""sometimes see where is a very particular hat"", ""kind"": ""uncertain"", ""conf_before"": 81, ""conf_after"": 80, ""fact_weight"": 5.1, ""stall"": 5, ""direction"": ""amateur_detective_or_investigator"", ""wrong_guesses"": 1, ""is_guess"": false, ""llm_s"": 3.56}"
+271.696,2026-11-26T22:51:34.282,emote,high/Smile k=0.68 conf=80
+271.699,2026-11-26T22:51:34.285,furhat_speak_start,Is this character known for wearing a fedora or a similar hat?
+275.193,2026-11-26T22:51:37.779,furhat_speak_end,Is this character known for wearing a fedora or a similar hat?
+275.193,2026-11-26T22:51:37.779,listen_start,
+276.444,2026-11-26T22:51:39.030,emote,listening/Interested k=0.60 conf=80
+279.412,2026-11-26T22:51:41.997,user_speech,no not a fedora
+279.412,2026-11-26T22:51:41.997,emote,listening/Thinking k=0.60 conf=80
+283.011,2026-11-26T22:51:45.597,turn,"{""turn"": 22, ""heard"": ""no not a fedora"", ""kind"": ""no"", ""conf_before"": 80, ""conf_after"": 81, ""fact_weight"": 5.15, ""stall"": 6, ""direction"": ""amateur_detective_or_investigator"", ""wrong_guesses"": 1, ""is_guess"": false, ""llm_s"": 3.6}"
+283.011,2026-11-26T22:51:45.597,emote,no/Confused k=0.80 conf=81
+284.512,2026-11-26T22:51:47.097,emote,high/SlowNod k=0.70 conf=81
+284.515,2026-11-26T22:51:47.101,furhat_speak_start,Is this character from a movie where the main character is a private eye or investigator?
+289.245,2026-11-26T22:51:51.831,furhat_speak_end,Is this character from a movie where the main character is a private eye or investigator?
+289.245,2026-11-26T22:51:51.831,listen_start,
+290.178,2026-11-26T22:51:52.764,emote,listening/ListeningNod k=0.60 conf=81
+291.865,2026-11-26T22:51:54.450,user_speech,yes
+291.865,2026-11-26T22:51:54.450,emote,listening/Interested k=0.60 conf=81
+295.322,2026-11-26T22:51:57.908,turn,"{""turn"": 23, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 81, ""conf_after"": 85, ""fact_weight"": 6.15, ""stall"": 0, ""direction"": ""amateur_detective_or_investigator"", ""wrong_guesses"": 1, ""is_guess"": false, ""llm_s"": 3.46}"
+295.322,2026-11-26T22:51:57.908,emote,yes/Smile k=0.94 conf=85
+296.822,2026-11-26T22:51:59.408,emote,high/SlowNod k=0.76 conf=85
+296.825,2026-11-26T22:51:59.411,furhat_speak_start,Is this character named **Columbo**?
+298.763,2026-11-26T22:52:01.349,furhat_speak_end,Is this character named **Columbo**?
+298.763,2026-11-26T22:52:01.349,listen_start,
+300.014,2026-11-26T22:52:02.600,emote,listening/Thinking k=0.60 conf=85
+300.974,2026-11-26T22:52:03.560,user_speech,no
+300.974,2026-11-26T22:52:03.560,emote,listening/Interested k=0.60 conf=85
+304.579,2026-11-26T22:52:07.165,turn,"{""turn"": 24, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 85, ""conf_after"": 87, ""fact_weight"": 6.65, ""stall"": 1, ""direction"": ""amateur_detective_or_investigator"", ""wrong_guesses"": 1, ""is_guess"": false, ""llm_s"": 3.6}"
+304.579,2026-11-26T22:52:07.165,emote,no/Confused k=0.80 conf=87
+306.079,2026-11-26T22:52:08.665,emote,high/SlowNod k=0.79 conf=87
+306.082,2026-11-26T22:52:08.668,furhat_speak_start,Is this character named **Sherlock** (like Sherlock Holmes)?
+309.305,2026-11-26T22:52:11.891,furhat_speak_end,Is this character named **Sherlock** (like Sherlock Holmes)?
+309.305,2026-11-26T22:52:11.891,listen_start,
+310.126,2026-11-26T22:52:12.712,emote,listening/Thinking k=0.60 conf=87
+311.924,2026-11-26T22:52:14.510,user_speech,yes
+311.924,2026-11-26T22:52:14.510,emote,listening/ListeningNod k=0.60 conf=87
+314.91,2026-11-26T22:52:17.496,turn,"{""turn"": 25, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 87, ""conf_after"": 90, ""fact_weight"": 7.65, ""stall"": 0, ""direction"": ""amateur_detective_or_investigator"", ""wrong_guesses"": 1, ""is_guess"": true, ""llm_s"": 2.99}"
+314.91,2026-11-26T22:52:17.496,emote,yes/Smile k=0.96 conf=90
+316.411,2026-11-26T22:52:18.997,emote,high/Smile k=0.84 conf=90
+316.415,2026-11-26T22:52:19.000,furhat_speak_start,Is this character **Sherlock Holmes**?
+318.361,2026-11-26T22:52:20.947,furhat_speak_end,Is this character **Sherlock Holmes**?
+318.361,2026-11-26T22:52:20.947,listen_start,
+319.86,2026-11-26T22:52:22.446,emote,listening/AttentiveTilt k=0.60 conf=90
+321.484,2026-11-26T22:52:24.070,user_speech,yeah you got it
+321.484,2026-11-26T22:52:24.070,emote,listening/Interested k=0.60 conf=90
+323.862,2026-11-26T22:52:26.448,turn,"{""turn"": 26, ""heard"": ""yeah you got it"", ""kind"": ""yes"", ""conf_before"": 90, ""conf_after"": 90, ""fact_weight"": 7.65, ""stall"": 0, ""direction"": ""amateur_detective_or_investigator"", ""wrong_guesses"": 1, ""is_guess"": true, ""llm_s"": 2.38}"
+323.862,2026-11-26T22:52:26.448,emote,yes/Smile k=0.96 conf=90
+325.363,2026-11-26T22:52:27.948,emote,high/Oh k=0.84 conf=90
+325.366,2026-11-26T22:52:27.952,furhat_speak_start,Got it!
+325.862,2026-11-26T22:52:28.448,furhat_speak_end,Got it!
+325.865,2026-11-26T22:52:28.451,furhat_speak_start,You’re **Sherlock Holmes**!
+327.217,2026-11-26T22:52:29.803,furhat_speak_end,You’re **Sherlock Holmes**!
+327.217,2026-11-26T22:52:29.803,listen_start,
+328.304,2026-11-26T22:52:30.890,emote,listening/ListeningNod k=0.60 conf=90
+331.867,2026-11-26T22:52:34.453,emote,listening/ListeningNod k=0.60 conf=90
+333.732,2026-11-26T22:52:36.318,user_speech,that's correct
+333.732,2026-11-26T22:52:36.318,emote,listening/ListeningNod k=0.60 conf=90
+336.565,2026-11-26T22:52:39.150,turn,"{""turn"": 27, ""heard"": ""that's correct"", ""kind"": ""yes"", ""conf_before"": 0, ""conf_after"": 0, ""fact_weight"": 0.0, ""stall"": 1, ""direction"": ""living_or_not"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.83}"
+336.565,2026-11-26T22:52:39.151,emote,yes/Smile k=0.60 conf=0
+338.066,2026-11-26T22:52:40.652,emote,low/GazeAway k=1.00 conf=0
+338.073,2026-11-26T22:52:40.659,furhat_speak_start,"Okay, let’s start!"
+339.548,2026-11-26T22:52:42.134,furhat_speak_end,"Okay, let’s start!"
+339.551,2026-11-26T22:52:42.137,furhat_speak_start,Is it a living thing?
+340.84,2026-11-26T22:52:43.426,furhat_speak_end,Is it a living thing?
+340.84,2026-11-26T22:52:43.426,listen_start,
+341.944,2026-11-26T22:52:44.530,emote,listening/AttentiveTilt k=0.60 conf=0
+344.763,2026-11-26T22:52:47.349,user_speech,yes
+344.763,2026-11-26T22:52:47.349,emote,listening/ListeningNod k=0.60 conf=0
+347.306,2026-11-26T22:52:49.892,turn,"{""turn"": 28, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 0, ""conf_after"": 15, ""fact_weight"": 1.0, ""stall"": 0, ""direction"": ""living_or_not"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.54}"
+347.306,2026-11-26T22:52:49.892,emote,yes/Smile k=0.66 conf=15
+348.807,2026-11-26T22:52:51.393,emote,low/BrowFrown k=0.62 conf=15
+348.81,2026-11-26T22:52:51.396,furhat_speak_start,"So it’s either a celebrity, fictional character, or animal!"
+352.624,2026-11-26T22:52:55.210,furhat_speak_end,"So it’s either a celebrity, fictional character, or animal!"
+352.628,2026-11-26T22:52:55.214,furhat_speak_start,Is it a celebrity?
+353.793,2026-11-26T22:52:56.379,furhat_speak_end,Is it a celebrity?
+353.793,2026-11-26T22:52:56.379,listen_start,
+354.801,2026-11-26T22:52:57.386,emote,listening/Interested k=0.60 conf=15
+357.107,2026-11-26T22:52:59.693,user_speech,no
+357.107,2026-11-26T22:52:59.693,emote,listening/Interested k=0.60 conf=15
+359.512,2026-11-26T22:53:02.098,turn,"{""turn"": 29, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 15, ""conf_after"": 18, ""fact_weight"": 0.5, ""stall"": 0, ""direction"": ""animal_or_fictional"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.4}"
+359.512,2026-11-26T22:53:02.098,emote,no/Confused k=0.80 conf=18
+361.013,2026-11-26T22:53:03.599,emote,low/GazeAway k=0.55 conf=18
+361.016,2026-11-26T22:53:03.602,furhat_speak_start,Got it—so it’s either a fictional character or an animal!
+364.383,2026-11-26T22:53:06.969,furhat_speak_end,Got it—so it’s either a fictional character or an animal!
+364.387,2026-11-26T22:53:06.972,furhat_speak_start,Is it an animal?
+365.427,2026-11-26T22:53:08.013,furhat_speak_end,Is it an animal?
+365.427,2026-11-26T22:53:08.013,listen_start,
+366.588,2026-11-26T22:53:09.174,emote,listening/AttentiveTilt k=0.60 conf=18
+368.028,2026-11-26T22:53:10.614,user_speech,yes
+368.028,2026-11-26T22:53:10.614,emote,listening/Interested k=0.60 conf=18
+370.468,2026-11-26T22:53:13.054,turn,"{""turn"": 30, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 18, ""conf_after"": 38, ""fact_weight"": 0.5, ""stall"": 0, ""direction"": ""animal_or_fictional"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.44}"
+370.468,2026-11-26T22:53:13.054,emote,yes/Smile k=0.75 conf=38
+371.969,2026-11-26T22:53:14.555,emote,low/GazeAway k=0.20 conf=38
+371.972,2026-11-26T22:53:14.558,furhat_speak_start,Is it a real animal or a mythical/fictional animal?
+375.388,2026-11-26T22:53:17.974,furhat_speak_end,Is it a real animal or a mythical/fictional animal?
+375.388,2026-11-26T22:53:17.974,listen_start,
+376.387,2026-11-26T22:53:18.973,emote,listening/Interested k=0.60 conf=38
+379.914,2026-11-26T22:53:22.500,user_speech,real
+379.914,2026-11-26T22:53:22.500,emote,listening/ListeningNod k=0.60 conf=38
+382.039,2026-11-26T22:53:24.625,turn,"{""turn"": 31, ""heard"": ""real"", ""kind"": ""unknown"", ""conf_before"": 38, ""conf_after"": 38, ""fact_weight"": 0.5, ""stall"": 0, ""direction"": ""habitat_land"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.12}"
+383.539,2026-11-26T22:53:26.125,emote,low/BrowFrown k=0.20 conf=38
+383.542,2026-11-26T22:53:26.128,furhat_speak_start,Does it live primarily on land?
+385.576,2026-11-26T22:53:28.161,furhat_speak_end,Does it live primarily on land?
+385.576,2026-11-26T22:53:28.161,listen_start,
+386.589,2026-11-26T22:53:29.175,emote,listening/Interested k=0.60 conf=38
+388.465,2026-11-26T22:53:31.051,user_speech,no
+388.465,2026-11-26T22:53:31.051,emote,listening/Interested k=0.60 conf=38
+390.805,2026-11-26T22:53:33.391,turn,"{""turn"": 32, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 38, ""conf_after"": 45, ""fact_weight"": 1.0, ""stall"": 1, ""direction"": ""habitat_land"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.34}"
+390.806,2026-11-26T22:53:33.391,emote,no/Confused k=0.80 conf=45
+392.306,2026-11-26T22:53:34.892,emote,mid/SmallNod k=0.54 conf=45
+392.309,2026-11-26T22:53:34.894,furhat_speak_start,So it lives mostly in water!
+394.123,2026-11-26T22:53:36.709,furhat_speak_end,So it lives mostly in water!
+394.127,2026-11-26T22:53:36.712,furhat_speak_start,Is it a mammal?
+395.106,2026-11-26T22:53:37.692,furhat_speak_end,Is it a mammal?
+395.106,2026-11-26T22:53:37.692,listen_start,
+396.47,2026-11-26T22:53:39.056,emote,listening/ListeningNod k=0.60 conf=45
+397.403,2026-11-26T22:53:39.989,user_speech,no
+397.403,2026-11-26T22:53:39.989,emote,listening/Thinking k=0.60 conf=45
+399.775,2026-11-26T22:53:42.361,turn,"{""turn"": 33, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 45, ""conf_after"": 45, ""fact_weight"": 1.0, ""stall"": 2, ""direction"": ""water_dwelling_non_mammal"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.37}"
+399.775,2026-11-26T22:53:42.361,emote,no/Confused k=0.80 conf=45
+401.276,2026-11-26T22:53:43.861,emote,mid/SmallNod k=0.54 conf=45
+401.279,2026-11-26T22:53:43.865,furhat_speak_start,Is it a fish?
+402.274,2026-11-26T22:53:44.860,furhat_speak_end,Is it a fish?
+402.274,2026-11-26T22:53:44.860,listen_start,
+403.597,2026-11-26T22:53:46.183,emote,listening/AttentiveTilt k=0.60 conf=45
+405.197,2026-11-26T22:53:47.783,user_speech,no
+405.197,2026-11-26T22:53:47.783,emote,listening/Thinking k=0.60 conf=45
+407.808,2026-11-26T22:53:50.394,turn,"{""turn"": 34, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 45, ""conf_after"": 52, ""fact_weight"": 1.5, ""stall"": 3, ""direction"": ""water_dwelling_non_mammal"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.61}"
+407.808,2026-11-26T22:53:50.394,emote,no/Confused k=0.80 conf=52
+409.309,2026-11-26T22:53:51.895,emote,mid/SmallNod k=0.60 conf=52
+409.312,2026-11-26T22:53:51.898,furhat_speak_start,Is it a reptile like a turtle or crocodile?
+411.908,2026-11-26T22:53:54.494,furhat_speak_end,Is it a reptile like a turtle or crocodile?
+411.908,2026-11-26T22:53:54.494,listen_start,
+412.949,2026-11-26T22:53:55.535,emote,listening/AttentiveTilt k=0.60 conf=52
+414.221,2026-11-26T22:53:56.807,user_speech,yes
+414.221,2026-11-26T22:53:56.807,emote,listening/Thinking k=0.60 conf=52
+416.475,2026-11-26T22:53:59.061,turn,"{""turn"": 35, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 52, ""conf_after"": 63, ""fact_weight"": 2.5, ""stall"": 0, ""direction"": ""water_dwelling_non_mammal"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.25}"
+416.475,2026-11-26T22:53:59.061,emote,yes/Smile k=0.85 conf=63
+417.976,2026-11-26T22:54:00.562,emote,mid/Thoughtful k=0.70 conf=63
+417.979,2026-11-26T22:54:00.564,furhat_speak_start,Is it something people commonly keep as a pet?
+420.57,2026-11-26T22:54:03.155,furhat_speak_end,Is it something people commonly keep as a pet?
+420.57,2026-11-26T22:54:03.155,listen_start,
+421.784,2026-11-26T22:54:04.370,emote,listening/AttentiveTilt k=0.60 conf=63
+424.733,2026-11-26T22:54:07.319,emote,listening/ListeningNod k=0.60 conf=63
+425.672,2026-11-26T22:54:08.258,user_speech,it is sometimes kept as a pet
+425.672,2026-11-26T22:54:08.258,emote,listening/Interested k=0.60 conf=63
+427.97,2026-11-26T22:54:10.556,turn,"{""turn"": 36, ""heard"": ""it is sometimes kept as a pet"", ""kind"": ""uncertain"", ""conf_before"": 63, ""conf_after"": 65, ""fact_weight"": 2.75, ""stall"": 1, ""direction"": ""water_dwelling_non_mammal"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.3}"
+429.471,2026-11-26T22:54:12.057,emote,mid/BrowRaise k=0.71 conf=65
+429.474,2026-11-26T22:54:12.060,furhat_speak_start,Is it more commonly found in saltwater than freshwater?
+432.614,2026-11-26T22:54:15.200,furhat_speak_end,Is it more commonly found in saltwater than freshwater?
+432.614,2026-11-26T22:54:15.200,listen_start,
+433.475,2026-11-26T22:54:16.061,emote,listening/Thinking k=0.60 conf=65
+436.81,2026-11-26T22:54:19.396,user_speech,I think so boring
+436.81,2026-11-26T22:54:19.396,emote,listening/Thinking k=0.60 conf=65
+438.916,2026-11-26T22:54:21.501,turn,"{""turn"": 37, ""heard"": ""I think so boring"", ""kind"": ""unknown"", ""conf_before"": 65, ""conf_after"": 65, ""fact_weight"": 2.75, ""stall"": 1, ""direction"": ""ocean_vs_freshwater"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.11}"
+440.417,2026-11-26T22:54:23.003,emote,mid/Thoughtful k=0.71 conf=65
+440.42,2026-11-26T22:54:23.006,furhat_speak_start,Is it more likely to be found in the ocean than in rivers or lakes?
+444.104,2026-11-26T22:54:26.690,furhat_speak_end,Is it more likely to be found in the ocean than in rivers or lakes?
+444.104,2026-11-26T22:54:26.690,listen_start,
+445.01,2026-11-26T22:54:27.595,emote,listening/Thinking k=0.60 conf=65
+447.535,2026-11-26T22:54:30.121,emote,listening/Thinking k=0.60 conf=65
+448.004,2026-11-26T22:54:30.590,user_speech,Ocean
+448.004,2026-11-26T22:54:30.590,emote,listening/ListeningNod k=0.60 conf=65
+449.975,2026-11-26T22:54:32.561,turn,"{""turn"": 38, ""heard"": ""Ocean"", ""kind"": ""unknown"", ""conf_before"": 65, ""conf_after"": 65, ""fact_weight"": 2.75, ""stall"": 1, ""direction"": ""ocean_vs_freshwater"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 1.97}"
+451.475,2026-11-26T22:54:34.061,emote,mid/Thoughtful k=0.71 conf=65
+451.478,2026-11-26T22:54:34.064,furhat_speak_start,Is it a turtle?
+452.446,2026-11-26T22:54:35.032,furhat_speak_end,Is it a turtle?
+452.446,2026-11-26T22:54:35.032,listen_start,
+453.346,2026-11-26T22:54:35.932,emote,listening/Interested k=0.60 conf=65
+454.648,2026-11-26T22:54:37.234,user_speech,yes
+454.648,2026-11-26T22:54:37.234,emote,listening/AttentiveTilt k=0.60 conf=65
+456.762,2026-11-26T22:54:39.348,turn,"{""turn"": 39, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 65, ""conf_after"": 73, ""fact_weight"": 3.75, ""stall"": 0, ""direction"": ""shell_visibility"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.11}"
+456.762,2026-11-26T22:54:39.348,emote,yes/Smile k=0.89 conf=73
+458.263,2026-11-26T22:54:40.849,emote,mid/Thoughtful k=0.78 conf=73
+458.266,2026-11-26T22:54:40.852,furhat_speak_start,Does it have a hard shell that people can see clearly?
+461.1,2026-11-26T22:54:43.685,furhat_speak_end,Does it have a hard shell that people can see clearly?
+461.1,2026-11-26T22:54:43.685,listen_start,
+462.386,2026-11-26T22:54:44.972,emote,listening/Thinking k=0.60 conf=73
+463.706,2026-11-26T22:54:46.292,user_speech,yes
+463.706,2026-11-26T22:54:46.292,emote,listening/Interested k=0.60 conf=73
+465.783,2026-11-26T22:54:48.369,guess_blocked,conf=79 thr=85: Is it the species commonly known as the green sea turtle?
+467.837,2026-11-26T22:54:50.422,turn,"{""turn"": 40, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 73, ""conf_after"": 79, ""fact_weight"": 4.75, ""stall"": 0, ""direction"": ""common_ocean_turtle"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 4.13}"
+467.837,2026-11-26T22:54:50.423,emote,yes/Smile k=0.92 conf=79
+469.338,2026-11-26T22:54:51.923,emote,high/Oh k=0.66 conf=79
+469.34,2026-11-26T22:54:51.926,furhat_speak_start,Is it the kind of sea turtle that people often see swimming in the ocean?
+473.319,2026-11-26T22:54:55.905,furhat_speak_end,Is it the kind of sea turtle that people often see swimming in the ocean?
+473.319,2026-11-26T22:54:55.905,listen_start,
+474.345,2026-11-26T22:54:56.931,emote,listening/Thinking k=0.60 conf=79
+475.234,2026-11-26T22:54:57.820,user_speech,yes
+475.234,2026-11-26T22:54:57.820,emote,listening/Thinking k=0.60 conf=79
+476.972,2026-11-26T22:54:59.558,guess_blocked,conf=83 thr=85: Is it the green sea turtle?
+479.084,2026-11-26T22:55:01.670,turn,"{""turn"": 41, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 79, ""conf_after"": 83, ""fact_weight"": 5.75, ""stall"": 0, ""direction"": ""common_ocean_turtle"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 3.85}"
+479.084,2026-11-26T22:55:01.670,emote,yes/Smile k=0.93 conf=83
+480.585,2026-11-26T22:55:03.171,emote,high/Oh k=0.73 conf=83
+480.588,2026-11-26T22:55:03.173,furhat_speak_start,Is it the green sea turtle?
+482.143,2026-11-26T22:55:04.729,furhat_speak_end,Is it the green sea turtle?
+482.143,2026-11-26T22:55:04.729,listen_start,
+483.602,2026-11-26T22:55:06.188,emote,listening/AttentiveTilt k=0.60 conf=83
+484.442,2026-11-26T22:55:07.027,user_speech,yes
+484.442,2026-11-26T22:55:07.027,emote,listening/Interested k=0.60 conf=83
+486.779,2026-11-26T22:55:09.365,turn,"{""turn"": 42, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 83, ""conf_after"": 83, ""fact_weight"": 5.75, ""stall"": 1, ""direction"": ""common_ocean_turtle"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.34}"
+486.78,2026-11-26T22:55:09.365,emote,yes/Smile k=0.93 conf=83
+488.28,2026-11-26T22:55:10.866,emote,high/Oh k=0.73 conf=83
+488.284,2026-11-26T22:55:10.869,furhat_speak_start,Does it have a distinctive greenish color on its shell?
+491.111,2026-11-26T22:55:13.697,furhat_speak_end,Does it have a distinctive greenish color on its shell?
+491.111,2026-11-26T22:55:13.697,listen_start,
+492.604,2026-11-26T22:55:15.189,emote,listening/Thinking k=0.60 conf=83
+496.66,2026-11-26T22:55:19.246,emote,listening/Thinking k=0.60 conf=83
+499.035,2026-11-26T22:55:21.621,user_speech,you're ready just at the green sea turtle that was the answer
+499.035,2026-11-26T22:55:21.621,emote,listening/Interested k=0.60 conf=83
+501.293,2026-11-26T22:55:23.879,turn,"{""turn"": 43, ""heard"": ""you're ready just at the green sea turtle that was the answer"", ""kind"": ""unknown"", ""conf_before"": 83, ""conf_after"": 83, ""fact_weight"": 5.75, ""stall"": 1, ""direction"": ""common_ocean_turtle"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.26}"
+502.794,2026-11-26T22:55:25.380,emote,high/Smile k=0.73 conf=83
+502.797,2026-11-26T22:55:25.383,furhat_speak_start,Is it known for its greenish shell color?
+504.982,2026-11-26T22:55:27.567,furhat_speak_end,Is it known for its greenish shell color?
+504.982,2026-11-26T22:55:27.567,listen_start,
+506.342,2026-11-26T22:55:28.928,emote,listening/Thinking k=0.60 conf=83
+508.082,2026-11-26T22:55:30.668,user_speech,yes
+508.083,2026-11-26T22:55:30.668,emote,listening/ListeningNod k=0.60 conf=83
+510.419,2026-11-26T22:55:33.005,turn,"{""turn"": 44, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 83, ""conf_after"": 87, ""fact_weight"": 6.75, ""stall"": 0, ""direction"": ""common_ocean_turtle"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.34}"
+510.419,2026-11-26T22:55:33.005,emote,yes/Smile k=0.95 conf=87
+511.919,2026-11-26T22:55:34.505,emote,high/Oh k=0.79 conf=87
+511.922,2026-11-26T22:55:34.508,furhat_speak_start,Is it the *only* species commonly called the 'green sea turtle'?
+515.278,2026-11-26T22:55:37.864,furhat_speak_end,Is it the *only* species commonly called the 'green sea turtle'?
+515.278,2026-11-26T22:55:37.864,listen_start,
+516.097,2026-11-26T22:55:38.683,emote,listening/ListeningNod k=0.60 conf=87
+517.3,2026-11-26T22:55:39.886,user_speech,yes
+517.3,2026-11-26T22:55:39.886,emote,listening/Interested k=0.60 conf=87
+519.919,2026-11-26T22:55:42.505,turn,"{""turn"": 45, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 87, ""conf_after"": 90, ""fact_weight"": 7.75, ""stall"": 0, ""direction"": ""common_ocean_turtle"", ""wrong_guesses"": 0, ""is_guess"": true, ""llm_s"": 2.62}"
+519.919,2026-11-26T22:55:42.505,emote,yes/Smile k=0.96 conf=90
+521.419,2026-11-26T22:55:44.005,emote,high/Smile k=0.84 conf=90
+521.423,2026-11-26T22:55:44.008,furhat_speak_start,I’m guessing it’s the **green sea turtle**!
+523.511,2026-11-26T22:55:46.097,furhat_speak_end,I’m guessing it’s the **green sea turtle**!
+523.515,2026-11-26T22:55:46.101,furhat_speak_start,Did I get it right?
+524.718,2026-11-26T22:55:47.304,furhat_speak_end,Did I get it right?
+524.718,2026-11-26T22:55:47.304,listen_start,
+525.935,2026-11-26T22:55:48.521,emote,listening/AttentiveTilt k=0.60 conf=90
+528.241,2026-11-26T22:55:50.827,user_speech,yes you got it right
+528.241,2026-11-26T22:55:50.827,emote,listening/Thinking k=0.60 conf=90
+530.57,2026-11-26T22:55:53.156,turn,"{""turn"": 46, ""heard"": ""yes you got it right"", ""kind"": ""elaborated"", ""conf_before"": 90, ""conf_after"": 90, ""fact_weight"": 7.75, ""stall"": 0, ""direction"": ""common_ocean_turtle"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.33}"
+530.57,2026-11-26T22:55:53.156,emote,yes/Smile k=0.96 conf=90
+532.072,2026-11-26T22:55:54.657,emote,high/SlowNod k=0.84 conf=90
+532.075,2026-11-26T22:55:54.661,furhat_speak_start,Yay!
+532.597,2026-11-26T22:55:55.183,furhat_speak_end,Yay!
+532.6,2026-11-26T22:55:55.186,furhat_speak_start,I got it!
+533.439,2026-11-26T22:55:56.025,furhat_speak_end,I got it!
+533.443,2026-11-26T22:55:56.028,furhat_speak_start,It’s the green sea turtle—what a fun guess!
+536.29,2026-11-26T22:55:58.876,furhat_speak_end,It’s the green sea turtle—what a fun guess!
+536.293,2026-11-26T22:55:58.879,furhat_speak_start,Want to play again?
+537.472,2026-11-26T22:56:00.058,furhat_speak_end,Want to play again?
+537.472,2026-11-26T22:56:00.058,listen_start,
+538.95,2026-11-26T22:56:01.536,emote,listening/Interested k=0.60 conf=90
+540.682,2026-11-26T22:56:03.268,user_speech,goodnight
+540.682,2026-11-26T22:56:03.268,emote,listening/Thinking k=0.60 conf=90
+543.189,2026-11-26T22:56:05.775,turn,"{""turn"": 47, ""heard"": ""goodnight"", ""kind"": ""unknown"", ""conf_before"": 0, ""conf_after"": 0, ""fact_weight"": 0.0, ""stall"": 0, ""direction"": """", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.51}"
+544.69,2026-11-26T22:56:07.275,emote,low/Worried k=1.00 conf=0
+544.692,2026-11-26T22:56:07.278,furhat_speak_start,Are we playing the game right now?
+546.407,2026-11-26T22:56:08.993,furhat_speak_end,Are we playing the game right now?
+546.407,2026-11-26T22:56:08.993,listen_start,
+547.39,2026-11-26T22:56:09.976,emote,listening/Thinking k=0.60 conf=0
+547.856,2026-11-26T22:56:10.441,stop,
