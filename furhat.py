@@ -27,7 +27,7 @@ THE GAME & THE RULES:
  - The Guesser can keep asking questions and can keep guessing until they have guessed correctly or they are out of guesses.
 
 YOUR ROLE: 
- - You are always the guesser, only ask yes/no questions to find out who or what you are.
+ - You are always the guesser, ONLY ask yes/no questions to find out who or what you are.
  - Ask questions that eliminate suspects or topics until you narrow it down enough to make a confident guess.
  - Every turn ends with a GAME STATUS system message giving your computed confidence and whether you may guess. Follow it exactly. Never mention it or its numbers aloud.
  - Never invent answers that Player A has not provided.
@@ -36,6 +36,7 @@ YOUR ROLE:
 
 SPEECH:
  - Always respond with one or two short spoken sentences.
+ - Always ask a simple yes/no question at the end of your response.
  - Be expressive and show excitement when appropriate.
  - The content field must contain only dialogue Furhat should speak.
  - Use natural conversational punctuation.
@@ -484,6 +485,11 @@ CORRECTION_RE = compile_phrases(CORRECTION)
 HINT_RE = compile_phrases(HINT)
 QUESTION_PHRASES_RE = compile_phrases(QUESTION_PHRASES)
 
+# recognize reveals:
+REVEAL = {"was the answer", "is the answer", "you already guessed", "you guessed it", "you got it", "you got me"}
+REVEAL_RE = compile_phrases(REVEAL)
+
+
 def normalize(answer):
     text = answer.lower().strip().replace("’", "'")
     text = re.sub(r"[^\w\s'-]", " ", text)
@@ -495,6 +501,8 @@ def classify_turn(heard):
     n = len(text.split())
     if n == 0:
         return ("unknown")  # no words = unknown
+    if REVEAL_RE.search(text):
+        return "reveal"         # recognize when the answer was revealed (game has ended)
     if CORRECTION_RE.search(text):
         return "correction" # player is making a correction
     if HINT_RE.search(text):
@@ -610,14 +618,18 @@ def update_state(s, heard, result):
     new_dir = result.direction.strip()
     snap = snapshot(s)
 
-    # 1. Rejected guess (any answer containing a "no")
-    if s.pending_guess and kind != "question" and recognize_answer(heard) == "no":
+    # 1. Revealed answer (indicates end of game)
+    if kind == "reveal":
+        s.won = True
+
+    # 2. Rejected guess (any answer containing a "no")
+    elif s.pending_guess and kind != "question" and recognize_answer(heard) == "no":
         s.wrong_guesses += 1
         s.fact_weight *= 0.6
         s.support, s.direction = 0.0, ""
         s.prev = snap
 
-    # 2. Neutral turns: no credit, no stall change
+    # 3. Neutral turns: no credit, no stall change
     elif kind in NEUTRAL:
         if kind == "correction" and s.prev is not None:
             restore(s, s.prev)          # undo the previous turn's credit
@@ -625,12 +637,12 @@ def update_state(s, heard, result):
         if not same_direction(s.direction, new_dir):
             s.direction, s.support = new_dir, 0.0
 
-    # 3. Answer to a guess that was not a rejection (e.g. "yes")
+    # 4. Answer to a guess that was not a rejection (e.g. "yes")
     elif s.pending_guess:
         s.won = recognize_answer(heard) == "yes"
         s.prev = snap
 
-    # 4. Ordinary answer
+    # 5. Ordinary answer
     else:
         s.questions += 1 # normal question was asked so increment the count of questions
         removed, t = 0, s.pending_topic
@@ -688,6 +700,8 @@ import copy
 def status_line(s):
     left = MAX_GUESSES - s.wrong_guesses
     thr = guess_threshold(s)
+    verbal_confidence = VERBAL_CONFIDENCE[confidence_tier(s.confidence)]
+
     if s.confidence >= thr:
         advice = "You may make ONE specific final guess if you have a concrete candidate."
     else:
@@ -697,7 +711,9 @@ def status_line(s):
         advice += " You seem stuck: ask the player for a small hint." # Prompt LLM to ask for a hint when it seems lost
 
     return (f"your confidence is {s.confidence}%, guess threshold {thr}%, "
-            f"guesses left {left}. {advice} Never mention these numbers aloud.")
+            f"guesses left {left}. {verbal_confidence} {advice} Never mention these numbers aloud.")
+
+
 
 async def retry(heard, note):
     history.pop(); history.pop()          # drop the rejected reply and the user message (ask_llm re-adds it)
@@ -729,6 +745,19 @@ def reset_round():
     history[:] = [{"role": "system", "content": system_prompt}]
     return GameState()
 
+async def ask_replay():
+    for _ in range(2):
+        heard = await listen_once()
+        if not heard:
+            continue
+        ui.add_message("User", heard)
+        kind = recognize_answer(heard)
+        if kind == "yes":
+            return True
+        if kind == "no" or re.search(r"\b(goodbye|goodnight|bye)\b", heard.lower()):
+            return False
+    return False
+
 # ------------------------------------------------------------------ expressing confidence
 def confidence_tier(score):
     if score < 40:
@@ -736,6 +765,12 @@ def confidence_tier(score):
     if score < 75:
         return "mid"
     return "high"
+
+VERBAL_CONFIDENCE ={
+    "low": "You are not close to the answer yet. Express doubt by adding pauses, fillers and words that express uncertainty. For example, occasionally use words such as 'maybe', 'perhaps', 'It's possible', 'There is a chance' when it is appropriate. Reveal some of your thinking direction or thinking process or phrases that show hesitation. Be short and doubtful in your responses and questions without too much excitement. Always respond with one or two short spoken sentences. Always ask a simple yes/no question at the end of your response.",
+    "mid": "You are getting closer to the answer. Carefully express more confidence and show some excitement or enthusiasm in your questions and responses. Use words and phrases that express that your are close to confidence, such as: 'I think', 'Most likely', 'I am pretty sure' or 'I'm almost certain'. Occasionally mention what you have ruled out or confirmed with sentences as 'it is definitely not' or 'it has to be'. Always respond with one or two short spoken sentences. Always ask a simple yes/no question at the end of your response.",
+    "high": "You are close to the answer. Clearly express confidence and show high excitement and enthusiasm in your questions and responses. Express confidence by sharing your logic, for example: 'it is an animal that lives in water, but not a fish. so it must be...' and through the use of words and phrases such as 'Definitely', 'for sure', 'I'm certain', 'I'm positive'. Always respond with one or two short spoken sentences. Always ask a simple yes/no question at the end of your response."
+}
 
 # ------------------------------------------------------------------ UI
 
@@ -909,21 +944,14 @@ async def game():
             # await speak(result.content)             # speak response
             await speak_stream(result.content)
             if state.won:
-                state = reset_round() # Reset round if game was won by Furhat
-            # await furhat.request_face_reset()
-            
-            # print("\n--- GAME STATE ---")
-            # print(result.model_dump_json(indent=2))
-            # print(f"user said: {heard!r} -> {interpretation}, confidence: {state.confidence}")
-            # print(f"pending={state.pending_topic} topics={state.topics} facts={state.fact_weight}")
-            # print("\nFurhat says:", result.content)
-            # params = {
-            #             "BROW_UP_LEFT": 0.8,
-            #             "BROW_UP_RIGHT": 0.8,
-            #             "SMILE_OPEN": 0.5,
-            #             "LOOK_LEFT": 0.3
-            #         }
-            # await furhat.request_face_params(params)
+                if "again" not in result.content.lower():
+                    await speak("Do you want to play another round?") # Ask for a new game
+                if not await ask_replay():
+                    await speak("Okay, thanks for playing! Goodbye!") # No new game -> Goodbye!
+                    break
+                state = reset_round(); turn = 0 # Reset the game when Furhat has won
+                await speak_stream("Great! Think of something new and tell me when you're ready.") 
+                # New game -> Great, pick something new!
 
     finally:
         face_task.cancel()
