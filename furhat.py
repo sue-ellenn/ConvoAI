@@ -766,10 +766,28 @@ def confidence_tier(score):
         return "mid"
     return "high"
 
-VERBAL_CONFIDENCE ={
-    "low": "You are not close to the answer yet. Express doubt by adding pauses, fillers and words that express uncertainty. For example, occasionally use words such as 'maybe', 'perhaps', 'It's possible', 'There is a chance' when it is appropriate. Reveal some of your thinking direction or thinking process or phrases that show hesitation. Be short and doubtful in your responses and questions without too much excitement. Always respond with one or two short spoken sentences. Always ask a simple yes/no question at the end of your response.",
-    "mid": "You are getting closer to the answer. Carefully express more confidence and show some excitement or enthusiasm in your questions and responses. Use words and phrases that express that your are close to confidence, such as: 'I think', 'Most likely', 'I am pretty sure' or 'I'm almost certain'. Occasionally mention what you have ruled out or confirmed with sentences as 'it is definitely not' or 'it has to be'. Always respond with one or two short spoken sentences. Always ask a simple yes/no question at the end of your response.",
-    "high": "You are close to the answer. Clearly express confidence and show high excitement and enthusiasm in your questions and responses. Express confidence by sharing your logic, for example: 'it is an animal that lives in water, but not a fish. so it must be...' and through the use of words and phrases such as 'Definitely', 'for sure', 'I'm certain', 'I'm positive'. Always respond with one or two short spoken sentences. Always ask a simple yes/no question at the end of your response."
+# VERBAL_CONFIDENCE ={
+#     "low": "You are not close to the answer yet. Express doubt by adding pauses, fillers and words that express uncertainty. For example, occasionally use words such as 'maybe', 'perhaps', 'It's possible', 'There is a chance' when it is appropriate. Reveal some of your thinking direction or thinking process or phrases that show hesitation. Be short and doubtful in your responses and questions without too much excitement. Always respond with one or two short spoken sentences. Always ask a simple yes/no question at the end of your response.",
+#     "mid": "You are getting closer to the answer. Carefully express more confidence and show some excitement or enthusiasm in your questions and responses. Use words and phrases that express that your are close to confidence, such as: 'I think', 'Most likely', 'I am pretty sure' or 'I'm almost certain'. Occasionally mention what you have ruled out or confirmed with sentences as 'it is definitely not' or 'it has to be'. Always respond with one or two short spoken sentences. Always ask a simple yes/no question at the end of your response.",
+#     "high": "You are close to the answer. Clearly express confidence and show high excitement and enthusiasm in your questions and responses. Express confidence by sharing your logic, for example: 'it is an animal that lives in water, but not a fish. so it must be...' and through the use of words and phrases such as 'Definitely', 'for sure', 'I'm certain', 'I'm positive'. Always respond with one or two short spoken sentences. Always ask a simple yes/no question at the end of your response."
+# }
+
+VERBAL_CONFIDENCE = {
+    "low": (
+        "Remark: a hesitant thought, about 5 to 10 words, with at most one hedging word. "
+        "Question: one broad, simple yes/no question. "
+        "Do not name any specific answer."
+    ),
+    "mid": (
+        "Remark: a short, upbeat note on what you have learned so far, about 5 to 10 words. "
+        "Question: one focused yes/no question on your current direction. "
+        "Do not name any specific answer yet."
+    ),
+    "high": (
+        "Remark: a short, excited note that shows you are nearly there, about 5 to 10 words. "
+        "Question: one yes/no question about a distinctive trait that would settle it. "
+        "Do not name any specific answer unless the status says you may guess."
+    ),
 }
 
 # ------------------------------------------------------------------ UI

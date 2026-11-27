@@ -1,299 +1,393 @@
 t_seconds,wall_time,event,text
-0.0,2026-11-27T22:07:57.273,start,
-0.051,2026-11-27T22:07:57.325,furhat_speak_start,"Hi, I'm Lisa!"
-1.356,2026-11-27T22:07:58.629,furhat_speak_end,"Hi, I'm Lisa!"
-1.359,2026-11-27T22:07:58.633,furhat_speak_start,Let's play a game of “Who am I”!
-3.265,2026-11-27T22:08:00.539,furhat_speak_end,Let's play a game of “Who am I”!
-3.27,2026-11-27T22:08:00.543,furhat_speak_start,"Take any celebrity, fictional character, animal or object in mind and I will try to guess it."
-8.862,2026-11-27T22:08:06.136,furhat_speak_end,"Take any celebrity, fictional character, animal or object in mind and I will try to guess it."
-8.866,2026-11-27T22:08:06.139,furhat_speak_start,Let me know when you are ready to start!
-10.712,2026-11-27T22:08:07.986,furhat_speak_end,Let me know when you are ready to start!
-10.712,2026-11-27T22:08:07.986,listen_start,
-11.779,2026-11-27T22:08:09.053,emote,listening/Interested k=0.60 conf=0
-15.579,2026-11-27T22:08:12.852,emote,listening/Interested k=0.60 conf=0
-15.809,2026-11-27T22:08:13.082,user_speech,I'm ready
-15.809,2026-11-27T22:08:13.082,emote,listening/AttentiveTilt k=0.60 conf=0
-18.735,2026-11-27T22:08:16.009,turn,"{""turn"": 1, ""heard"": ""I'm ready"", ""kind"": ""unknown"", ""conf_before"": 0, ""conf_after"": 0, ""fact_weight"": 0.0, ""stall"": 0, ""direction"": """", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.93}"
-20.236,2026-11-27T22:08:17.509,emote,low/Worried k=1.00 conf=0
-20.24,2026-11-27T22:08:17.514,furhat_speak_start,"Okay, let’s start!"
-21.742,2026-11-27T22:08:19.016,furhat_speak_end,"Okay, let’s start!"
-21.745,2026-11-27T22:08:19.019,furhat_speak_start,"Hmm, is it a living thing?"
-24.121,2026-11-27T22:08:21.395,furhat_speak_end,"Hmm, is it a living thing?"
-24.125,2026-11-27T22:08:21.398,furhat_speak_start,Maybe it’s an animal or a person...
-26.16,2026-11-27T22:08:23.433,furhat_speak_end,Maybe it’s an animal or a person...
-26.163,2026-11-27T22:08:23.436,furhat_speak_start,or perhaps it’s something else entirely?
-28.36,2026-11-27T22:08:25.634,furhat_speak_end,or perhaps it’s something else entirely?
-28.36,2026-11-27T22:08:25.634,listen_start,
-29.307,2026-11-27T22:08:26.580,emote,listening/Thinking k=0.60 conf=0
-31.554,2026-11-27T22:08:28.828,user_speech,now
-31.554,2026-11-27T22:08:28.828,emote,listening/Interested k=0.60 conf=0
-33.97,2026-11-27T22:08:31.244,turn,"{""turn"": 2, ""heard"": ""now"", ""kind"": ""unknown"", ""conf_before"": 0, ""conf_after"": 0, ""fact_weight"": 0.0, ""stall"": 0, ""direction"": """", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.42}"
-35.471,2026-11-27T22:08:32.745,emote,low/Worried k=1.00 conf=0
-35.475,2026-11-27T22:08:32.749,furhat_speak_start,"Okay, so..."
-36.799,2026-11-27T22:08:34.073,furhat_speak_end,"Okay, so..."
-36.802,2026-11-27T22:08:34.075,furhat_speak_start,is it a *person*?
-37.848,2026-11-27T22:08:35.121,furhat_speak_end,is it a *person*?
-37.851,2026-11-27T22:08:35.125,furhat_speak_start,Maybe a celebrity or a fictional character?
-40.419,2026-11-27T22:08:37.692,furhat_speak_end,Maybe a celebrity or a fictional character?
-40.422,2026-11-27T22:08:37.695,furhat_speak_start,Or is it something else entirely?
-42.34,2026-11-27T22:08:39.613,furhat_speak_end,Or is it something else entirely?
-42.34,2026-11-27T22:08:39.613,listen_start,
-43.634,2026-11-27T22:08:40.908,emote,listening/ListeningNod k=0.60 conf=0
-46.149,2026-11-27T22:08:43.422,user_speech,yes
-46.149,2026-11-27T22:08:43.422,emote,listening/AttentiveTilt k=0.60 conf=0
-48.649,2026-11-27T22:08:45.923,turn,"{""turn"": 3, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 0, ""conf_after"": 30, ""fact_weight"": 0.0, ""stall"": 0, ""direction"": ""famous_or_fictional"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.5}"
-48.649,2026-11-27T22:08:45.923,emote,yes/Smile k=0.72 conf=30
-50.151,2026-11-27T22:08:47.424,emote,low/GazeAway k=0.25 conf=30
-50.153,2026-11-27T22:08:47.427,furhat_speak_start,"Okay, so it’s a person!"
-52.006,2026-11-27T22:08:49.280,furhat_speak_end,"Okay, so it’s a person!"
-52.01,2026-11-27T22:08:49.284,furhat_speak_start,Is this someone who’s *famous*—like a celebrity—or could it be a fictional character?
-56.418,2026-11-27T22:08:53.691,furhat_speak_end,Is this someone who’s *famous*—like a celebrity—or could it be a fictional character?
-56.421,2026-11-27T22:08:53.695,furhat_speak_start,"Hmm, maybe it’s someone from a movie or book?"
-59.692,2026-11-27T22:08:56.965,furhat_speak_end,"Hmm, maybe it’s someone from a movie or book?"
-59.692,2026-11-27T22:08:56.965,listen_start,
-60.966,2026-11-27T22:08:58.240,emote,listening/ListeningNod k=0.60 conf=30
-64.605,2026-11-27T22:09:01.878,emote,listening/Thinking k=0.60 conf=30
-66.505,2026-11-27T22:09:03.778,user_speech,it's a fictional character
-66.505,2026-11-27T22:09:03.778,emote,listening/ListeningNod k=0.60 conf=30
-69.004,2026-11-27T22:09:06.278,turn,"{""turn"": 4, ""heard"": ""it's a fictional character"", ""kind"": ""unknown"", ""conf_before"": 30, ""conf_after"": 30, ""fact_weight"": 0.0, ""stall"": 0, ""direction"": ""media_type"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.5}"
-70.505,2026-11-27T22:09:07.779,emote,low/GazeAway k=0.25 conf=30
-70.508,2026-11-27T22:09:07.782,furhat_speak_start,"Ohhh, so it’s a fictional character!"
-72.736,2026-11-27T22:09:10.010,furhat_speak_end,"Ohhh, so it’s a fictional character!"
-72.739,2026-11-27T22:09:10.013,furhat_speak_start,Maybe it’s from a cartoon or a video game?
-75.326,2026-11-27T22:09:12.599,furhat_speak_end,Maybe it’s from a cartoon or a video game?
-75.33,2026-11-27T22:09:12.604,furhat_speak_start,Or is it more like a book character?
-77.311,2026-11-27T22:09:14.584,furhat_speak_end,Or is it more like a book character?
-77.311,2026-11-27T22:09:14.585,listen_start,
-78.76,2026-11-27T22:09:16.034,emote,listening/ListeningNod k=0.60 conf=30
-81.797,2026-11-27T22:09:19.070,emote,listening/AttentiveTilt k=0.60 conf=30
-82.927,2026-11-27T22:09:20.201,user_speech,no
-82.927,2026-11-27T22:09:20.201,emote,listening/AttentiveTilt k=0.60 conf=30
-85.767,2026-11-27T22:09:23.041,turn,"{""turn"": 5, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 30, ""conf_after"": 38, ""fact_weight"": 0.5, ""stall"": 1, ""direction"": ""media_type"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.84}"
-85.768,2026-11-27T22:09:23.041,emote,no/Confused k=0.80 conf=38
-87.268,2026-11-27T22:09:24.542,emote,low/GazeAway k=0.20 conf=38
-87.271,2026-11-27T22:09:24.544,furhat_speak_start,"Hmm, not from a cartoon or video game..."
-90.473,2026-11-27T22:09:27.747,furhat_speak_end,"Hmm, not from a cartoon or video game..."
-90.477,2026-11-27T22:09:27.750,furhat_speak_start,maybe it’s from a movie or TV show?
-92.836,2026-11-27T22:09:30.110,furhat_speak_end,maybe it’s from a movie or TV show?
-92.841,2026-11-27T22:09:30.114,furhat_speak_start,Or perhaps it’s more of a classic book character?
-95.478,2026-11-27T22:09:32.752,furhat_speak_end,Or perhaps it’s more of a classic book character?
-95.478,2026-11-27T22:09:32.752,listen_start,
-96.343,2026-11-27T22:09:33.617,emote,listening/AttentiveTilt k=0.60 conf=38
-99.294,2026-11-27T22:09:36.567,emote,listening/ListeningNod k=0.60 conf=38
-102.565,2026-11-27T22:09:39.838,emote,listening/Interested k=0.60 conf=38
-103.18,2026-11-27T22:09:40.453,user_speech,is raining now from movies
-103.18,2026-11-27T22:09:40.453,emote,listening/Interested k=0.60 conf=38
-105.709,2026-11-27T22:09:42.983,turn,"{""turn"": 6, ""heard"": ""is raining now from movies"", ""kind"": ""question"", ""conf_before"": 38, ""conf_after"": 38, ""fact_weight"": 0.5, ""stall"": 1, ""direction"": ""media_type"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.53}"
-107.211,2026-11-27T22:09:44.484,emote,low/Worried k=0.20 conf=38
-107.214,2026-11-27T22:09:44.488,furhat_speak_start,"Ohhh, so it’s from a movie!"
-109.121,2026-11-27T22:09:46.394,furhat_speak_end,"Ohhh, so it’s from a movie!"
-109.125,2026-11-27T22:09:46.398,furhat_speak_start,Maybe it’s a character from a big blockbuster or a classic film?
-112.676,2026-11-27T22:09:49.950,furhat_speak_end,Maybe it’s a character from a big blockbuster or a classic film?
-112.68,2026-11-27T22:09:49.953,furhat_speak_start,Or is it from an animated movie?
-114.694,2026-11-27T22:09:51.967,furhat_speak_end,Or is it from an animated movie?
-114.694,2026-11-27T22:09:51.968,listen_start,
-115.997,2026-11-27T22:09:53.270,emote,listening/AttentiveTilt k=0.60 conf=38
-118.895,2026-11-27T22:09:56.169,user_speech,yes
-118.895,2026-11-27T22:09:56.169,emote,listening/ListeningNod k=0.60 conf=38
-121.244,2026-11-27T22:09:58.518,turn,"{""turn"": 7, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 38, ""conf_after"": 52, ""fact_weight"": 1.5, ""stall"": 0, ""direction"": ""animated_movie_studio"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.35}"
-121.244,2026-11-27T22:09:58.518,emote,yes/Smile k=0.81 conf=52
-122.745,2026-11-27T22:10:00.019,emote,mid/BrowRaise k=0.60 conf=52
-122.748,2026-11-27T22:10:00.021,furhat_speak_start,"Okay, so it’s from an animated movie!"
-125.307,2026-11-27T22:10:02.580,furhat_speak_end,"Okay, so it’s from an animated movie!"
-125.309,2026-11-27T22:10:02.583,furhat_speak_start,Maybe it’s a character from a Disney film or another big animated studio?
-129.474,2026-11-27T22:10:06.747,furhat_speak_end,Maybe it’s a character from a Disney film or another big animated studio?
-129.477,2026-11-27T22:10:06.750,furhat_speak_start,Or is it from a more indie or lesser-known animated movie?
-132.86,2026-11-27T22:10:10.134,furhat_speak_end,Or is it from a more indie or lesser-known animated movie?
-132.86,2026-11-27T22:10:10.134,listen_start,
-134.037,2026-11-27T22:10:11.311,emote,listening/ListeningNod k=0.60 conf=52
-137.23,2026-11-27T22:10:14.504,emote,listening/ListeningNod k=0.60 conf=52
-137.668,2026-11-27T22:10:14.942,user_speech,no
-137.668,2026-11-27T22:10:14.942,emote,listening/AttentiveTilt k=0.60 conf=52
-140.518,2026-11-27T22:10:17.791,turn,"{""turn"": 8, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 52, ""conf_after"": 58, ""fact_weight"": 2.0, ""stall"": 1, ""direction"": ""animated_movie_studio"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.85}"
-140.518,2026-11-27T22:10:17.791,emote,no/Confused k=0.80 conf=58
-142.02,2026-11-27T22:10:19.293,emote,mid/SmallNod k=0.65 conf=58
-142.022,2026-11-27T22:10:19.296,furhat_speak_start,"Ohhh, so it’s from a non-Disney animated movie!"
-145.182,2026-11-27T22:10:22.456,furhat_speak_end,"Ohhh, so it’s from a non-Disney animated movie!"
-145.186,2026-11-27T22:10:22.459,furhat_speak_start,Maybe it’s from Pixar or DreamWorks?
-147.479,2026-11-27T22:10:24.753,furhat_speak_end,Maybe it’s from Pixar or DreamWorks?
-147.482,2026-11-27T22:10:24.756,furhat_speak_start,Or is it from a more niche animated film?
-149.997,2026-11-27T22:10:27.270,furhat_speak_end,Or is it from a more niche animated film?
-150.0,2026-11-27T22:10:27.274,furhat_speak_start,"I’m getting closer—I’ve ruled out Disney, so it has to be something else exciting!"
-154.858,2026-11-27T22:10:32.132,furhat_speak_end,"I’m getting closer—I’ve ruled out Disney, so it has to be something else exciting!"
-154.858,2026-11-27T22:10:32.132,listen_start,
-155.757,2026-11-27T22:10:33.031,emote,listening/Thinking k=0.60 conf=58
-157.665,2026-11-27T22:10:34.938,user_speech,no
-157.665,2026-11-27T22:10:34.938,emote,listening/ListeningNod k=0.60 conf=58
-161.878,2026-11-27T22:10:39.151,turn,"{""turn"": 9, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 58, ""conf_after"": 63, ""fact_weight"": 2.5, ""stall"": 2, ""direction"": ""animated_movie_studio"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 4.21}"
-161.878,2026-11-27T22:10:39.151,emote,no/Confused k=0.80 conf=63
-163.378,2026-11-27T22:10:40.651,emote,mid/Thoughtful k=0.70 conf=63
-163.381,2026-11-27T22:10:40.654,furhat_speak_start,"Okay, so it’s from a *non-Disney* animated movie that’s not Pixar or DreamWorks!"
-168.405,2026-11-27T22:10:45.678,furhat_speak_end,"Okay, so it’s from a *non-Disney* animated movie that’s not Pixar or DreamWorks!"
-168.408,2026-11-27T22:10:45.681,furhat_speak_start,That narrows it down to something really cool—maybe it’s from a cult classic or a more unique animated film?
-174.566,2026-11-27T22:10:51.840,furhat_speak_end,That narrows it down to something really cool—maybe it’s from a cult classic or a more unique animated film?
-174.569,2026-11-27T22:10:51.842,furhat_speak_start,"I’m almost certain it’s not one of the big names, so it has to be something special!"
-179.037,2026-11-27T22:10:56.310,furhat_speak_end,"I’m almost certain it’s not one of the big names, so it has to be something special!"
-179.037,2026-11-27T22:10:56.310,listen_start,
-180.036,2026-11-27T22:10:57.309,emote,listening/ListeningNod k=0.60 conf=63
-184.006,2026-11-27T22:11:01.279,emote,listening/ListeningNod k=0.60 conf=63
-187.546,2026-11-27T22:11:04.819,user_speech,it's not animated
-187.546,2026-11-27T22:11:04.819,emote,listening/AttentiveTilt k=0.60 conf=63
-191.048,2026-11-27T22:11:08.321,turn,"{""turn"": 10, ""heard"": ""it's not animated"", ""kind"": ""unknown"", ""conf_before"": 63, ""conf_after"": 63, ""fact_weight"": 2.5, ""stall"": 2, ""direction"": ""live_action_movie_type"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 3.5}"
-192.549,2026-11-27T22:11:09.822,emote,mid/BrowRaise k=0.70 conf=63
-192.552,2026-11-27T22:11:09.825,furhat_speak_start,"Ohhh, so it’s not animated—that means it’s a *live-action* fictional character from a movie!"
-197.826,2026-11-27T22:11:15.100,furhat_speak_end,"Ohhh, so it’s not animated—that means it’s a *live-action* fictional character from a movie!"
-197.831,2026-11-27T22:11:15.104,furhat_speak_start,"Most likely it’s from a big, iconic film or a character that’s super recognizable."
-202.774,2026-11-27T22:11:20.047,furhat_speak_end,"Most likely it’s from a big, iconic film or a character that’s super recognizable."
-202.778,2026-11-27T22:11:20.051,furhat_speak_start,Is it a character from a *superhero* movie or something else entirely?
-206.618,2026-11-27T22:11:23.891,furhat_speak_end,Is it a character from a *superhero* movie or something else entirely?
-206.618,2026-11-27T22:11:23.891,listen_start,
-207.516,2026-11-27T22:11:24.789,emote,listening/Interested k=0.60 conf=63
-209.827,2026-11-27T22:11:27.101,user_speech,yes a superhero
-209.827,2026-11-27T22:11:27.101,emote,listening/Interested k=0.60 conf=63
-212.507,2026-11-27T22:11:29.781,turn,"{""turn"": 11, ""heard"": ""yes a superhero"", ""kind"": ""yes"", ""conf_before"": 63, ""conf_after"": 71, ""fact_weight"": 3.5, ""stall"": 0, ""direction"": ""superhero_franchise"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.68}"
-212.507,2026-11-27T22:11:29.781,emote,yes/Smile k=0.88 conf=71
-214.008,2026-11-27T22:11:31.282,emote,mid/Thoughtful k=0.77 conf=71
-214.011,2026-11-27T22:11:31.285,furhat_speak_start,"Ohhh, a *superhero*!"
-215.634,2026-11-27T22:11:32.908,furhat_speak_end,"Ohhh, a *superhero*!"
-215.637,2026-11-27T22:11:32.910,furhat_speak_start,That’s so exciting!
-217.048,2026-11-27T22:11:34.321,furhat_speak_end,That’s so exciting!
-217.051,2026-11-27T22:11:34.324,furhat_speak_start,Most likely it’s from a major superhero movie like Marvel or DC.
-221.354,2026-11-27T22:11:38.627,furhat_speak_end,Most likely it’s from a major superhero movie like Marvel or DC.
-221.357,2026-11-27T22:11:38.630,furhat_speak_start,Is it from a Marvel movie or a DC movie?
-224.035,2026-11-27T22:11:41.309,furhat_speak_end,Is it from a Marvel movie or a DC movie?
-224.035,2026-11-27T22:11:41.309,listen_start,
-225.336,2026-11-27T22:11:42.609,emote,listening/Thinking k=0.60 conf=71
-226.163,2026-11-27T22:11:43.437,user_speech,yes
-226.163,2026-11-27T22:11:43.437,emote,listening/Interested k=0.60 conf=71
-228.95,2026-11-27T22:11:46.224,turn,"{""turn"": 12, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 71, ""conf_after"": 77, ""fact_weight"": 4.5, ""stall"": 0, ""direction"": ""marvel_main_or_indie"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.79}"
-228.95,2026-11-27T22:11:46.224,emote,yes/Smile k=0.91 conf=77
-230.451,2026-11-27T22:11:47.725,emote,high/Smile k=0.63 conf=77
-230.454,2026-11-27T22:11:47.727,furhat_speak_start,"Okay, so it’s a Marvel superhero!"
-233.007,2026-11-27T22:11:50.280,furhat_speak_end,"Okay, so it’s a Marvel superhero!"
-233.009,2026-11-27T22:11:50.283,furhat_speak_start,That’s awesome—I love Marvel!
-235.195,2026-11-27T22:11:52.468,furhat_speak_end,That’s awesome—I love Marvel!
-235.198,2026-11-27T22:11:52.471,furhat_speak_start,"Is this character from a *main* movie like *Avengers* or *Spider-Man*, or is it from a more indie or lesser-known Marvel film?"
-241.823,2026-11-27T22:11:59.097,furhat_speak_end,"Is this character from a *main* movie like *Avengers* or *Spider-Man*, or is it from a more indie or lesser-known Marvel film?"
-241.823,2026-11-27T22:11:59.097,listen_start,
-242.802,2026-11-27T22:12:00.076,emote,listening/Interested k=0.60 conf=77
-244.228,2026-11-27T22:12:01.502,user_speech,yes
-244.228,2026-11-27T22:12:01.502,emote,listening/AttentiveTilt k=0.60 conf=77
-246.853,2026-11-27T22:12:04.127,turn,"{""turn"": 13, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 77, ""conf_after"": 82, ""fact_weight"": 5.5, ""stall"": 0, ""direction"": ""avengers_universe"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.63}"
-246.854,2026-11-27T22:12:04.127,emote,yes/Smile k=0.93 conf=82
-248.354,2026-11-27T22:12:05.627,emote,high/SlowNod k=0.71 conf=82
-248.356,2026-11-27T22:12:05.630,furhat_speak_start,"Okay, so it’s a *main* Marvel superhero—that’s huge!"
-252.218,2026-11-27T22:12:09.492,furhat_speak_end,"Okay, so it’s a *main* Marvel superhero—that’s huge!"
-252.222,2026-11-27T22:12:09.495,furhat_speak_start,"Definitely one of the big ones like Iron Man, Captain America, or Thor!"
-257.156,2026-11-27T22:12:14.430,furhat_speak_end,"Definitely one of the big ones like Iron Man, Captain America, or Thor!"
-257.159,2026-11-27T22:12:14.433,furhat_speak_start,Is this character from the *Avengers* universe?
-259.731,2026-11-27T22:12:17.005,furhat_speak_end,Is this character from the *Avengers* universe?
-259.734,2026-11-27T22:12:17.007,furhat_speak_start,That would make it even more iconic!
-261.86,2026-11-27T22:12:19.133,furhat_speak_end,That would make it even more iconic!
-261.86,2026-11-27T22:12:19.133,listen_start,
-262.73,2026-11-27T22:12:20.004,emote,listening/ListeningNod k=0.60 conf=82
-264.05,2026-11-27T22:12:21.323,user_speech,yes
-264.05,2026-11-27T22:12:21.323,emote,listening/Interested k=0.60 conf=82
-267.049,2026-11-27T22:12:24.323,turn,"{""turn"": 14, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 82, ""conf_after"": 86, ""fact_weight"": 6.5, ""stall"": 0, ""direction"": ""avengers_universe"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 3.0}"
-267.049,2026-11-27T22:12:24.323,emote,yes/Smile k=0.94 conf=86
-268.549,2026-11-27T22:12:25.823,emote,high/Smile k=0.78 conf=86
-268.552,2026-11-27T22:12:25.826,furhat_speak_start,"Ohhh, it’s from the *Avengers* universe—that’s so exciting!"
-272.272,2026-11-27T22:12:29.545,furhat_speak_end,"Ohhh, it’s from the *Avengers* universe—that’s so exciting!"
-272.276,2026-11-27T22:12:29.550,furhat_speak_start,"So it’s one of the main Avengers like Iron Man, Captain America, or Thor, but not one of the side characters."
-279.146,2026-11-27T22:12:36.419,furhat_speak_end,"So it’s one of the main Avengers like Iron Man, Captain America, or Thor, but not one of the side characters."
-279.148,2026-11-27T22:12:36.422,furhat_speak_start,Is this character *human* or is it something more...
-281.838,2026-11-27T22:12:39.112,furhat_speak_end,Is this character *human* or is it something more...
-281.843,2026-11-27T22:12:39.116,furhat_speak_start,extraordinary like a superhero with powers beyond just being human?
-285.889,2026-11-27T22:12:43.162,furhat_speak_end,extraordinary like a superhero with powers beyond just being human?
-285.889,2026-11-27T22:12:43.162,listen_start,
-287.026,2026-11-27T22:12:44.300,emote,listening/AttentiveTilt k=0.60 conf=86
-290.177,2026-11-27T22:12:47.450,emote,listening/Interested k=0.60 conf=86
-293.901,2026-11-27T22:12:51.174,emote,listening/Interested k=0.60 conf=86
-296.689,2026-11-27T22:12:53.963,emote,listening/AttentiveTilt k=0.60 conf=86
-298.401,2026-11-27T22:12:55.675,user_speech,it's not one of the main Avengers and it does have superhuman powers
-298.401,2026-11-27T22:12:55.675,emote,listening/ListeningNod k=0.60 conf=86
-301.939,2026-11-27T22:12:59.213,turn,"{""turn"": 15, ""heard"": ""it's not one of the main Avengers and it does have superhuman powers"", ""kind"": ""unknown"", ""conf_before"": 86, ""conf_after"": 86, ""fact_weight"": 6.5, ""stall"": 0, ""direction"": ""age_and_role_in_mcu"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 3.54}"
-303.44,2026-11-27T22:13:00.713,emote,high/SlowNod k=0.78 conf=86
-303.444,2026-11-27T22:13:00.717,furhat_speak_start,"Okay, so it’s *not* one of the main Avengers but still has superhuman powers—that’s a fun twist!"
-309.352,2026-11-27T22:13:06.625,furhat_speak_end,"Okay, so it’s *not* one of the main Avengers but still has superhuman powers—that’s a fun twist!"
-309.355,2026-11-27T22:13:06.628,furhat_speak_start,"So it’s definitely a character with incredible abilities, but not one of the core Avengers like Iron Man or Captain America."
-316.233,2026-11-27T22:13:13.506,furhat_speak_end,"So it’s definitely a character with incredible abilities, but not one of the core Avengers like Iron Man or Captain America."
-316.236,2026-11-27T22:13:13.509,furhat_speak_start,"Is this character *younger* in age compared to the main Avengers, like maybe a newer addition to the MCU?"
-322.243,2026-11-27T22:13:19.517,furhat_speak_end,"Is this character *younger* in age compared to the main Avengers, like maybe a newer addition to the MCU?"
-322.243,2026-11-27T22:13:19.517,listen_start,
-323.185,2026-11-27T22:13:20.458,emote,listening/Interested k=0.60 conf=86
-324.558,2026-11-27T22:13:21.832,user_speech,yes
-324.558,2026-11-27T22:13:21.832,emote,listening/AttentiveTilt k=0.60 conf=86
-328.107,2026-11-27T22:13:25.381,turn,"{""turn"": 16, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 86, ""conf_after"": 89, ""fact_weight"": 7.5, ""stall"": 0, ""direction"": ""human_or_nonhuman_origin"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 3.55}"
-328.107,2026-11-27T22:13:25.381,emote,yes/Smile k=0.96 conf=89
-329.608,2026-11-27T22:13:26.881,emote,high/Oh k=0.82 conf=89
-329.611,2026-11-27T22:13:26.884,furhat_speak_start,"Okay, so it’s a younger Marvel superhero with superhuman powers—*definitely* not one of the main Avengers!"
-336.192,2026-11-27T22:13:33.466,furhat_speak_end,"Okay, so it’s a younger Marvel superhero with superhuman powers—*definitely* not one of the main Avengers!"
-336.195,2026-11-27T22:13:33.469,furhat_speak_start,That narrows it down to someone like *Spider-Man* or *Wanda* or even *Doctor Strange* (but he’s not younger).
-342.054,2026-11-27T22:13:39.327,furhat_speak_end,That narrows it down to someone like *Spider-Man* or *Wanda* or even *Doctor Strange* (but he’s not younger).
-342.057,2026-11-27T22:13:39.331,furhat_speak_start,Is this character *human* or does it have an *alien* or *non-human* origin?
-346.098,2026-11-27T22:13:43.371,furhat_speak_end,Is this character *human* or does it have an *alien* or *non-human* origin?
-346.098,2026-11-27T22:13:43.371,listen_start,
-347.192,2026-11-27T22:13:44.466,emote,listening/AttentiveTilt k=0.60 conf=89
-350.106,2026-11-27T22:13:47.380,user_speech,it is the Union
-350.106,2026-11-27T22:13:47.380,emote,listening/Interested k=0.60 conf=89
-353.188,2026-11-27T22:13:50.462,turn,"{""turn"": 17, ""heard"": ""it is the Union"", ""kind"": ""yes"", ""conf_before"": 89, ""conf_after"": 89, ""fact_weight"": 7.5, ""stall"": 1, ""direction"": ""final_guess"", ""wrong_guesses"": 0, ""is_guess"": true, ""llm_s"": 3.08}"
-354.69,2026-11-27T22:13:51.963,emote,high/SlowNod k=0.82 conf=89
-354.693,2026-11-27T22:13:51.966,furhat_speak_start,Wait—you said *Union*?
-356.349,2026-11-27T22:13:53.623,furhat_speak_end,Wait—you said *Union*?
-356.353,2026-11-27T22:13:53.626,furhat_speak_start,"Ohhh, you mean *Wanda Maximoff* from *Avengers: Infinity War* and *Endgame*!"
-361.212,2026-11-27T22:13:58.486,furhat_speak_end,"Ohhh, you mean *Wanda Maximoff* from *Avengers: Infinity War* and *Endgame*!"
-361.216,2026-11-27T22:13:58.489,furhat_speak_start,"She’s a younger Marvel superhero with superhuman powers, and she’s *definitely* not one of the main Avengers!"
-367.355,2026-11-27T22:14:04.629,furhat_speak_end,"She’s a younger Marvel superhero with superhuman powers, and she’s *definitely* not one of the main Avengers!"
-367.358,2026-11-27T22:14:04.632,furhat_speak_start,Is it *Wanda*?
-368.304,2026-11-27T22:14:05.577,furhat_speak_end,Is it *Wanda*?
-368.304,2026-11-27T22:14:05.578,listen_start,
-369.606,2026-11-27T22:14:06.879,emote,listening/Thinking k=0.60 conf=89
-372.943,2026-11-27T22:14:10.217,user_speech,no I meant to say it is a human
-372.943,2026-11-27T22:14:10.217,emote,listening/Thinking k=0.60 conf=89
-376.149,2026-11-27T22:14:13.422,turn,"{""turn"": 18, ""heard"": ""no I meant to say it is a human"", ""kind"": ""correction"", ""conf_before"": 89, ""conf_after"": 89, ""fact_weight"": 7.5, ""stall"": 1, ""direction"": ""human_superhero_gender"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 3.21}"
-376.149,2026-11-27T22:14:13.423,emote,wrong/Shake k=0.80 conf=89
-377.649,2026-11-27T22:14:14.923,emote,high/Oh k=0.82 conf=89
-377.652,2026-11-27T22:14:14.925,furhat_speak_start,"Ohhh, it’s a *human*!"
-379.075,2026-11-27T22:14:16.348,furhat_speak_end,"Ohhh, it’s a *human*!"
-379.078,2026-11-27T22:14:16.351,furhat_speak_start,So it’s definitely not a non-human like Wanda—this is a human with superhuman powers!
-384.374,2026-11-27T22:14:21.647,furhat_speak_end,So it’s definitely not a non-human like Wanda—this is a human with superhuman powers!
-384.377,2026-11-27T22:14:21.650,furhat_speak_start,That means it’s probably someone like *Spider-Man* or *Black Panther* or even *Black Widow*!
-389.136,2026-11-27T22:14:26.409,furhat_speak_end,That means it’s probably someone like *Spider-Man* or *Black Panther* or even *Black Widow*!
-389.138,2026-11-27T22:14:26.412,furhat_speak_start,Is this character *male* or *female*?
-391.19,2026-11-27T22:14:28.463,furhat_speak_end,Is this character *male* or *female*?
-391.19,2026-11-27T22:14:28.463,listen_start,
-392.615,2026-11-27T22:14:29.888,emote,listening/Thinking k=0.60 conf=89
-394.298,2026-11-27T22:14:31.571,user_speech,mail
-394.298,2026-11-27T22:14:31.571,emote,listening/ListeningNod k=0.60 conf=89
-397.925,2026-11-27T22:14:35.199,turn,"{""turn"": 19, ""heard"": ""mail"", ""kind"": ""unknown"", ""conf_before"": 89, ""conf_after"": 89, ""fact_weight"": 7.5, ""stall"": 1, ""direction"": ""final_guess"", ""wrong_guesses"": 0, ""is_guess"": true, ""llm_s"": 3.63}"
-399.426,2026-11-27T22:14:36.700,emote,high/Oh k=0.82 conf=89
-399.429,2026-11-27T22:14:36.703,furhat_speak_start,"Ohhh, you said *male*—that’s a *huge* clue!"
-402.04,2026-11-27T22:14:39.314,furhat_speak_end,"Ohhh, you said *male*—that’s a *huge* clue!"
-402.044,2026-11-27T22:14:39.317,furhat_speak_start,So it’s a *young human male superhero* with superhuman powers from the Avengers universe.
-407.176,2026-11-27T22:14:44.449,furhat_speak_end,So it’s a *young human male superhero* with superhuman powers from the Avengers universe.
-407.179,2026-11-27T22:14:44.452,furhat_speak_start,"That narrows it down to *Spider-Man* or *Scott Lang (Ant-Man)*—but Ant-Man is more of a tech-based hero, so it’s *definitely* Spider-Man!"
-415.485,2026-11-27T22:14:52.758,furhat_speak_end,"That narrows it down to *Spider-Man* or *Scott Lang (Ant-Man)*—but Ant-Man is more of a tech-based hero, so it’s *definitely* Spider-Man!"
-415.487,2026-11-27T22:14:52.761,furhat_speak_start,Is it *Spider-Man*?
-416.655,2026-11-27T22:14:53.928,furhat_speak_end,Is it *Spider-Man*?
-416.655,2026-11-27T22:14:53.928,listen_start,
-417.698,2026-11-27T22:14:54.972,emote,listening/Interested k=0.60 conf=89
-420.417,2026-11-27T22:14:57.690,emote,listening/AttentiveTilt k=0.60 conf=89
-420.443,2026-11-27T22:14:57.716,user_speech,yeah you got it
-420.443,2026-11-27T22:14:57.716,emote,listening/Interested k=0.60 conf=89
-422.673,2026-11-27T22:14:59.946,turn,"{""turn"": 20, ""heard"": ""yeah you got it"", ""kind"": ""reveal"", ""conf_before"": 89, ""conf_after"": 89, ""fact_weight"": 7.5, ""stall"": 1, ""direction"": ""final_guess"", ""wrong_guesses"": 0, ""is_guess"": true, ""llm_s"": 2.23}"
-422.673,2026-11-27T22:14:59.946,emote,yes/Smile k=0.96 conf=89
-424.174,2026-11-27T22:15:01.447,emote,high/SlowNod k=0.82 conf=89
-424.178,2026-11-27T22:15:01.451,furhat_speak_start,YAY!
-424.704,2026-11-27T22:15:01.977,furhat_speak_end,YAY!
-424.706,2026-11-27T22:15:01.980,furhat_speak_start,I *knew* it was Spider-Man!
-426.275,2026-11-27T22:15:03.548,furhat_speak_end,I *knew* it was Spider-Man!
-426.278,2026-11-27T22:15:03.551,furhat_speak_start,That’s the best guess ever—you’re *definitely* the coolest superhero!
-430.119,2026-11-27T22:15:07.393,furhat_speak_end,That’s the best guess ever—you’re *definitely* the coolest superhero!
-430.123,2026-11-27T22:15:07.397,furhat_speak_start,I’m so excited we figured it out together!
-432.658,2026-11-27T22:15:09.931,furhat_speak_end,I’m so excited we figured it out together!
-432.661,2026-11-27T22:15:09.935,furhat_speak_start,Do you want to play another round?
-434.384,2026-11-27T22:15:11.657,furhat_speak_end,Do you want to play another round?
-434.384,2026-11-27T22:15:11.658,listen_start,
-435.688,2026-11-27T22:15:12.961,emote,listening/Thinking k=0.60 conf=89
-437.11,2026-11-27T22:15:14.383,furhat_speak_start,"Okay, thanks for playing! Goodbye!"
-439.701,2026-11-27T22:15:16.974,furhat_speak_end,"Okay, thanks for playing! Goodbye!"
+0.0,2026-11-27T22:47:47.862,start,
+0.044,2026-11-27T22:47:47.907,furhat_speak_start,"Hi, I'm Lisa!"
+1.347,2026-11-27T22:47:49.210,furhat_speak_end,"Hi, I'm Lisa!"
+1.35,2026-11-27T22:47:49.213,furhat_speak_start,Let's play a game of “Who am I”!
+3.255,2026-11-27T22:47:51.118,furhat_speak_end,Let's play a game of “Who am I”!
+3.259,2026-11-27T22:47:51.121,furhat_speak_start,"Take any celebrity, fictional character, animal or object in mind and I will try to guess it."
+8.851,2026-11-27T22:47:56.714,furhat_speak_end,"Take any celebrity, fictional character, animal or object in mind and I will try to guess it."
+8.854,2026-11-27T22:47:56.716,furhat_speak_start,Let me know when you are ready to start!
+10.698,2026-11-27T22:47:58.560,furhat_speak_end,Let me know when you are ready to start!
+10.698,2026-11-27T22:47:58.560,listen_start,
+11.681,2026-11-27T22:47:59.544,emote,listening/Interested k=0.60 conf=0
+14.414,2026-11-27T22:48:02.276,user_speech,I am ready
+14.414,2026-11-27T22:48:02.276,emote,listening/AttentiveTilt k=0.60 conf=0
+16.687,2026-11-27T22:48:04.549,turn,"{""turn"": 1, ""heard"": ""I am ready"", ""kind"": ""unknown"", ""conf_before"": 0, ""conf_after"": 0, ""fact_weight"": 0.0, ""stall"": 0, ""direction"": """", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.27}"
+18.188,2026-11-27T22:48:06.050,emote,low/GazeAway k=1.00 conf=0
+18.191,2026-11-27T22:48:06.053,furhat_speak_start,"Alright, let’s begin!"
+19.644,2026-11-27T22:48:07.506,furhat_speak_end,"Alright, let’s begin!"
+19.647,2026-11-27T22:48:07.510,furhat_speak_start,Is it a living thing?
+20.93,2026-11-27T22:48:08.792,furhat_speak_end,Is it a living thing?
+20.93,2026-11-27T22:48:08.792,listen_start,
+22.022,2026-11-27T22:48:09.884,emote,listening/AttentiveTilt k=0.60 conf=0
+24.145,2026-11-27T22:48:12.007,user_speech,no
+24.145,2026-11-27T22:48:12.007,emote,listening/ListeningNod k=0.60 conf=0
+25.966,2026-11-27T22:48:13.828,turn,"{""turn"": 2, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 0, ""conf_after"": 8, ""fact_weight"": 0.5, ""stall"": 1, ""direction"": ""household_object"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 1.82}"
+25.966,2026-11-27T22:48:13.828,emote,no/Confused k=0.80 conf=8
+27.467,2026-11-27T22:48:15.330,emote,low/GazeAway k=0.80 conf=8
+27.471,2026-11-27T22:48:15.333,furhat_speak_start,So it’s not alive—how interesting!
+29.904,2026-11-27T22:48:17.766,furhat_speak_end,So it’s not alive—how interesting!
+29.909,2026-11-27T22:48:17.771,furhat_speak_start,Is it something you’d typically find in a household?
+32.551,2026-11-27T22:48:20.413,furhat_speak_end,Is it something you’d typically find in a household?
+32.551,2026-11-27T22:48:20.413,listen_start,
+33.469,2026-11-27T22:48:21.332,emote,listening/AttentiveTilt k=0.60 conf=8
+35.96,2026-11-27T22:48:23.823,user_speech,no
+35.96,2026-11-27T22:48:23.823,emote,listening/AttentiveTilt k=0.60 conf=8
+37.829,2026-11-27T22:48:25.692,turn,"{""turn"": 3, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 8, ""conf_after"": 18, ""fact_weight"": 0.5, ""stall"": 0, ""direction"": ""household_object"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 1.87}"
+37.829,2026-11-27T22:48:25.692,emote,no/Confused k=0.80 conf=18
+39.331,2026-11-27T22:48:27.193,emote,low/Worried k=0.55 conf=18
+39.334,2026-11-27T22:48:27.197,furhat_speak_start,"Hmm, so it’s not alive and not a household item."
+42.824,2026-11-27T22:48:30.686,furhat_speak_end,"Hmm, so it’s not alive and not a household item."
+42.827,2026-11-27T22:48:30.689,furhat_speak_start,Is it something you’d mostly find outside?
+45.214,2026-11-27T22:48:33.076,furhat_speak_end,Is it something you’d mostly find outside?
+45.214,2026-11-27T22:48:33.076,listen_start,
+46.547,2026-11-27T22:48:34.410,emote,listening/Thinking k=0.60 conf=18
+49.049,2026-11-27T22:48:36.911,user_speech,no it's not an object
+49.049,2026-11-27T22:48:36.911,emote,listening/Thinking k=0.60 conf=18
+51.437,2026-11-27T22:48:39.300,turn,"{""turn"": 4, ""heard"": ""no it's not an object"", ""kind"": ""correction"", ""conf_before"": 18, ""conf_after"": 8, ""fact_weight"": 0.5, ""stall"": 0, ""direction"": ""animal_or_not"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.39}"
+51.437,2026-11-27T22:48:39.300,emote,no/Confused k=0.80 conf=8
+52.938,2026-11-27T22:48:40.800,emote,low/Puzzled k=0.80 conf=8
+52.941,2026-11-27T22:48:40.803,furhat_speak_start,"Wait—if it’s not an object, then it must be either a celebrity, fictional character, or animal!"
+58.778,2026-11-27T22:48:46.641,furhat_speak_end,"Wait—if it’s not an object, then it must be either a celebrity, fictional character, or animal!"
+58.782,2026-11-27T22:48:46.644,furhat_speak_start,Is it an animal?
+59.813,2026-11-27T22:48:47.675,furhat_speak_end,Is it an animal?
+59.813,2026-11-27T22:48:47.675,listen_start,
+61.142,2026-11-27T22:48:49.004,emote,listening/AttentiveTilt k=0.60 conf=8
+63.658,2026-11-27T22:48:51.520,emote,listening/AttentiveTilt k=0.60 conf=8
+64.319,2026-11-27T22:48:52.181,user_speech,no it's not a life remember
+64.319,2026-11-27T22:48:52.182,emote,listening/AttentiveTilt k=0.60 conf=8
+66.881,2026-11-27T22:48:54.743,turn,"{""turn"": 5, ""heard"": ""no it's not a life remember"", ""kind"": ""correction"", ""conf_before"": 8, ""conf_after"": 8, ""fact_weight"": 0.5, ""stall"": 0, ""direction"": ""celebrity_or_fictional"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.56}"
+66.881,2026-11-27T22:48:54.743,emote,no/Confused k=0.80 conf=8
+68.382,2026-11-27T22:48:56.245,emote,low/Worried k=0.80 conf=8
+68.386,2026-11-27T22:48:56.248,furhat_speak_start,"Okay, so it’s neither an object nor an animal—so it must be a celebrity or a fictional character!"
+74.439,2026-11-27T22:49:02.302,furhat_speak_end,"Okay, so it’s neither an object nor an animal—so it must be a celebrity or a fictional character!"
+74.442,2026-11-27T22:49:02.304,furhat_speak_start,Is it a celebrity?
+75.611,2026-11-27T22:49:03.473,furhat_speak_end,Is it a celebrity?
+75.611,2026-11-27T22:49:03.473,listen_start,
+76.826,2026-11-27T22:49:04.689,emote,listening/AttentiveTilt k=0.60 conf=8
+77.628,2026-11-27T22:49:05.490,user_speech,no
+77.628,2026-11-27T22:49:05.490,emote,listening/Thinking k=0.60 conf=8
+79.505,2026-11-27T22:49:07.368,turn,"{""turn"": 6, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 8, ""conf_after"": 18, ""fact_weight"": 0.5, ""stall"": 0, ""direction"": ""movie_or_tv_show"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 1.88}"
+79.505,2026-11-27T22:49:07.368,emote,no/Confused k=0.80 conf=18
+81.006,2026-11-27T22:49:08.868,emote,low/Worried k=0.55 conf=18
+81.008,2026-11-27T22:49:08.871,furhat_speak_start,So it’s a fictional character!
+82.682,2026-11-27T22:49:10.545,furhat_speak_end,So it’s a fictional character!
+82.685,2026-11-27T22:49:10.547,furhat_speak_start,Is it from a movie or TV show?
+84.786,2026-11-27T22:49:12.649,furhat_speak_end,Is it from a movie or TV show?
+84.786,2026-11-27T22:49:12.649,listen_start,
+86.081,2026-11-27T22:49:13.943,emote,listening/AttentiveTilt k=0.60 conf=18
+87.401,2026-11-27T22:49:15.264,user_speech,yes
+87.402,2026-11-27T22:49:15.264,emote,listening/Interested k=0.60 conf=18
+89.034,2026-11-27T22:49:16.897,turn,"{""turn"": 7, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 18, ""conf_after"": 38, ""fact_weight"": 0.5, ""stall"": 0, ""direction"": ""animated_or_live_action"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 1.63}"
+89.034,2026-11-27T22:49:16.897,emote,yes/Smile k=0.75 conf=38
+90.535,2026-11-27T22:49:18.398,emote,low/Worried k=0.20 conf=38
+90.538,2026-11-27T22:49:18.400,furhat_speak_start,Got it!
+91.039,2026-11-27T22:49:18.901,furhat_speak_end,Got it!
+91.041,2026-11-27T22:49:18.904,furhat_speak_start,Is this character from a well-known animated movie or series?
+94.626,2026-11-27T22:49:22.488,furhat_speak_end,Is this character from a well-known animated movie or series?
+94.626,2026-11-27T22:49:22.489,listen_start,
+95.442,2026-11-27T22:49:23.304,emote,listening/AttentiveTilt k=0.60 conf=38
+97.744,2026-11-27T22:49:25.606,user_speech,no
+97.744,2026-11-27T22:49:25.606,emote,listening/ListeningNod k=0.60 conf=38
+99.601,2026-11-27T22:49:27.463,turn,"{""turn"": 8, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 38, ""conf_after"": 42, ""fact_weight"": 0.75, ""stall"": 1, ""direction"": ""superhero_franchise"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 1.86}"
+99.601,2026-11-27T22:49:27.463,emote,no/Confused k=0.80 conf=42
+101.101,2026-11-27T22:49:28.963,emote,mid/Thoughtful k=0.52 conf=42
+101.105,2026-11-27T22:49:28.967,furhat_speak_start,So it’s a fictional character from a live-action movie or show!
+104.64,2026-11-27T22:49:32.502,furhat_speak_end,So it’s a fictional character from a live-action movie or show!
+104.643,2026-11-27T22:49:32.505,furhat_speak_start,Is this character from a superhero franchise?
+107.419,2026-11-27T22:49:35.282,furhat_speak_end,Is this character from a superhero franchise?
+107.419,2026-11-27T22:49:35.282,listen_start,
+108.417,2026-11-27T22:49:36.279,emote,listening/AttentiveTilt k=0.60 conf=42
+110.331,2026-11-27T22:49:38.193,user_speech,yes
+110.331,2026-11-27T22:49:38.193,emote,listening/ListeningNod k=0.60 conf=42
+111.961,2026-11-27T22:49:39.823,turn,"{""turn"": 9, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 42, ""conf_after"": 55, ""fact_weight"": 1.75, ""stall"": 0, ""direction"": ""speed_or_flight"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 1.63}"
+111.961,2026-11-27T22:49:39.823,emote,yes/Smile k=0.82 conf=55
+113.462,2026-11-27T22:49:41.324,emote,mid/BrowRaise k=0.63 conf=55
+113.465,2026-11-27T22:49:41.327,furhat_speak_start,"Oh wow, a live-action superhero!"
+116.057,2026-11-27T22:49:43.919,furhat_speak_end,"Oh wow, a live-action superhero!"
+116.059,2026-11-27T22:49:43.922,furhat_speak_start,Are they known for their incredible speed or flight abilities?
+119.173,2026-11-27T22:49:47.036,furhat_speak_end,Are they known for their incredible speed or flight abilities?
+119.174,2026-11-27T22:49:47.036,listen_start,
+120.191,2026-11-27T22:49:48.054,emote,listening/Interested k=0.60 conf=55
+122.365,2026-11-27T22:49:50.228,user_speech,not really
+122.365,2026-11-27T22:49:50.228,emote,listening/Interested k=0.60 conf=55
+124.257,2026-11-27T22:49:52.120,turn,"{""turn"": 10, ""heard"": ""not really"", ""kind"": ""no"", ""conf_before"": 55, ""conf_after"": 52, ""fact_weight"": 1.5, ""stall"": 1, ""direction"": ""strength_or_combat"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 1.89}"
+125.758,2026-11-27T22:49:53.621,emote,mid/Thoughtful k=0.60 conf=52
+125.761,2026-11-27T22:49:53.623,furhat_speak_start,"Okay, so speed and flight aren’t their main thing!"
+128.904,2026-11-27T22:49:56.766,furhat_speak_end,"Okay, so speed and flight aren’t their main thing!"
+128.908,2026-11-27T22:49:56.770,furhat_speak_start,Is this character more known for their strength or combat skills?
+132.411,2026-11-27T22:50:00.274,furhat_speak_end,Is this character more known for their strength or combat skills?
+132.411,2026-11-27T22:50:00.274,listen_start,
+133.728,2026-11-27T22:50:01.590,emote,listening/Interested k=0.60 conf=52
+136.379,2026-11-27T22:50:04.242,user_speech,10-minutes
+136.379,2026-11-27T22:50:04.242,emote,listening/ListeningNod k=0.60 conf=52
+138.871,2026-11-27T22:50:06.733,turn,"{""turn"": 11, ""heard"": ""10-minutes"", ""kind"": ""unknown"", ""conf_before"": 52, ""conf_after"": 52, ""fact_weight"": 1.5, ""stall"": 1, ""direction"": ""time_reference"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.49}"
+140.372,2026-11-27T22:50:08.234,emote,mid/Thoughtful k=0.60 conf=52
+140.376,2026-11-27T22:50:08.238,furhat_speak_start,"Hmm, 10 minutes sounds like a time reference—are they known for a specific movie or show that lasts about that length?"
+147.274,2026-11-27T22:50:15.137,furhat_speak_end,"Hmm, 10 minutes sounds like a time reference—are they known for a specific movie or show that lasts about that length?"
+147.274,2026-11-27T22:50:15.137,listen_start,
+148.084,2026-11-27T22:50:15.946,emote,listening/ListeningNod k=0.60 conf=52
+151.471,2026-11-27T22:50:19.334,user_speech,I meant to say a little bit
+151.472,2026-11-27T22:50:19.334,emote,listening/AttentiveTilt k=0.60 conf=52
+154.06,2026-11-27T22:50:21.922,turn,"{""turn"": 12, ""heard"": ""I meant to say a little bit"", ""kind"": ""correction"", ""conf_before"": 52, ""conf_after"": 55, ""fact_weight"": 1.75, ""stall"": 1, ""direction"": ""team_or_solo"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.59}"
+155.561,2026-11-27T22:50:23.423,emote,mid/Thoughtful k=0.63 conf=55
+155.564,2026-11-27T22:50:23.426,furhat_speak_start,"Got it—so it’s a live-action superhero from a movie or show, not primarily known for speed or flight, and they’re part of a short segment or film!"
+164.262,2026-11-27T22:50:32.124,furhat_speak_end,"Got it—so it’s a live-action superhero from a movie or show, not primarily known for speed or flight, and they’re part of a short segment or film!"
+164.265,2026-11-27T22:50:32.127,furhat_speak_start,Is this character part of a larger team or group?
+167.019,2026-11-27T22:50:34.881,furhat_speak_end,Is this character part of a larger team or group?
+167.019,2026-11-27T22:50:34.881,listen_start,
+168.356,2026-11-27T22:50:36.218,emote,listening/AttentiveTilt k=0.60 conf=55
+171.56,2026-11-27T22:50:39.422,emote,listening/ListeningNod k=0.60 conf=55
+174.335,2026-11-27T22:50:42.198,user_speech,no
+174.335,2026-11-27T22:50:42.198,emote,listening/ListeningNod k=0.60 conf=55
+176.34,2026-11-27T22:50:44.202,turn,"{""turn"": 13, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 55, ""conf_after"": 58, ""fact_weight"": 2.0, ""stall"": 2, ""direction"": ""costume_color"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.0}"
+176.34,2026-11-27T22:50:44.202,emote,no/Confused k=0.80 conf=58
+177.84,2026-11-27T22:50:45.703,emote,mid/SmallNod k=0.65 conf=58
+177.843,2026-11-27T22:50:45.705,furhat_speak_start,"Okay, so it’s a solo superhero!"
+180.397,2026-11-27T22:50:48.260,furhat_speak_end,"Okay, so it’s a solo superhero!"
+180.402,2026-11-27T22:50:48.264,furhat_speak_start,"Is this character known for a specific iconic costume color, like red, blue, or black?"
+186.608,2026-11-27T22:50:54.470,furhat_speak_end,"Is this character known for a specific iconic costume color, like red, blue, or black?"
+186.608,2026-11-27T22:50:54.470,listen_start,
+187.962,2026-11-27T22:50:55.824,emote,listening/ListeningNod k=0.60 conf=58
+190.12,2026-11-27T22:50:57.983,user_speech,yes
+190.12,2026-11-27T22:50:57.983,emote,listening/Thinking k=0.60 conf=58
+192.356,2026-11-27T22:51:00.219,turn,"{""turn"": 14, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 58, ""conf_after"": 67, ""fact_weight"": 3.0, ""stall"": 0, ""direction"": ""costume_color"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.24}"
+192.356,2026-11-27T22:51:00.219,emote,yes/Smile k=0.87 conf=67
+193.857,2026-11-27T22:51:01.719,emote,mid/Thoughtful k=0.73 conf=67
+193.859,2026-11-27T22:51:01.722,furhat_speak_start,Aha!
+194.453,2026-11-27T22:51:02.315,furhat_speak_end,Aha!
+194.456,2026-11-27T22:51:02.318,furhat_speak_start,So a solo superhero with an iconic costume color—this is getting fun!
+199.184,2026-11-27T22:51:07.046,furhat_speak_end,So a solo superhero with an iconic costume color—this is getting fun!
+199.187,2026-11-27T22:51:07.049,furhat_speak_start,Is this character’s costume primarily red?
+202.04,2026-11-27T22:51:09.902,furhat_speak_end,Is this character’s costume primarily red?
+202.04,2026-11-27T22:51:09.902,listen_start,
+202.857,2026-11-27T22:51:10.719,emote,listening/ListeningNod k=0.60 conf=67
+204.243,2026-11-27T22:51:12.106,user_speech,yes
+204.243,2026-11-27T22:51:12.106,emote,listening/Thinking k=0.60 conf=67
+206.858,2026-11-27T22:51:14.720,turn,"{""turn"": 15, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 67, ""conf_after"": 74, ""fact_weight"": 4.0, ""stall"": 0, ""direction"": ""marvel_or_dc"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.61}"
+206.858,2026-11-27T22:51:14.720,emote,yes/Smile k=0.90 conf=74
+208.359,2026-11-27T22:51:16.221,emote,mid/SmallNod k=0.79 conf=74
+208.361,2026-11-27T22:51:16.224,furhat_speak_start,A red-costumed solo superhero—this is narrowing it down!
+212.308,2026-11-27T22:51:20.171,furhat_speak_end,A red-costumed solo superhero—this is narrowing it down!
+212.311,2026-11-27T22:51:20.173,furhat_speak_start,Is this character from a Marvel movie or show?
+215.049,2026-11-27T22:51:22.912,furhat_speak_end,Is this character from a Marvel movie or show?
+215.049,2026-11-27T22:51:22.912,listen_start,
+216.447,2026-11-27T22:51:24.310,emote,listening/ListeningNod k=0.60 conf=74
+218.15,2026-11-27T22:51:26.013,user_speech,yes
+218.15,2026-11-27T22:51:26.013,emote,listening/ListeningNod k=0.60 conf=74
+220.65,2026-11-27T22:51:28.512,turn,"{""turn"": 16, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 74, ""conf_after"": 80, ""fact_weight"": 5.0, ""stall"": 0, ""direction"": ""marvel_or_dc"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.5}"
+220.65,2026-11-27T22:51:28.512,emote,yes/Smile k=0.92 conf=80
+222.151,2026-11-27T22:51:30.013,emote,high/Smile k=0.68 conf=80
+222.155,2026-11-27T22:51:30.017,furhat_speak_start,A Marvel superhero with a red costume—so exciting!
+225.777,2026-11-27T22:51:33.639,furhat_speak_end,A Marvel superhero with a red costume—so exciting!
+225.78,2026-11-27T22:51:33.642,furhat_speak_start,Is this character male?
+227.163,2026-11-27T22:51:35.026,furhat_speak_end,Is this character male?
+227.163,2026-11-27T22:51:35.026,listen_start,
+228.261,2026-11-27T22:51:36.124,emote,listening/Interested k=0.60 conf=80
+229.484,2026-11-27T22:51:37.347,user_speech,yes
+229.484,2026-11-27T22:51:37.347,emote,listening/Interested k=0.60 conf=80
+231.421,2026-11-27T22:51:39.283,turn,"{""turn"": 17, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 80, ""conf_after"": 84, ""fact_weight"": 6.0, ""stall"": 0, ""direction"": ""avengers_connection"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 1.94}"
+231.421,2026-11-27T22:51:39.283,emote,yes/Smile k=0.94 conf=84
+232.922,2026-11-27T22:51:40.785,emote,high/Oh k=0.74 conf=84
+232.925,2026-11-27T22:51:40.788,furhat_speak_start,A male Marvel superhero with a red costume—so close!
+236.827,2026-11-27T22:51:44.690,furhat_speak_end,A male Marvel superhero with a red costume—so close!
+236.831,2026-11-27T22:51:44.693,furhat_speak_start,Is this character known for their connection to the Avengers?
+239.824,2026-11-27T22:51:47.686,furhat_speak_end,Is this character known for their connection to the Avengers?
+239.824,2026-11-27T22:51:47.686,listen_start,
+240.9,2026-11-27T22:51:48.762,emote,listening/AttentiveTilt k=0.60 conf=84
+244.733,2026-11-27T22:51:52.595,user_speech,not really
+244.733,2026-11-27T22:51:52.595,emote,listening/Thinking k=0.60 conf=84
+246.668,2026-11-27T22:51:54.531,turn,"{""turn"": 18, ""heard"": ""not really"", ""kind"": ""no"", ""conf_before"": 84, ""conf_after"": 86, ""fact_weight"": 6.5, ""stall"": 1, ""direction"": ""avengers_connection"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 1.94}"
+248.169,2026-11-27T22:51:56.031,emote,high/SlowNod k=0.78 conf=86
+248.172,2026-11-27T22:51:56.034,furhat_speak_start,So not directly tied to the Avengers—is this character known for their connection to the Hulk or a red-skinned alter ego?
+255.063,2026-11-27T22:52:02.925,furhat_speak_end,So not directly tied to the Avengers—is this character known for their connection to the Hulk or a red-skinned alter ego?
+255.063,2026-11-27T22:52:02.925,listen_start,
+256.241,2026-11-27T22:52:04.103,emote,listening/Interested k=0.60 conf=86
+257.071,2026-11-27T22:52:04.933,user_speech,no
+257.071,2026-11-27T22:52:04.933,emote,listening/ListeningNod k=0.60 conf=86
+258.807,2026-11-27T22:52:06.670,guess_blocked,conf=77 thr=85: So it’s Captain America—is it because of his shield?
+260.394,2026-11-27T22:52:08.256,turn,"{""turn"": 19, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 86, ""conf_after"": 77, ""fact_weight"": 4.5, ""stall"": 2, ""direction"": ""captain_america"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 3.32}"
+260.394,2026-11-27T22:52:08.257,emote,no/Confused k=0.80 conf=77
+261.894,2026-11-27T22:52:09.757,emote,high/Smile k=0.63 conf=77
+261.897,2026-11-27T22:52:09.760,furhat_speak_start,"Okay, so not the Hulk connection—is this character Captain America?"
+266.244,2026-11-27T22:52:14.107,furhat_speak_end,"Okay, so not the Hulk connection—is this character Captain America?"
+266.244,2026-11-27T22:52:14.107,listen_start,
+267.513,2026-11-27T22:52:15.376,emote,listening/ListeningNod k=0.60 conf=77
+268.347,2026-11-27T22:52:16.210,user_speech,no
+268.347,2026-11-27T22:52:16.210,emote,listening/Thinking k=0.60 conf=77
+270.129,2026-11-27T22:52:17.991,turn,"{""turn"": 20, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 77, ""conf_after"": 79, ""fact_weight"": 4.75, ""stall"": 3, ""direction"": ""shield_presence"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 1.78}"
+270.129,2026-11-27T22:52:17.992,emote,no/Confused k=0.80 conf=79
+271.63,2026-11-27T22:52:19.493,emote,high/Smile k=0.66 conf=79
+271.633,2026-11-27T22:52:19.495,furhat_speak_start,Wait—Captain America’s costume isn’t *just* red!
+274.846,2026-11-27T22:52:22.709,furhat_speak_end,Wait—Captain America’s costume isn’t *just* red!
+274.849,2026-11-27T22:52:22.711,furhat_speak_start,Is this character known for a shield?
+276.873,2026-11-27T22:52:24.735,furhat_speak_end,Is this character known for a shield?
+276.873,2026-11-27T22:52:24.735,listen_start,
+278.132,2026-11-27T22:52:25.994,emote,listening/ListeningNod k=0.60 conf=79
+280.08,2026-11-27T22:52:27.942,user_speech,no
+280.08,2026-11-27T22:52:27.943,emote,listening/ListeningNod k=0.60 conf=79
+282.125,2026-11-27T22:52:29.987,turn,"{""turn"": 21, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 79, ""conf_after"": 77, ""fact_weight"": 4.37, ""stall"": 4, ""direction"": ""mask_or_hairstyle"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.04}"
+282.125,2026-11-27T22:52:29.987,emote,no/Confused k=0.80 conf=77
+283.626,2026-11-27T22:52:31.488,emote,high/SlowNod k=0.63 conf=77
+283.629,2026-11-27T22:52:31.491,furhat_speak_start,"Hmm, not Captain America—let me think differently!"
+287.386,2026-11-27T22:52:35.248,furhat_speak_end,"Hmm, not Captain America—let me think differently!"
+287.388,2026-11-27T22:52:35.250,furhat_speak_start,Is this character known for a mask or a specific hairstyle?
+290.903,2026-11-27T22:52:38.766,furhat_speak_end,Is this character known for a mask or a specific hairstyle?
+290.903,2026-11-27T22:52:38.766,listen_start,
+292.357,2026-11-27T22:52:40.219,emote,listening/AttentiveTilt k=0.60 conf=77
+296.003,2026-11-27T22:52:43.866,user_speech,he always wears a mask yes
+296.004,2026-11-27T22:52:43.866,emote,listening/Interested k=0.60 conf=77
+298.064,2026-11-27T22:52:45.927,turn,"{""turn"": 22, ""heard"": ""he always wears a mask yes"", ""kind"": ""elaborated"", ""conf_before"": 77, ""conf_after"": 76, ""fact_weight"": 4.25, ""stall"": 5, ""direction"": ""weapon_or_glove"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.06}"
+298.065,2026-11-27T22:52:45.927,emote,yes/Smile k=0.90 conf=76
+299.565,2026-11-27T22:52:47.427,emote,high/SlowNod k=0.62 conf=76
+299.568,2026-11-27T22:52:47.431,furhat_speak_start,A masked male Marvel superhero with a red costume—are they known for a specific weapon like a gauntlet or glove?
+306.206,2026-11-27T22:52:54.069,furhat_speak_end,A masked male Marvel superhero with a red costume—are they known for a specific weapon like a gauntlet or glove?
+306.206,2026-11-27T22:52:54.069,listen_start,
+307.133,2026-11-27T22:52:54.995,emote,listening/ListeningNod k=0.60 conf=76
+308.122,2026-11-27T22:52:55.984,user_speech,no
+308.122,2026-11-27T22:52:55.984,emote,listening/Thinking k=0.60 conf=76
+310.388,2026-11-27T22:52:58.251,turn,"{""turn"": 23, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 76, ""conf_after"": 74, ""fact_weight"": 4.03, ""stall"": 6, ""direction"": ""fantastic_four_connection"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.27}"
+310.388,2026-11-27T22:52:58.251,emote,no/Confused k=0.80 conf=74
+311.889,2026-11-27T22:52:59.752,emote,mid/BrowRaise k=0.79 conf=74
+311.893,2026-11-27T22:52:59.755,furhat_speak_start,A masked male Marvel superhero with a red costume and no weapon—is this character known for their connection to the Fantastic Four?
+319.312,2026-11-27T22:53:07.174,furhat_speak_end,A masked male Marvel superhero with a red costume and no weapon—is this character known for their connection to the Fantastic Four?
+319.312,2026-11-27T22:53:07.174,listen_start,
+320.157,2026-11-27T22:53:08.019,emote,listening/Thinking k=0.60 conf=74
+321.433,2026-11-27T22:53:09.295,user_speech,no
+321.433,2026-11-27T22:53:09.295,emote,listening/ListeningNod k=0.60 conf=74
+323.242,2026-11-27T22:53:11.104,turn,"{""turn"": 24, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 74, ""conf_after"": 72, ""fact_weight"": 3.7, ""stall"": 7, ""direction"": ""requesting_hint"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 1.81}"
+323.242,2026-11-27T22:53:11.105,emote,no/Confused k=0.80 conf=72
+324.743,2026-11-27T22:53:12.605,emote,mid/SmallNod k=0.77 conf=72
+324.746,2026-11-27T22:53:12.608,furhat_speak_start,"Okay, I’m stuck!"
+326.27,2026-11-27T22:53:14.133,furhat_speak_end,"Okay, I’m stuck!"
+326.274,2026-11-27T22:53:14.136,furhat_speak_start,Could you give me a tiny hint—like a famous line or a key trait?
+330.144,2026-11-27T22:53:18.006,furhat_speak_end,Could you give me a tiny hint—like a famous line or a key trait?
+330.144,2026-11-27T22:53:18.006,listen_start,
+331.537,2026-11-27T22:53:19.399,emote,listening/Thinking k=0.60 conf=72
+335.146,2026-11-27T22:53:23.009,user_speech,the suit is red and blue
+335.146,2026-11-27T22:53:23.009,emote,listening/Interested k=0.60 conf=72
+337.329,2026-11-27T22:53:25.192,turn,"{""turn"": 25, ""heard"": ""the suit is red and blue"", ""kind"": ""unknown"", ""conf_before"": 72, ""conf_after"": 72, ""fact_weight"": 3.7, ""stall"": 7, ""direction"": ""x_men_connection"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.18}"
+338.83,2026-11-27T22:53:26.692,emote,mid/BrowRaise k=0.77 conf=72
+338.833,2026-11-27T22:53:26.695,furhat_speak_start,"Ohhh, a red and blue suit!"
+340.842,2026-11-27T22:53:28.704,furhat_speak_end,"Ohhh, a red and blue suit!"
+340.846,2026-11-27T22:53:28.708,furhat_speak_start,That’s a huge clue—is this character known for their connection to the X-Men?
+345.106,2026-11-27T22:53:32.969,furhat_speak_end,That’s a huge clue—is this character known for their connection to the X-Men?
+345.106,2026-11-27T22:53:32.969,listen_start,
+345.915,2026-11-27T22:53:33.777,emote,listening/ListeningNod k=0.60 conf=72
+347.12,2026-11-27T22:53:34.982,user_speech,no
+347.12,2026-11-27T22:53:34.982,emote,listening/Thinking k=0.60 conf=72
+353.101,2026-11-27T22:53:40.964,turn,"{""turn"": 26, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 72, ""conf_after"": 72, ""fact_weight"": 3.64, ""stall"": 8, ""direction"": ""live_action_marvel_red_blue_masked"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 5.98}"
+353.102,2026-11-27T22:53:40.964,emote,no/Confused k=0.80 conf=72
+354.602,2026-11-27T22:53:42.465,emote,mid/BrowRaise k=0.77 conf=72
+354.605,2026-11-27T22:53:42.468,furhat_speak_start,"A red-and-blue suit, masked, and not X-Men—so this is tricky!"
+359.313,2026-11-27T22:53:47.175,furhat_speak_end,"A red-and-blue suit, masked, and not X-Men—so this is tricky!"
+359.315,2026-11-27T22:53:47.178,furhat_speak_start,Is this character from a live-action Marvel movie or TV show?
+363.056,2026-11-27T22:53:50.918,furhat_speak_end,Is this character from a live-action Marvel movie or TV show?
+363.056,2026-11-27T22:53:50.918,listen_start,
+364.458,2026-11-27T22:53:52.320,emote,listening/Interested k=0.60 conf=72
+365.358,2026-11-27T22:53:53.220,user_speech,yes
+365.358,2026-11-27T22:53:53.220,emote,listening/ListeningNod k=0.60 conf=72
+367.926,2026-11-27T22:53:55.789,turn,"{""turn"": 27, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 72, ""conf_after"": 78, ""fact_weight"": 4.64, ""stall"": 0, ""direction"": ""team_or_standalone_hero"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.57}"
+367.926,2026-11-27T22:53:55.789,emote,yes/Smile k=0.91 conf=78
+369.427,2026-11-27T22:53:57.289,emote,high/Oh k=0.65 conf=78
+369.429,2026-11-27T22:53:57.292,furhat_speak_start,A red-and-blue masked character in live-action Marvel—is this character primarily known for their role in a superhero team or as a standalone hero?
+377.785,2026-11-27T22:54:05.647,furhat_speak_end,A red-and-blue masked character in live-action Marvel—is this character primarily known for their role in a superhero team or as a standalone hero?
+377.785,2026-11-27T22:54:05.647,listen_start,
+379.019,2026-11-27T22:54:06.882,emote,listening/AttentiveTilt k=0.60 conf=78
+382.598,2026-11-27T22:54:10.460,user_speech,primarily as a stand-alone Hero
+382.598,2026-11-27T22:54:10.460,emote,listening/Interested k=0.60 conf=78
+384.963,2026-11-27T22:54:12.826,turn,"{""turn"": 28, ""heard"": ""primarily as a stand-alone Hero"", ""kind"": ""unknown"", ""conf_before"": 78, ""conf_after"": 78, ""fact_weight"": 4.64, ""stall"": 0, ""direction"": ""avengers_connection_or_civil_war"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.37}"
+386.464,2026-11-27T22:54:14.326,emote,high/Smile k=0.65 conf=78
+386.467,2026-11-27T22:54:14.329,furhat_speak_start,A stand-alone hero with a red-and-blue masked suit—is this character known for their connection to the Avengers or a specific movie like *Captain America: Civil War*?
+395.82,2026-11-27T22:54:23.683,furhat_speak_end,A stand-alone hero with a red-and-blue masked suit—is this character known for their connection to the Avengers or a specific movie like *Captain America: Civil War*?
+395.82,2026-11-27T22:54:23.683,listen_start,
+396.867,2026-11-27T22:54:24.730,emote,listening/Thinking k=0.60 conf=78
+399.943,2026-11-27T22:54:27.805,emote,listening/Interested k=0.60 conf=78
+402.427,2026-11-27T22:54:30.290,user_speech,no
+402.427,2026-11-27T22:54:30.290,emote,listening/AttentiveTilt k=0.60 conf=78
+404.695,2026-11-27T22:54:32.558,turn,"{""turn"": 29, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 78, ""conf_after"": 81, ""fact_weight"": 5.14, ""stall"": 1, ""direction"": ""avengers_connection_or_civil_war"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.27}"
+404.695,2026-11-27T22:54:32.558,emote,no/Confused k=0.80 conf=81
+406.197,2026-11-27T22:54:34.059,emote,high/SlowNod k=0.70 conf=81
+406.2,2026-11-27T22:54:34.062,furhat_speak_start,A stand-alone hero with a red-and-blue masked suit—is this character known for their connection to the *Eternals* movie?
+412.644,2026-11-27T22:54:40.506,furhat_speak_end,A stand-alone hero with a red-and-blue masked suit—is this character known for their connection to the *Eternals* movie?
+412.644,2026-11-27T22:54:40.506,listen_start,
+414.066,2026-11-27T22:54:41.928,emote,listening/Thinking k=0.60 conf=81
+414.768,2026-11-27T22:54:42.630,user_speech,no
+414.768,2026-11-27T22:54:42.631,emote,listening/AttentiveTilt k=0.60 conf=81
+417.075,2026-11-27T22:54:44.937,turn,"{""turn"": 30, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 81, ""conf_after"": 83, ""fact_weight"": 5.64, ""stall"": 2, ""direction"": ""avengers_connection_or_civil_war"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.31}"
+417.075,2026-11-27T22:54:44.937,emote,no/Confused k=0.80 conf=83
+418.575,2026-11-27T22:54:46.438,emote,high/Oh k=0.73 conf=83
+418.578,2026-11-27T22:54:46.440,furhat_speak_start,A stand-alone hero with a red-and-blue masked suit—is this character known for their connection to the *WandaVision* series?
+425.216,2026-11-27T22:54:53.079,furhat_speak_end,A stand-alone hero with a red-and-blue masked suit—is this character known for their connection to the *WandaVision* series?
+425.216,2026-11-27T22:54:53.079,listen_start,
+426.104,2026-11-27T22:54:53.967,emote,listening/ListeningNod k=0.60 conf=83
+430.551,2026-11-27T22:54:58.414,emote,listening/Interested k=0.60 conf=83
+432.835,2026-11-27T22:55:00.698,user_speech,no
+432.835,2026-11-27T22:55:00.698,emote,listening/ListeningNod k=0.60 conf=83
+435.125,2026-11-27T22:55:02.988,turn,"{""turn"": 31, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 83, ""conf_after"": 82, ""fact_weight"": 5.39, ""stall"": 3, ""direction"": ""doctor_strange_universe"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 2.29}"
+435.125,2026-11-27T22:55:02.988,emote,no/Confused k=0.80 conf=82
+436.625,2026-11-27T22:55:04.488,emote,high/Smile k=0.71 conf=82
+436.628,2026-11-27T22:55:04.491,furhat_speak_start,A stand-alone hero with a red-and-blue masked suit—is this character known for their connection to *Doctor Strange* or his universe?
+443.697,2026-11-27T22:55:11.560,furhat_speak_end,A stand-alone hero with a red-and-blue masked suit—is this character known for their connection to *Doctor Strange* or his universe?
+443.697,2026-11-27T22:55:11.560,listen_start,
+444.639,2026-11-27T22:55:12.501,emote,listening/ListeningNod k=0.60 conf=82
+448.789,2026-11-27T22:55:16.651,emote,listening/ListeningNod k=0.60 conf=82
+450.203,2026-11-27T22:55:18.065,user_speech,no the characters mainly known for its on movies
+450.203,2026-11-27T22:55:18.065,emote,listening/AttentiveTilt k=0.60 conf=82
+453.213,2026-11-27T22:55:21.076,guess_forced,questions=25
+456.048,2026-11-27T22:55:23.910,turn,"{""turn"": 32, ""heard"": ""no the characters mainly known for its on movies"", ""kind"": ""elaborated"", ""conf_before"": 82, ""conf_after"": 81, ""fact_weight"": 5.19, ""stall"": 4, ""direction"": ""final_guess"", ""wrong_guesses"": 0, ""is_guess"": true, ""llm_s"": 5.84}"
+456.048,2026-11-27T22:55:23.910,emote,no/Confused k=0.80 conf=81
+457.548,2026-11-27T22:55:25.411,emote,high/SlowNod k=0.70 conf=81
+457.553,2026-11-27T22:55:25.415,furhat_speak_start,"Based on all clues—red-and-blue masked suit, stand-alone hero, live-action Marvel, and not connected to Avengers, Eternals, WandaVision, or Doctor Strange—is this character **Quicksilver**?"
+470.745,2026-11-27T22:55:38.608,furhat_speak_end,"Based on all clues—red-and-blue masked suit, stand-alone hero, live-action Marvel, and not connected to Avengers, Eternals, WandaVision, or Doctor Strange—is this character **Quicksilver**?"
+470.745,2026-11-27T22:55:38.608,listen_start,
+472.193,2026-11-27T22:55:40.056,emote,listening/Thinking k=0.60 conf=81
+473.941,2026-11-27T22:55:41.803,user_speech,no
+473.941,2026-11-27T22:55:41.803,emote,listening/Thinking k=0.60 conf=81
+477.0,2026-11-27T22:55:44.862,guess_forced,questions=25
+479.896,2026-11-27T22:55:47.758,turn,"{""turn"": 33, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 81, ""conf_after"": 68, ""fact_weight"": 3.11, ""stall"": 4, ""direction"": """", ""wrong_guesses"": 1, ""is_guess"": true, ""llm_s"": 5.95}"
+479.896,2026-11-27T22:55:47.758,emote,wrong/ExpressSad k=0.80 conf=68
+481.397,2026-11-27T22:55:49.259,emote,mid/Thoughtful k=0.74 conf=68
+481.401,2026-11-27T22:55:49.263,furhat_speak_start,"Wait—if it’s not Quicksilver, and considering the red-and-blue masked suit, is this character **Scarlet Witch (Wanda Maximoff)**?"
+488.994,2026-11-27T22:55:56.856,furhat_speak_end,"Wait—if it’s not Quicksilver, and considering the red-and-blue masked suit, is this character **Scarlet Witch (Wanda Maximoff)**?"
+488.994,2026-11-27T22:55:56.856,listen_start,
+490.19,2026-11-27T22:55:58.052,emote,listening/Thinking k=0.60 conf=68
+492.121,2026-11-27T22:55:59.983,user_speech,no
+492.121,2026-11-27T22:55:59.983,emote,listening/AttentiveTilt k=0.60 conf=68
+494.821,2026-11-27T22:56:02.684,turn,"{""turn"": 34, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 68, ""conf_after"": 56, ""fact_weight"": 1.87, ""stall"": 4, ""direction"": """", ""wrong_guesses"": 2, ""is_guess"": false, ""llm_s"": 2.7}"
+494.822,2026-11-27T22:56:02.684,emote,wrong/Shake k=0.80 conf=56
+496.322,2026-11-27T22:56:04.184,emote,mid/BrowRaise k=0.64 conf=56
+496.325,2026-11-27T22:56:04.187,furhat_speak_start,"Hmm, I’m running out of clues!"
+498.833,2026-11-27T22:56:06.696,furhat_speak_end,"Hmm, I’m running out of clues!"
+498.836,2026-11-27T22:56:06.698,furhat_speak_start,Is this character primarily known for their role in a movie that features a magical or mystical theme?
+504.208,2026-11-27T22:56:12.070,furhat_speak_end,Is this character primarily known for their role in a movie that features a magical or mystical theme?
+504.208,2026-11-27T22:56:12.070,listen_start,
+505.611,2026-11-27T22:56:13.473,emote,listening/Thinking k=0.60 conf=56
+506.515,2026-11-27T22:56:14.377,user_speech,no
+506.515,2026-11-27T22:56:14.377,emote,listening/ListeningNod k=0.60 conf=56
+509.007,2026-11-27T22:56:16.869,turn,"{""turn"": 35, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 56, ""conf_after"": 59, ""fact_weight"": 2.18, ""stall"": 5, ""direction"": ""physical_combat_focus"", ""wrong_guesses"": 2, ""is_guess"": false, ""llm_s"": 2.49}"
+509.007,2026-11-27T22:56:16.869,emote,no/Confused k=0.80 conf=59
+510.507,2026-11-27T22:56:18.370,emote,mid/BrowRaise k=0.66 conf=59
+510.511,2026-11-27T22:56:18.373,furhat_speak_start,"Okay, let’s reset!"
+512.139,2026-11-27T22:56:20.001,furhat_speak_end,"Okay, let’s reset!"
+512.142,2026-11-27T22:56:20.004,furhat_speak_start,Is this character from a movie where they use their powers in a more physical or combat-focused way rather than magic?
+518.302,2026-11-27T22:56:26.164,furhat_speak_end,Is this character from a movie where they use their powers in a more physical or combat-focused way rather than magic?
+518.302,2026-11-27T22:56:26.165,listen_start,
+519.651,2026-11-27T22:56:27.513,emote,listening/AttentiveTilt k=0.60 conf=59
+522.734,2026-11-27T22:56:30.596,user_speech,yes
+522.734,2026-11-27T22:56:30.596,emote,listening/Thinking k=0.60 conf=59
+525.006,2026-11-27T22:56:32.868,turn,"{""turn"": 36, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 59, ""conf_after"": 68, ""fact_weight"": 3.18, ""stall"": 0, ""direction"": ""speed_or_agility"", ""wrong_guesses"": 2, ""is_guess"": false, ""llm_s"": 2.27}"
+525.006,2026-11-27T22:56:32.868,emote,yes/Smile k=0.87 conf=68
+526.507,2026-11-27T22:56:34.369,emote,mid/BrowRaise k=0.74 conf=68
+526.51,2026-11-27T22:56:34.372,furhat_speak_start,Got it!
+527.011,2026-11-27T22:56:34.873,furhat_speak_end,Got it!
+527.014,2026-11-27T22:56:34.876,furhat_speak_start,So a physical/combat-focused red-and-blue masked hero—is this character known for their speed or agility?
+533.849,2026-11-27T22:56:41.711,furhat_speak_end,So a physical/combat-focused red-and-blue masked hero—is this character known for their speed or agility?
+533.849,2026-11-27T22:56:41.711,listen_start,
+534.909,2026-11-27T22:56:42.771,emote,listening/Interested k=0.60 conf=68
+538.181,2026-11-27T22:56:46.044,emote,listening/ListeningNod k=0.60 conf=68
+538.948,2026-11-27T22:56:46.811,user_speech,yes were there an agility
+538.948,2026-11-27T22:56:46.811,emote,listening/Interested k=0.60 conf=68
+539.213,2026-11-27T22:56:47.075,error,"1 validation error for GameResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 13 [type=json_invalid, input_value='{""content"":""A', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
