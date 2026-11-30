@@ -1,0 +1,50 @@
+name: build
+
+on:
+  workflow_dispatch:        # lets you start a build manually from the Actions tab
+  push:
+    tags: ["v*"]            # or push a tag like v0.1.0
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false      # one OS failing doesn't cancel the others
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt pyinstaller
+
+      - name: Smoke test imports
+        run: python -c "import furhat_realtime_api, pydantic, tkinter; print('imports ok')"
+
+      - name: Build app
+        run: >
+          pyinstaller --name WhoAmI --windowed --noconfirm
+          --collect-all furhat_realtime_api
+          furhat.py
+
+      - name: Zip (macOS)
+        if: runner.os == 'macOS'
+        run: ditto -c -k --keepParent dist/WhoAmI.app WhoAmI-mac.zip
+
+      - name: Zip (Windows)
+        if: runner.os == 'Windows'
+        run: Compress-Archive -Path dist/WhoAmI -DestinationPath WhoAmI-windows.zip
+
+      - name: Zip (Linux)
+        if: runner.os == 'Linux'
+        run: zip -r WhoAmI-linux.zip dist/WhoAmI
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WhoAmI-${{ runner.os }}
+          path: WhoAmI-*.zip
