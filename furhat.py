@@ -28,6 +28,9 @@ from tkinter import simpledialog, messagebox
 
 DATA_DIR = pathlib.Path.home() / "WhoAmI_data"
 DATA_DIR.mkdir(exist_ok=True)
+SESSION_ID = datetime.now().strftime("%Y%m%d_%H%M%S")
+SESSION_DIR = DATA_DIR / SESSION_ID
+SESSION_DIR.mkdir(parents=True, exist_ok=True)
 CONFIG_PATH = DATA_DIR / "config.json"
 
 def _ask_config(defaults):
@@ -158,6 +161,7 @@ async def ask_llm(user_text, status=None):
     history.append({"role": "assistant", "content": result.model_dump_json()})
 
     return result
+
 furhat = AsyncFurhatClient("127.0.0.1")
 
 LISTEN_EVENT = {
@@ -996,8 +1000,7 @@ async def listen_once():
     return ""
 
 # ------------------------------------------------------------------ Logging
-
-def log_turn(turn, heard, kind, state, result, before, llm_s):
+def log_turn(turn, heard, kind, state, result, before, llm_s, round_no):
     topic_part = 10 * (len(ALL_TOPICS) - len(state.topics))
     fact_part = 70 * (1 - math.exp(-RATE * state.fact_weight))
     thr = guess_threshold(state)
@@ -1014,8 +1017,13 @@ def log_turn(turn, heard, kind, state, result, before, llm_s):
         "fact_weight": round(state.fact_weight, 2), "stall": state.stall, "direction": state.direction,
         "wrong_guesses": state.wrong_guesses, "is_guess": result.is_guess, "llm_s": round(llm_s, 2),
     }))
-    with open("replay.jsonl", "a", encoding="utf-8") as f:       # for offline replays
-        f.write(json.dumps({"heard": heard, "result": result.model_dump()}) + "\n")
+    with open(SESSION_DIR / "replay.jsonl", "a", encoding="utf-8") as f:
+        f.write(json.dumps({
+            "session": SESSION_ID, "round": round_no, "turn": turn,
+            "heard": heard, "kind": kind,
+            "conf_before": before, "conf_after": state.confidence,
+            "result": result.model_dump(),
+        }) + "\n")
         
 
 # ------------------------------------------------------------------ 
@@ -1023,6 +1031,7 @@ def log_turn(turn, heard, kind, state, result, before, llm_s):
 async def game():
     # global CONFIDENCE
     global current_confidence
+    round_no = 1
     state = GameState()
     await furhat.connect()
     await asyncio.gather(
@@ -1078,12 +1087,13 @@ async def game():
             kind = update_state(state, heard, result)
             current_confidence = state.confidence
             turn += 1
-            log_turn(turn, heard, kind, state, result, before, llm_s)
+            log_turn(turn, heard, kind, state, result, before, llm_s, round_no)
             react_to_answer(heard, state.confidence, was_guess=was_guess)
 
             if state.wrong_guesses >= MAX_GUESSES:
                 await speak_stream("I'm out of guesses, you win this round! Who were you?")
                 state = reset_round() # Reset game when Furhat is out of guesses and start over
+                turn = 0; round_no += 1 # reset turn counter, increment round counter
                 continue
 
             await asyncio.sleep(1.5)
@@ -1096,7 +1106,7 @@ async def game():
                 if not await ask_replay():
                     await speak("Okay, thanks for playing! Goodbye!") # No new game -> Goodbye!
                     break
-                state = reset_round(); turn = 0 # Reset the game when Furhat has won
+                state = reset_round(); turn = 0; round_no += 1 # Reset the game when Furhat has won, reset turn counter and increment round counter
                 await speak_stream("Great! Think of something new and tell me when you're ready.") 
                 # New game -> Great, pick something new!
 
