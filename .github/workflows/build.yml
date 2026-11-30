@@ -28,7 +28,7 @@ jobs:
 
       - name: Build app
         run: >
-          pyinstaller --name WhoAmI --windowed --noconfirm
+          pyinstaller --name furhat --windowed --noconfirm
           --collect-all furhat_realtime_api
           furhat.py
 
