@@ -9,6 +9,7 @@ ollama>=0.4            # if you call Open WebUI through the Ollama route (or a l
 # Structured output and settings
 pydantic>=2.0,<3
 python-dotenv>=1.0
+requests==2.33.1
 
 # Only needed for the build (or put it in requirements-build.txt)
 # pyinstaller

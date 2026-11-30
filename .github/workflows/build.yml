@@ -23,8 +23,8 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt pyinstaller
 
-      - name: Smoke test imports
-        run: python -c "import furhat_realtime_api, pydantic, tkinter; print('imports ok')"
+      - name: Check all imports resolve
+        run: python check_imports.py
 
       - name: Build app
         run: >
