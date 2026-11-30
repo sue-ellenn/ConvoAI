@@ -7,14 +7,27 @@ import tkinter as tk
 from datetime import datetime
 import ollama
 import random
+import os, requests
+from dotenv import load_dotenv
+#print(ollama.list())
 
-print(ollama.list())
 
+#client = ollama.AsyncClient()
+# MODEL = "ministral-3:8b" 
+# Radboud LLM access
+load_dotenv()
+print(os.environ.get("WEBUI_URL"))
+r = requests.get(f"{os.environ['WEBUI_URL']}/api/models",
+                 headers={"Authorization": f"Bearer {os.environ['WEBUI_KEY']}"}, timeout=15)
 
-client = ollama.AsyncClient()
-MODEL = "ministral-3:8b" # TODO: Try "ministral-3:3b" 
-# "qwen3.5:4b" -> qwen seems to have a very different kind of output which does not work the same
-# "phi4-mini" - > works but is not good/usable
+client = ollama.AsyncClient(
+    host=f"{os.environ['WEBUI_URL']}/ollama",
+    headers={"Authorization": f"Bearer {os.environ['WEBUI_KEY']}"},
+)
+MODEL = os.environ["WEBUI_MODEL"]
+
+print(r.status_code)
+print([m["id"] for m in r.json()["data"]])
 
 system_prompt = """
 You are a friendly and fun robot called Furhat and you are going to play a game of 'Who Am I' with a friend.
@@ -590,10 +603,13 @@ class GameState:
         self.questions = 0     # ordinary answered questions this round
         self.won = False
 
+
+RATE = 0.35 # how fast the confidence goes up (higher is faster) 0.25 was too slow, 0.4 was slightly quick imo
+
 def score_conf(s):
 
     topic_part = 10 * (len(ALL_TOPICS) - len(s.topics))   # score goes up with 0-30 points based on the amount of relevant topics
-    fact_part = 70 * (1 - math.exp(-0.25 * s.fact_weight)) # How the remaining 70 points are distributed based on player's answers
+    fact_part = 70 * (1 - math.exp(-RATE * s.fact_weight)) # How the remaining 70 points are distributed based on player's answers
     
     return max(0, min(100, round(topic_part + fact_part))) # add together and return score between 0 and 100
 #     # evidence = s.fact_weight + TOPIC_EVIDENCE * (len(ALL_TOPICS) - len(s.topics))
@@ -874,7 +890,7 @@ async def listen_once():
 
 def log_turn(turn, heard, kind, state, result, before, llm_s):
     topic_part = 10 * (len(ALL_TOPICS) - len(state.topics))
-    fact_part = 70 * (1 - math.exp(-0.25 * state.fact_weight))
+    fact_part = 70 * (1 - math.exp(-RATE * state.fact_weight))
     thr = guess_threshold(state)
     print(f"\n[turn {turn}] heard={heard!r} kind={kind}")
     print(f"  confidence {before} -> {state.confidence}  (topics {topic_part} + facts {fact_part:.1f})")
