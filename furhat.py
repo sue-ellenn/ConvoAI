@@ -133,9 +133,9 @@ OUTPUT:
 #     except Exception as e:
 #         print("Warm-up failed:", repr(e))
 
-# history = [
-#     {"role": "system", "content": system_prompt,
-#     }]
+history = [
+    {"role": "system", "content": system_prompt,
+    }]
 
 import json
 
