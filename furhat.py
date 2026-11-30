@@ -9,25 +9,78 @@ import ollama
 import random
 import os, requests
 from dotenv import load_dotenv
+import json, os, pathlib, sys
+from tkinter import simpledialog, messagebox
 #print(ollama.list())
 
 
 #client = ollama.AsyncClient()
 # MODEL = "ministral-3:8b" 
 # Radboud LLM access
-load_dotenv()
-print(os.environ.get("WEBUI_URL"))
-r = requests.get(f"{os.environ['WEBUI_URL']}/api/models",
-                 headers={"Authorization": f"Bearer {os.environ['WEBUI_KEY']}"}, timeout=15)
+# load_dotenv()
+# print(os.environ.get("WEBUI_URL"))
+# r = requests.get(f"{os.environ['WEBUI_URL']}/api/models",
+#                  headers={"Authorization": f"Bearer {os.environ['WEBUI_KEY']}"}, timeout=15)
+# MODEL = os.environ["WEBUI_MODEL"]
+# print(r.status_code)
+# print([m["id"] for m in r.json()["data"]]) 
 
-client = ollama.AsyncClient(
-    host=f"{os.environ['WEBUI_URL']}/ollama",
-    headers={"Authorization": f"Bearer {os.environ['WEBUI_KEY']}"},
-)
-MODEL = os.environ["WEBUI_MODEL"]
 
-print(r.status_code)
-print([m["id"] for m in r.json()["data"]])
+DATA_DIR = pathlib.Path.home() / "WhoAmI_data"
+DATA_DIR.mkdir(exist_ok=True)
+CONFIG_PATH = DATA_DIR / "config.json"
+
+def _ask_config(defaults):
+    root = tk.Tk(); root.withdraw()
+    try:
+        url = simpledialog.askstring("Setup (1/3)", "Server address (e.g. https://chat.youruni.edu):",
+                                     initialvalue=defaults.get("url", ""), parent=root)
+        if not url: return None
+        key = simpledialog.askstring("Setup (2/3)", "Your API key:", show="*", parent=root)
+        if not key: return None
+        model = simpledialog.askstring("Setup (3/3)", "Model name:",
+                                       initialvalue=defaults.get("model", "ministral-3:8b"), parent=root)
+        if not model: return None
+    finally:
+        root.destroy()
+    url = url.strip().rstrip("/")
+    if not url.startswith("http"):
+        url = "https://" + url
+    return {"url": url, "key": key.strip(), "model": model.strip()}
+
+def load_config(force_prompt=False):
+    cfg = {}
+    if CONFIG_PATH.exists():
+        try: cfg = json.loads(CONFIG_PATH.read_text())
+        except Exception: cfg = {}
+    # environment variables override the file (handy for developers)
+    for field, var in (("url", "WEBUI_URL"), ("key", "WEBUI_KEY"), ("model", "WEBUI_MODEL")):
+        cfg[field] = os.environ.get(var, cfg.get(field, ""))
+    if force_prompt or not all(cfg.get(k) for k in ("url", "key", "model")):
+        new = _ask_config(cfg)
+        if new is None:
+            sys.exit("Setup cancelled.")
+        cfg = new
+        CONFIG_PATH.write_text(json.dumps(cfg))
+        try: os.chmod(CONFIG_PATH, 0o600)      # owner-only; has no effect on Windows
+        except OSError: pass
+    return cfg
+
+def init_client(cfg):
+    global client, MODEL
+    MODEL = cfg["model"]
+    # Ollama route through Open WebUI:
+    client = ollama.AsyncClient(host=f"{cfg['url']}/ollama",
+                                headers={"Authorization": f"Bearer {cfg['key']}"}
+                                )
+
+async def check_llm():
+    try:
+        await client.list()          # Ollama route; for the OpenAI route use: await client.models.list()
+        return None
+    except Exception as e:
+        return repr(e)
+
 
 system_prompt = """
 You are a friendly and fun robot called Furhat and you are going to play a game of 'Who Am I' with a friend.
@@ -69,20 +122,20 @@ OUTPUT:
  - Always include every required field.
  - Do not put explanations outside the JSON object.
 """
-async def warm_up():
-    try:
-        await client.chat(
-            model=MODEL,
-            messages=[history[0], {"role": "user", "content": "hi"}],
-            keep_alive="30m",
-            options={"num_predict": 1, "num_ctx": 4096, "num_thread": NUM_THREADS},
-        )
-    except Exception as e:
-        print("Warm-up failed:", repr(e))
+# async def warm_up():
+#     try:
+#         await client.chat(
+#             model=MODEL,
+#             messages=[history[0], {"role": "user", "content": "hi"}],
+#             keep_alive="30m",
+#             options={"num_predict": 1, "num_ctx": 4096, "num_thread": NUM_THREADS},
+#         )
+#     except Exception as e:
+#         print("Warm-up failed:", repr(e))
 
-history = [
-    {"role": "system", "content": system_prompt,
-    }]
+# history = [
+#     {"role": "system", "content": system_prompt,
+#     }]
 
 import json
 
@@ -998,6 +1051,22 @@ async def game():
 #correct
 
 async def main():
+    # LOAD CONFIG:
+    cfg = load_config()
+    for attempt in range(3):
+        init_client(cfg)
+        error = await check_llm()
+        if error is None:
+            break
+        if not messagebox.askretrycancel("Cannot reach the model server",
+                f"{error}\n\nCheck the address, your key, and that you are on the campus network or VPN.\n"
+                "Retry will let you enter the settings again."):
+            return
+        cfg = load_config(force_prompt=True)
+    else:
+        return
+    
+    # The application:
     warm_task = asyncio.create_task(warm_up())
     global ui
     ui = GameUI()
