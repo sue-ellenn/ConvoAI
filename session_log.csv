@@ -1,152 +1,73 @@
 t_seconds,wall_time,event,text
-0.0,2026-11-29T16:59:21.568,start,
-0.042,2026-11-29T16:59:21.610,furhat_speak_start,"Hi, I'm Lisa!"
-1.344,2026-11-29T16:59:22.913,furhat_speak_end,"Hi, I'm Lisa!"
-1.347,2026-11-29T16:59:22.916,furhat_speak_start,Let's play a game of “Who am I”!
-3.242,2026-11-29T16:59:24.810,furhat_speak_end,Let's play a game of “Who am I”!
-3.245,2026-11-29T16:59:24.813,furhat_speak_start,"Take any celebrity, fictional character, animal or object in mind and I will try to guess it."
-8.827,2026-11-29T16:59:30.395,furhat_speak_end,"Take any celebrity, fictional character, animal or object in mind and I will try to guess it."
-8.829,2026-11-29T16:59:30.398,furhat_speak_start,Let me know when you are ready to start!
-10.672,2026-11-29T16:59:32.240,furhat_speak_end,Let me know when you are ready to start!
-10.672,2026-11-29T16:59:32.241,listen_start,
-12.025,2026-11-29T16:59:33.593,emote,listening/AttentiveTilt k=0.60 conf=0
-13.493,2026-11-29T16:59:35.061,user_speech,I'm ready
-13.493,2026-11-29T16:59:35.061,emote,listening/Thinking k=0.60 conf=0
-29.508,2026-11-29T16:59:51.076,turn,"{""turn"": 1, ""heard"": ""I'm ready"", ""kind"": ""unknown"", ""conf_before"": 0, ""conf_after"": 0, ""fact_weight"": 0.0, ""stall"": 0, ""direction"": """", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 16.02}"
-31.009,2026-11-29T16:59:52.577,emote,low/Puzzled k=1.00 conf=0
-31.012,2026-11-29T16:59:52.580,furhat_speak_start,I am so excited to play!
-32.639,2026-11-29T16:59:54.207,furhat_speak_end,I am so excited to play!
-32.642,2026-11-29T16:59:54.210,furhat_speak_start,Let's see if I can figure this out.
-34.375,2026-11-29T16:59:55.943,furhat_speak_end,Let's see if I can figure this out.
-34.379,2026-11-29T16:59:55.947,furhat_speak_start,Are you an animal?
-35.444,2026-11-29T16:59:57.012,furhat_speak_end,Are you an animal?
-35.444,2026-11-29T16:59:57.012,listen_start,
-36.444,2026-11-29T16:59:58.012,emote,listening/Thinking k=0.60 conf=0
-39.071,2026-11-29T17:00:00.639,user_speech,no
-39.071,2026-11-29T17:00:00.639,emote,listening/Interested k=0.60 conf=0
-47.384,2026-11-29T17:00:08.952,turn,"{""turn"": 2, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 0, ""conf_after"": 10, ""fact_weight"": 0.0, ""stall"": 0, ""direction"": ""identifying topic"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 8.31}"
-47.384,2026-11-29T17:00:08.952,emote,no/Confused k=0.80 conf=10
-48.884,2026-11-29T17:00:10.453,emote,low/Worried k=0.75 conf=10
-48.888,2026-11-29T17:00:10.456,furhat_speak_start,"Okay, not an animal!"
-50.726,2026-11-29T17:00:12.294,furhat_speak_end,"Okay, not an animal!"
-50.729,2026-11-29T17:00:12.297,furhat_speak_start,Let me think.
-51.67,2026-11-29T17:00:13.238,furhat_speak_end,Let me think.
-51.672,2026-11-29T17:00:13.241,furhat_speak_start,Are you a fictional character?
-53.267,2026-11-29T17:00:14.835,furhat_speak_end,Are you a fictional character?
-53.267,2026-11-29T17:00:14.835,listen_start,
-54.246,2026-11-29T17:00:15.814,emote,listening/Thinking k=0.60 conf=10
-55.771,2026-11-29T17:00:17.340,user_speech,yes
-55.771,2026-11-29T17:00:17.340,emote,listening/Thinking k=0.60 conf=10
-63.429,2026-11-29T17:00:24.997,turn,"{""turn"": 3, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 10, ""conf_after"": 30, ""fact_weight"": 0.0, ""stall"": 0, ""direction"": ""fictional character"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 7.66}"
-63.429,2026-11-29T17:00:24.997,emote,yes/Smile k=0.72 conf=30
-64.929,2026-11-29T17:00:26.497,emote,low/BrowFrown k=0.25 conf=30
-64.932,2026-11-29T17:00:26.500,furhat_speak_start,Awesome!
-65.508,2026-11-29T17:00:27.076,furhat_speak_end,Awesome!
-65.51,2026-11-29T17:00:27.079,furhat_speak_start,Now I have to narrow it down.
-67.361,2026-11-29T17:00:28.929,furhat_speak_end,Now I have to narrow it down.
-67.364,2026-11-29T17:00:28.932,furhat_speak_start,Do you have superpowers?
-68.833,2026-11-29T17:00:30.401,furhat_speak_end,Do you have superpowers?
-68.833,2026-11-29T17:00:30.401,listen_start,
-70.155,2026-11-29T17:00:31.723,emote,listening/Interested k=0.60 conf=30
-71.457,2026-11-29T17:00:33.026,user_speech,no
-71.457,2026-11-29T17:00:33.026,emote,listening/Interested k=0.60 conf=30
-82.922,2026-11-29T17:00:44.490,turn,"{""turn"": 4, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 30, ""conf_after"": 41, ""fact_weight"": 0.5, ""stall"": 1, ""direction"": ""fictional character"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 11.46}"
-82.922,2026-11-29T17:00:44.491,emote,no/Confused k=0.80 conf=41
-84.423,2026-11-29T17:00:45.991,emote,mid/SmallNod k=0.51 conf=41
-84.425,2026-11-29T17:00:45.994,furhat_speak_start,"Hmm, no superpowers."
-86.703,2026-11-29T17:00:48.271,furhat_speak_end,"Hmm, no superpowers."
-86.706,2026-11-29T17:00:48.274,furhat_speak_start,That makes it trickier!
-88.063,2026-11-29T17:00:49.631,furhat_speak_end,That makes it trickier!
-88.066,2026-11-29T17:00:49.634,furhat_speak_start,Are you a human?
-89.108,2026-11-29T17:00:50.676,furhat_speak_end,Are you a human?
-89.108,2026-11-29T17:00:50.677,listen_start,
-90.263,2026-11-29T17:00:51.831,emote,listening/Interested k=0.60 conf=41
-92.129,2026-11-29T17:00:53.697,user_speech,yes I am
-92.129,2026-11-29T17:00:53.697,emote,listening/Thinking k=0.60 conf=41
-101.36,2026-11-29T17:01:02.928,turn,"{""turn"": 5, ""heard"": ""yes I am"", ""kind"": ""yes"", ""conf_before"": 41, ""conf_after"": 59, ""fact_weight"": 1.5, ""stall"": 0, ""direction"": ""fictional character"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 9.23}"
-101.36,2026-11-29T17:01:02.928,emote,yes/Smile k=0.84 conf=59
-102.861,2026-11-29T17:01:04.429,emote,mid/BrowRaise k=0.66 conf=59
-102.863,2026-11-29T17:01:04.431,furhat_speak_start,"Got it, a human fictional character!"
-105.122,2026-11-29T17:01:06.690,furhat_speak_end,"Got it, a human fictional character!"
-105.125,2026-11-29T17:01:06.693,furhat_speak_start,Are you from a book?
-106.297,2026-11-29T17:01:07.865,furhat_speak_end,Are you from a book?
-106.297,2026-11-29T17:01:07.865,listen_start,
-107.51,2026-11-29T17:01:09.079,emote,listening/AttentiveTilt k=0.60 conf=59
-108.888,2026-11-29T17:01:10.456,user_speech,guess
-108.888,2026-11-29T17:01:10.456,emote,listening/Interested k=0.60 conf=59
-129.219,2026-11-29T17:01:30.787,turn,"{""turn"": 6, ""heard"": ""guess"", ""kind"": ""unknown"", ""conf_before"": 59, ""conf_after"": 59, ""fact_weight"": 1.5, ""stall"": 0, ""direction"": ""fictional character"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 20.33}"
-130.72,2026-11-29T17:01:32.288,emote,mid/BrowRaise k=0.66 conf=59
-130.722,2026-11-29T17:01:32.290,furhat_speak_start,I am a bit confused!
-132.128,2026-11-29T17:01:33.696,furhat_speak_end,I am a bit confused!
-132.131,2026-11-29T17:01:33.699,furhat_speak_start,Could you please answer with yes or no?
-134.316,2026-11-29T17:01:35.884,furhat_speak_end,Could you please answer with yes or no?
-134.318,2026-11-29T17:01:35.886,furhat_speak_start,Are you from a book?
-135.49,2026-11-29T17:01:37.059,furhat_speak_end,Are you from a book?
-135.491,2026-11-29T17:01:37.059,listen_start,
-136.394,2026-11-29T17:01:37.962,emote,listening/Thinking k=0.60 conf=59
-137.797,2026-11-29T17:01:39.366,user_speech,yes
-137.798,2026-11-29T17:01:39.366,emote,listening/ListeningNod k=0.60 conf=59
-147.211,2026-11-29T17:01:48.779,turn,"{""turn"": 7, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 59, ""conf_after"": 71, ""fact_weight"": 2.5, ""stall"": 0, ""direction"": ""fictional character"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 9.41}"
-147.211,2026-11-29T17:01:48.779,emote,yes/Smile k=0.88 conf=71
-148.711,2026-11-29T17:01:50.279,emote,mid/Thoughtful k=0.77 conf=71
-148.714,2026-11-29T17:01:50.282,furhat_speak_start,A book character!
-149.69,2026-11-29T17:01:51.258,furhat_speak_end,A book character!
-149.692,2026-11-29T17:01:51.260,furhat_speak_start,This is getting interesting.
-151.153,2026-11-29T17:01:52.721,furhat_speak_end,This is getting interesting.
-151.156,2026-11-29T17:01:52.724,furhat_speak_start,Are you a detective?
-152.403,2026-11-29T17:01:53.971,furhat_speak_end,Are you a detective?
-152.403,2026-11-29T17:01:53.971,listen_start,
-153.777,2026-11-29T17:01:55.345,emote,listening/Thinking k=0.60 conf=71
-154.713,2026-11-29T17:01:56.281,user_speech,yes
-154.713,2026-11-29T17:01:56.281,emote,listening/AttentiveTilt k=0.60 conf=71
-164.725,2026-11-29T17:02:06.293,turn,"{""turn"": 8, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 71, ""conf_after"": 79, ""fact_weight"": 3.5, ""stall"": 0, ""direction"": ""book detective"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 10.01}"
-164.725,2026-11-29T17:02:06.293,emote,yes/Smile k=0.92 conf=79
-166.225,2026-11-29T17:02:07.793,emote,high/Smile k=0.66 conf=79
-166.228,2026-11-29T17:02:07.796,furhat_speak_start,A detective from a book!
-167.555,2026-11-29T17:02:09.123,furhat_speak_end,A detective from a book!
-167.558,2026-11-29T17:02:09.126,furhat_speak_start,I think I can get this.
-168.95,2026-11-29T17:02:10.519,furhat_speak_end,I think I can get this.
-168.953,2026-11-29T17:02:10.522,furhat_speak_start,Are you British?
-169.974,2026-11-29T17:02:11.543,furhat_speak_end,Are you British?
-169.974,2026-11-29T17:02:11.543,listen_start,
-171.137,2026-11-29T17:02:12.706,emote,listening/Interested k=0.60 conf=79
-172.277,2026-11-29T17:02:13.845,user_speech,yes
-172.277,2026-11-29T17:02:13.845,emote,listening/Thinking k=0.60 conf=79
-184.88,2026-11-29T17:02:26.448,turn,"{""turn"": 9, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 79, ""conf_after"": 86, ""fact_weight"": 4.5, ""stall"": 0, ""direction"": ""book detective"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 12.6}"
-184.88,2026-11-29T17:02:26.448,emote,yes/Smile k=0.94 conf=86
-186.381,2026-11-29T17:02:27.949,emote,high/Oh k=0.78 conf=86
-186.384,2026-11-29T17:02:27.952,furhat_speak_start,I am so close I can feel it!
-188.167,2026-11-29T17:02:29.735,furhat_speak_end,I am so close I can feel it!
-188.17,2026-11-29T17:02:29.738,furhat_speak_start,Do you have a sidekick named Watson?
-190.295,2026-11-29T17:02:31.863,furhat_speak_end,Do you have a sidekick named Watson?
-190.295,2026-11-29T17:02:31.863,listen_start,
-191.644,2026-11-29T17:02:33.212,emote,listening/AttentiveTilt k=0.60 conf=86
-193.206,2026-11-29T17:02:34.774,user_speech,yes I do
-193.206,2026-11-29T17:02:34.774,emote,listening/Interested k=0.60 conf=86
-203.478,2026-11-29T17:02:45.046,turn,"{""turn"": 10, ""heard"": ""yes I do"", ""kind"": ""yes"", ""conf_before"": 86, ""conf_after"": 90, ""fact_weight"": 5.5, ""stall"": 0, ""direction"": ""book detective"", ""wrong_guesses"": 0, ""is_guess"": true, ""llm_s"": 10.27}"
-203.478,2026-11-29T17:02:45.046,emote,yes/Smile k=0.96 conf=90
-204.978,2026-11-29T17:02:46.546,emote,high/Oh k=0.84 conf=90
-204.981,2026-11-29T17:02:46.549,furhat_speak_start,I know exactly who you are!
-206.764,2026-11-29T17:02:48.332,furhat_speak_end,I know exactly who you are!
-206.767,2026-11-29T17:02:48.335,furhat_speak_start,Are you Sherlock Holmes?
-208.187,2026-11-29T17:02:49.755,furhat_speak_end,Are you Sherlock Holmes?
-208.187,2026-11-29T17:02:49.755,listen_start,
-209.255,2026-11-29T17:02:50.823,emote,listening/AttentiveTilt k=0.60 conf=90
-212.332,2026-11-29T17:02:53.900,emote,listening/Thinking k=0.60 conf=90
-212.513,2026-11-29T17:02:54.081,user_speech,yes I am you got it
-212.513,2026-11-29T17:02:54.081,emote,listening/AttentiveTilt k=0.60 conf=90
-229.414,2026-11-29T17:03:10.983,turn,"{""turn"": 11, ""heard"": ""yes I am you got it"", ""kind"": ""reveal"", ""conf_before"": 90, ""conf_after"": 90, ""fact_weight"": 5.5, ""stall"": 0, ""direction"": ""book detective"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 16.9}"
-229.415,2026-11-29T17:03:10.983,emote,yes/Smile k=0.96 conf=90
-230.915,2026-11-29T17:03:12.483,emote,high/Smile k=0.84 conf=90
-230.917,2026-11-29T17:03:12.486,furhat_speak_start,I knew it!
-231.617,2026-11-29T17:03:13.185,furhat_speak_end,I knew it!
-231.62,2026-11-29T17:03:13.188,furhat_speak_start,I am just as smart as Sherlock himself!
-234.075,2026-11-29T17:03:15.643,furhat_speak_end,I am just as smart as Sherlock himself!
-234.078,2026-11-29T17:03:15.646,furhat_speak_start,Do you want to play another round?
-235.786,2026-11-29T17:03:17.354,furhat_speak_end,Do you want to play another round?
-235.789,2026-11-29T17:03:17.357,furhat_speak_start,Do you want to play another round?
-237.488,2026-11-29T17:03:19.056,furhat_speak_end,Do you want to play another round?
-237.488,2026-11-29T17:03:19.056,listen_start,
-238.91,2026-11-29T17:03:20.478,emote,listening/ListeningNod k=0.60 conf=90
-241.796,2026-11-29T17:03:23.364,furhat_speak_start,"Okay, thanks for playing! Goodbye!"
-244.377,2026-11-29T17:03:25.945,furhat_speak_end,"Okay, thanks for playing! Goodbye!"
+0.0,2026-11-30T14:21:19.381,start,
+0.248,2026-11-30T14:21:19.629,furhat_speak_start,"Hi, I'm Lisa!"
+1.577,2026-11-30T14:21:20.958,furhat_speak_end,"Hi, I'm Lisa!"
+1.593,2026-11-30T14:21:20.974,furhat_speak_start,Let's play a game of “Who am I”!
+3.476,2026-11-30T14:21:22.857,furhat_speak_end,Let's play a game of “Who am I”!
+3.492,2026-11-30T14:21:22.873,furhat_speak_start,"Take any celebrity, fictional character, animal or object in mind and I will try to guess it."
+9.277,2026-11-30T14:21:28.658,furhat_speak_end,"Take any celebrity, fictional character, animal or object in mind and I will try to guess it."
+9.291,2026-11-30T14:21:28.671,furhat_speak_start,Let me know when you are ready to start!
+11.179,2026-11-30T14:21:30.559,furhat_speak_end,Let me know when you are ready to start!
+11.179,2026-11-30T14:21:30.559,listen_start,
+12.575,2026-11-30T14:21:31.956,emote,thinking/LipPurse k=0.60 conf=0
+16.057,2026-11-30T14:21:35.437,emote,thinking/LipPurse k=0.60 conf=0
+20.001,2026-11-30T14:21:39.381,emote,thinking/LipPurse k=0.60 conf=0
+21.207,2026-11-30T14:21:40.588,user_speech,I'm ready
+21.207,2026-11-30T14:21:40.588,emote,listening/AttentiveTilt k=0.60 conf=0
+42.698,2026-11-30T14:22:02.078,turn,"{""turn"": 1, ""heard"": ""I'm ready"", ""kind"": ""unknown"", ""conf_before"": 0, ""conf_after"": 0, ""fact_weight"": 0.0, ""stall"": 0, ""direction"": """", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 21.49}"
+44.193,2026-11-30T14:22:03.574,emote,low/GazeAway k=1.00 conf=0
+44.209,2026-11-30T14:22:03.590,furhat_speak_start,I am so excited to play!
+45.923,2026-11-30T14:22:05.304,furhat_speak_end,I am so excited to play!
+45.94,2026-11-30T14:22:05.320,furhat_speak_start,Let's get started.
+47.136,2026-11-30T14:22:06.517,furhat_speak_end,Let's get started.
+47.158,2026-11-30T14:22:06.538,furhat_speak_start,Are you a fictional character?
+48.774,2026-11-30T14:22:08.155,furhat_speak_end,Are you a fictional character?
+48.774,2026-11-30T14:22:08.155,listen_start,
+49.98,2026-11-30T14:22:09.360,emote,thinking/LipPurse k=0.60 conf=0
+52.54,2026-11-30T14:22:11.920,emote,no/Hmm k=-0.60 conf=0
+52.559,2026-11-30T14:22:11.941,user_speech,no
+52.56,2026-11-30T14:22:11.941,emote,listening/AttentiveTilt k=0.60 conf=0
+70.453,2026-11-30T14:22:29.833,turn,"{""turn"": 2, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 0, ""conf_after"": 10, ""fact_weight"": 0.0, ""stall"": 0, ""direction"": ""identifying topic"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 17.89}"
+70.456,2026-11-30T14:22:29.837,emote,no/Hmm k=0.80 conf=10
+71.938,2026-11-30T14:22:31.319,emote,low/Doubtful k=0.75 conf=10
+71.987,2026-11-30T14:22:31.367,furhat_speak_start,Got it!
+72.568,2026-11-30T14:22:31.948,furhat_speak_end,Got it!
+72.605,2026-11-30T14:22:31.985,furhat_speak_start,No fictional characters then.
+75.017,2026-11-30T14:22:34.398,furhat_speak_end,No fictional characters then.
+75.119,2026-11-30T14:22:34.500,furhat_speak_start,Are you an animal?
+76.558,2026-11-30T14:22:35.939,furhat_speak_end,Are you an animal?
+76.559,2026-11-30T14:22:35.939,listen_start,
+77.408,2026-11-30T14:22:36.789,emote,thinking/ThinkingPout k=0.60 conf=10
+80.012,2026-11-30T14:22:39.393,emote,thinking/ThinkingPout k=0.60 conf=10
+83.401,2026-11-30T14:22:42.782,emote,thinking/LookUpThink k=0.60 conf=10
+84.886,2026-11-30T14:22:44.266,listen_start,
+86.299,2026-11-30T14:22:45.680,emote,thinking/LipPurse k=0.60 conf=10
+89.035,2026-11-30T14:22:48.415,emote,thinking/ThinkingPout k=0.60 conf=10
+92.366,2026-11-30T14:22:51.747,user_speech,well
+92.366,2026-11-30T14:22:51.747,emote,listening/SoftSmile k=0.60 conf=10
+112.949,2026-11-30T14:23:12.330,turn,"{""turn"": 3, ""heard"": ""well"", ""kind"": ""unknown"", ""conf_before"": 10, ""conf_after"": 10, ""fact_weight"": 0.0, ""stall"": 0, ""direction"": ""identifying topic"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 20.58}"
+114.442,2026-11-30T14:23:13.822,emote,low/LipPress k=0.75 conf=10
+114.464,2026-11-30T14:23:13.845,furhat_speak_start,I am a bit confused!
+116.19,2026-11-30T14:23:15.571,furhat_speak_end,I am a bit confused!
+116.208,2026-11-30T14:23:15.589,furhat_speak_start,"Could you tell me yes or no, are you an animal?"
+118.992,2026-11-30T14:23:18.372,furhat_speak_end,"Could you tell me yes or no, are you an animal?"
+118.993,2026-11-30T14:23:18.372,listen_start,
+120.483,2026-11-30T14:23:19.863,emote,thinking/LipPurse k=0.60 conf=10
+123.532,2026-11-30T14:23:22.913,emote,no/SlightPout k=-0.44 conf=10
+123.558,2026-11-30T14:23:22.939,user_speech,no
+123.559,2026-11-30T14:23:22.939,emote,listening/SoftSmile k=0.60 conf=10
+166.394,2026-11-30T14:24:05.775,turn,"{""turn"": 4, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 10, ""conf_after"": 20, ""fact_weight"": 0.0, ""stall"": 0, ""direction"": ""identifying topic"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 42.83}"
+166.396,2026-11-30T14:24:05.777,emote,no/SlightPout k=0.80 conf=20
+167.896,2026-11-30T14:24:07.277,emote,low/Puzzled k=0.50 conf=20
+167.911,2026-11-30T14:24:07.292,furhat_speak_start,"Okay, no animals!"
+169.636,2026-11-30T14:24:09.016,furhat_speak_end,"Okay, no animals!"
+169.655,2026-11-30T14:24:09.035,furhat_speak_start,Let's see.
+170.488,2026-11-30T14:24:09.869,furhat_speak_end,Let's see.
+170.519,2026-11-30T14:24:09.900,furhat_speak_start,Are you a celebrity?
+171.792,2026-11-30T14:24:11.173,furhat_speak_end,Are you a celebrity?
+171.792,2026-11-30T14:24:11.173,listen_start,
+172.628,2026-11-30T14:24:12.008,emote,thinking/ThinkingPout k=0.60 conf=20
+176.132,2026-11-30T14:24:15.512,emote,thinking/ThinkingPout k=0.60 conf=20
+176.639,2026-11-30T14:24:16.020,user_speech,is it faster
+176.64,2026-11-30T14:24:16.020,emote,listening/SoftSmile k=0.60 conf=20
+182.759,2026-11-30T14:24:22.140,stop,

@@ -185,16 +185,23 @@ CHAT_BG = "#FFFFFF"
 current_confidence = 0
 
 EMOTES = {
+    # ---------- LOW confidence: confused / unsure ----------
     "low": {
         "GazeAway": [({"GAZE_PAN": 14, "GAZE_TILT": 4, "BROW_DOWN_LEFT": 0.5, "BROW_DOWN_RIGHT": 0.5}, 1.8)],
-        "BrowFrown": [({"BROW_DOWN_LEFT": 0.9, "BROW_DOWN_RIGHT": 0.9,
-                        "BROW_IN_LEFT": 0.8, "BROW_IN_RIGHT": 0.8, "EYE_SQUINT_LEFT": 0.3,
-                        "EYE_SQUINT_RIGHT": 0.3}, 1.8)],
+        "BrowFrown": [({"BROW_DOWN_LEFT": 0.9, "BROW_DOWN_RIGHT": 0.9, "BROW_IN_LEFT": 0.8,
+                        "BROW_IN_RIGHT": 0.8, "EYE_SQUINT_LEFT": 0.3, "EYE_SQUINT_RIGHT": 0.3}, 1.8)],
         "Puzzled": [({"NECK_ROLL": 12, "BROW_UP_LEFT": 0.8, "BROW_DOWN_RIGHT": 0.6, "GAZE_PAN": 10}, 1.6),
                     ({"NECK_ROLL": -8, "BROW_UP_LEFT": 0.5, "BROW_DOWN_RIGHT": 0.4, "GAZE_PAN": -8}, 1.4)],
         "Worried": [({"EXPR_FEAR": 0.5, "BROW_IN_LEFT": 0.8, "BROW_IN_RIGHT": 0.8, "NECK_ROLL": 8,
                       "GAZE_TILT": 6}, 1.8)],
+        # new
+        "LipPress": [({"PHONE_B_M_P": 0.5, "BROW_IN_LEFT": 0.6, "BROW_IN_RIGHT": 0.6,
+                       "GAZE_PAN": 8, "GAZE_TILT": -4}, 1.8)],
+        "Doubtful": [({"BROW_UP_RIGHT": 0.7, "BROW_DOWN_LEFT": 0.4, "EYE_SQUINT_LEFT": 0.4,
+                       "NECK_ROLL": -9, "PHONE_B_M_P": 0.3}, 1.8)],
     },
+
+    # ---------- MID confidence: a bit more confident ----------
     "mid": {
         "BrowRaise": [({"BROW_UP_LEFT": 0.6, "BROW_UP_RIGHT": 0.6, "GAZE_PAN": 0, "GAZE_TILT": 0}, 1.5)],
         "Thoughtful": [({"BROW_UP_LEFT": 0.4, "BROW_DOWN_RIGHT": 0.2, "GAZE_PAN": 8, "GAZE_TILT": -4,
@@ -202,7 +209,15 @@ EMOTES = {
                        ({"GAZE_PAN": 0, "GAZE_TILT": 0, "SMILE_CLOSED": 0.3}, 1.0)],
         "SmallNod": [({"NECK_TILT": 6, "SMILE_CLOSED": 0.3}, 0.5),
                      ({"NECK_TILT": -1, "SMILE_CLOSED": 0.3}, 0.5)],
+        # new
+        "HalfSmile": [({"SMILE_CLOSED": 0.45, "BROW_UP_LEFT": 0.3, "NECK_ROLL": 3,
+                        "GAZE_PAN": 0}, 1.8)],
+        "Considering": [({"GAZE_PAN": 6, "GAZE_TILT": 3, "BROW_UP_RIGHT": 0.4, "SMILE_CLOSED": 0.2}, 1.2),
+                        ({"GAZE_PAN": 0, "GAZE_TILT": 0, "BROW_UP_RIGHT": 0.3, "NECK_TILT": 4,
+                          "SMILE_CLOSED": 0.35}, 1.0)],
     },
+
+    # ---------- HIGH confidence: direct eye contact, slow nods ----------
     "high": {
         "SlowNod": [({"GAZE_PAN": 0, "GAZE_TILT": 0, "NECK_PAN": 0, "SMILE_CLOSED": 0.6, "NECK_TILT": 8}, 0.8),
                     ({"NECK_TILT": -2, "SMILE_CLOSED": 0.6}, 0.8),
@@ -210,34 +225,75 @@ EMOTES = {
         "Smile": [({"SMILE_OPEN": 0.7, "BROW_UP_LEFT": 0.4, "BROW_UP_RIGHT": 0.4,
                     "GAZE_PAN": 0, "GAZE_TILT": 0}, 2.0)],
         "Oh": [({"SURPRISE": 0.5, "BROW_UP_LEFT": 0.8, "BROW_UP_RIGHT": 0.8, "SMILE_OPEN": 0.4}, 1.2)],
+        # new
+        "KnowingLook": [({"SMILE_CLOSED": 0.55, "BROW_UP_LEFT": 0.6, "BROW_DOWN_RIGHT": 0.2,
+                          "GAZE_PAN": 0, "GAZE_TILT": 0, "NECK_ROLL": 4}, 2.0)],
+        "EagerLean": [({"NECK_TILT": -4, "BROW_UP_LEFT": 0.5, "BROW_UP_RIGHT": 0.5,
+                        "SMILE_OPEN": 0.5, "GAZE_PAN": 0, "GAZE_TILT": 0}, 1.0),
+                      ({"NECK_TILT": 3, "SMILE_OPEN": 0.6, "BROW_UP_LEFT": 0.4,
+                        "BROW_UP_RIGHT": 0.4}, 1.2)],
     },
+
+    # ---------- reaction to a YES ----------
     "yes": {
         "Smile": [({"SMILE_CLOSED": 0.6, "BROW_UP_LEFT": 0.5, "BROW_UP_RIGHT": 0.5, "NECK_TILT": 6}, 0.6),
                   ({"NECK_TILT": -1, "SMILE_OPEN": 0.6}, 1.2)],
+        # new
+        "HappyNod": [({"SMILE_OPEN": 0.6, "NECK_TILT": 7, "BROW_UP_LEFT": 0.4, "BROW_UP_RIGHT": 0.4}, 0.5),
+                     ({"NECK_TILT": -1, "SMILE_OPEN": 0.6}, 0.5),
+                     ({"NECK_TILT": 6, "SMILE_OPEN": 0.6}, 0.5),
+                     ({"NECK_TILT": 0, "SMILE_OPEN": 0.5}, 0.8)],
+        "BrightEyes": [({"BROW_UP_LEFT": 0.7, "BROW_UP_RIGHT": 0.7, "SMILE_OPEN": 0.7,
+                         "SURPRISE": 0.2, "GAZE_PAN": 0, "GAZE_TILT": 0}, 1.6)],
     },
-    "no": {   
+
+    # ---------- reaction to a NO ----------
+    "no": {
         "Confused": [({"BROW_DOWN_LEFT": 0.7, "BROW_UP_RIGHT": 0.6, "NECK_ROLL": 10,
                        "GAZE_PAN": 10, "EYE_SQUINT_LEFT": 0.2}, 1.8)],
+        # new
+        "Hmm": [({"BROW_IN_LEFT": 0.6, "BROW_IN_RIGHT": 0.6, "PHONE_B_M_P": 0.4,
+                  "GAZE_TILT": -5, "GAZE_PAN": 7}, 1.8)],
+        "SlightPout": [({"PHONE_OOH_Q": 0.35, "BROW_IN_LEFT": 0.5, "BROW_IN_RIGHT": 0.5,
+                         "EXPR_SAD": 0.25, "NECK_ROLL": 6}, 1.8)],
     },
-    "wrong": {   
+
+    # ---------- reaction to a WRONG GUESS ----------
+    "wrong": {
         "ExpressSad": [({"EXPR_SAD": 0.8, "BROW_IN_LEFT": 0.7, "BROW_IN_RIGHT": 0.7,
                          "GAZE_TILT": 8, "NECK_TILT": 6}, 2.0)],
         "Shake": [({"NECK_PAN": 10, "EXPR_SAD": 0.4}, 0.4), ({"NECK_PAN": -10, "EXPR_SAD": 0.4}, 0.4),
                   ({"NECK_PAN": 8, "EXPR_SAD": 0.4}, 0.4), ({"NECK_PAN": 0, "EXPR_SAD": 0.4}, 0.8)],
         "Surprise": [({"SURPRISE": 0.8, "BROW_UP_LEFT": 0.9, "BROW_UP_RIGHT": 0.9}, 1.2)],
-
+        # new
+        "Pout": [({"PHONE_OOH_Q": 0.5, "EXPR_SAD": 0.5, "BROW_IN_LEFT": 0.7, "BROW_IN_RIGHT": 0.7,
+                   "GAZE_TILT": 7, "NECK_TILT": 4}, 2.2)],
     },
+
+    # ---------- LISTENING (waiting for the user) ----------
     "listening": {
-        "AttentiveTilt": [({"NECK_ROLL": 6, "BROW_OUTER_UPWARDS_LEFT": 0.3, "BROW_OUTER_UPWARDS_RIGHT": 0.3,
+        "AttentiveTilt": [({"NECK_ROLL": 6, "BROW_UP_LEFT": 0.3, "BROW_UP_RIGHT": 0.3,
                             "GAZE_PAN": 0, "GAZE_TILT": 0}, 2.5)],
         "ListeningNod": [({"NECK_TILT": 5, "SMILE_CLOSED": 0.2}, 0.8),
                          ({"NECK_TILT": 0, "SMILE_CLOSED": 0.2}, 0.8)],
-        "Thinking": [({"GAZE_PAN": 8, "GAZE_TILT": -5, "NECK_ROLL": 4, "BROW_DOWN_LEFT": 0.2}, 2.2)],
-        "Interested": [({"BROW_INNER_UPWARDS": 0.5, "BROW_OUTER_UPWARDS_LEFT": 0.3,
-                         "BROW_OUTER_UPWARDS_RIGHT": 0.3, "NECK_TILT": -3}, 2.0)],
-    }
-}
+        "Interested": [({"BROW_IN_LEFT": 0.5, "BROW_UP_LEFT": 0.3, "BROW_UP_RIGHT": 0.3,
+                         "NECK_TILT": -3}, 2.0)],
+        # new
+        "SoftSmile": [({"SMILE_CLOSED": 0.35, "BROW_UP_LEFT": 0.2, "BROW_UP_RIGHT": 0.2,
+                        "GAZE_PAN": 0, "GAZE_TILT": 0}, 2.2)],
+    },
 
+    # ---------- THINKING (while the LLM generates) ----------
+    "thinking": {
+        "ThinkingPout": [({"PHONE_OOH_Q": 0.35, "GAZE_PAN": 9, "GAZE_TILT": -6,
+                           "BROW_UP_LEFT": 0.3, "BROW_DOWN_RIGHT": 0.2, "NECK_ROLL": 5}, 2.4)],
+        "LipPurse": [({"PHONE_B_M_P": 0.45, "BROW_DOWN_LEFT": 0.25, "BROW_DOWN_RIGHT": 0.25,
+                       "GAZE_PAN": -8, "GAZE_TILT": -4}, 1.6),
+                     ({"PHONE_B_M_P": 0.2, "GAZE_PAN": 0, "GAZE_TILT": -6, "NECK_ROLL": -4}, 1.4)],
+        "LookUpThink": [({"GAZE_TILT": -9, "GAZE_PAN": 5, "BROW_UP_LEFT": 0.5, "BROW_UP_RIGHT": 0.3,
+                          "NECK_TILT": -3, "SMILE_CLOSED": 0.15}, 2.2)],
+    },
+}
 async def speak_stream(text):
     for sentence in re.split(r'(?<=[.!?])\s+', text.strip()):
         if sentence:
@@ -249,7 +305,7 @@ async def listening_loop():
     try:
         await asyncio.sleep(random.uniform(0.8, 1.5))
         while True:
-            play_emote("listening", k=0.6)
+            play_emote("thinking", k=0.6)
             await asyncio.sleep(random.uniform(2.5, 4.5))
     except asyncio.CancelledError:
         pass
@@ -999,6 +1055,10 @@ async def game():
             new_rest_pose()
             heard = await listen_once()
             print("Heard: ", heard)
+            try:
+                play_emote(heard)
+            except:
+                pass
             if not heard:
                 continue
             ui.add_message("User", heard)
@@ -1067,7 +1127,7 @@ async def main():
         return
     
     # The application:
-    warm_task = asyncio.create_task(warm_up())
+    # warm_task = asyncio.create_task(warm_up())
     global ui
     ui = GameUI()
     ui_task = asyncio.create_task(ui.pump())
