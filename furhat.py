@@ -1,16 +1,25 @@
+"""Who Am I with Furhat"""
 from furhat_realtime_api import AsyncFurhatClient, Events
 import asyncio
+import copy
 import csv
+import difflib
+import json
+import math
+import os
+import pathlib
+import random
 import re
+import sys
 import time
 import tkinter as tk
 from datetime import datetime
+from tkinter import messagebox, simpledialog
+from typing import Literal
+
 import ollama
-import random
-import os, requests
-from dotenv import load_dotenv
-import json, os, pathlib, sys
-from tkinter import simpledialog, messagebox
+from pydantic import BaseModel, Field
+
 #print(ollama.list())
 
 
@@ -32,6 +41,11 @@ SESSION_ID = datetime.now().strftime("%Y%m%d_%H%M%S")
 SESSION_DIR = DATA_DIR / SESSION_ID
 SESSION_DIR.mkdir(parents=True, exist_ok=True)
 CONFIG_PATH = DATA_DIR / "config.json"
+
+client = None
+MODEL = None
+LLM_TIMEOUT = 60.0      # seconds per LLM call before the turn is abandoned
+
 
 def _ask_config(defaults):
     root = tk.Tk(); root.withdraw()
@@ -125,16 +139,6 @@ OUTPUT:
  - Always include every required field.
  - Do not put explanations outside the JSON object.
 """
-# async def warm_up():
-#     try:
-#         await client.chat(
-#             model=MODEL,
-#             messages=[history[0], {"role": "user", "content": "hi"}],
-#             keep_alive="30m",
-#             options={"num_predict": 1, "num_ctx": 4096, "num_thread": NUM_THREADS},
-#         )
-#     except Exception as e:
-#         print("Warm-up failed:", repr(e))
 
 history = [
     {"role": "system", "content": system_prompt,
@@ -187,11 +191,7 @@ SYSTEM_FG = "#888888"
 CHAT_BG = "#FFFFFF"
 
 
-# FaceCore migration: BasicParams -> ARKitParams / CharParams
-# NECK_* and combined EXPR_* parameters are preserved.
-
-# Old BasicParams -> FaceCore ARKitParams / CharParams
-
+USE_FACECORE = False
 FACECORE_MAP = {
     "BROW_UP_LEFT": {
         "BROW_OUTER_UP_LEFT": 1.0
@@ -254,15 +254,8 @@ def convert_face_params(params):
     result = {}
 
     for key, value in params.items():
-
-        # Head movement is handled separately.
-        if key in HEAD_KEYS:
-            continue
-
-        # Convert gaze into ARKit eye directions.
         if key == "GAZE_PAN":
             v = min(abs(value) / 30.0, 1.0)
-
             if value > 0:
                 result["EYE_LOOK_OUT_LEFT"] = v
                 result["EYE_LOOK_IN_RIGHT"] = v
@@ -289,14 +282,8 @@ def convert_face_params(params):
 
             continue
 
-        replacements = FACECORE_MAP.get(key, {key: 1.0})
-
-        for new_key, multiplier in replacements.items():
-            result[new_key] = max(
-                result.get(new_key, 0.0),
-                value * multiplier
-            )
-
+        for new_key, multiplier in FACECORE_MAP.get(key, {key: 1.0}).items():
+            result[new_key] = max(result.get(new_key, 0.0), value * multiplier)
     return result
 
 
@@ -304,6 +291,13 @@ def convert_face_params(params):
 current_confidence = 0
 
 EMOTES = {
+    "greeting": {
+        "Expecting": [
+    ({
+        "BROW_UP_LEFT": 0.7, "BROW_UP_RIGHT": 0.7, "GAZE_PAN": -5, "GAZE_TILT": 2, "NECK_ROLL": 7, "SMILE_CLOSED": 0.5
+    }, 1.8)
+],
+    },
     # ---------- LOW confidence: confused / unsure ----------
     "low": {
         "GazeAway": [({"GAZE_PAN": 14, "GAZE_TILT": 4, "BROW_DOWN_LEFT": 0.5, "BROW_DOWN_RIGHT": 0.5}, 1.8)],
@@ -404,17 +398,71 @@ EMOTES = {
     },
 
     # ---------- THINKING (while the LLM generates) ----------
-    "thinking": {
-        "ThinkingPout": [({"PHONE_OOH_Q": 0.35, "GAZE_PAN": 9, "GAZE_TILT": -6,
-                           "BROW_UP_LEFT": 0.3, "BROW_DOWN_RIGHT": 0.2, "NECK_ROLL": 5}, 2.4)],
-        "LipPurse": [({"PHONE_B_M_P": 0.45, "BROW_DOWN_LEFT": 0.25, "BROW_DOWN_RIGHT": 0.25,
-                       "GAZE_PAN": -8, "GAZE_TILT": -4}, 1.6),
-                     ({"PHONE_B_M_P": 0.2, "GAZE_PAN": 0, "GAZE_TILT": -6, "NECK_ROLL": -4}, 1.4)],
-        "LookUpThink": [({"GAZE_TILT": -9, "GAZE_PAN": 5, "BROW_UP_LEFT": 0.5, "BROW_UP_RIGHT": 0.3,
-                          "NECK_TILT": -3, "SMILE_CLOSED": 0.15}, 2.2)],
+       "thinking": {
+        "PoutAndTilt": [
+            ({"PHONE_OOH_Q": 0.4, "BROW_UP_LEFT": 0.4, "BROW_DOWN_RIGHT": 0.3, "GAZE_PAN": 14,
+              "GAZE_TILT": -8, "NECK_ROLL": 8, "NECK_TILT": -4}, 2.6),
+            ({"PHONE_OOH_Q": 0.3, "GAZE_PAN": 8, "GAZE_TILT": -10, "NECK_ROLL": 10, "NECK_PAN": 5}, 2.4)],
+        "LipPurseAway": [
+            ({"PHONE_B_M_P": 0.6, "BROW_DOWN_LEFT": 0.4, "BROW_DOWN_RIGHT": 0.4, "GAZE_PAN": -15,
+              "GAZE_TILT": -4, "NECK_PAN": -8}, 1.5),
+            ({"PHONE_B_M_P": 0.3, "BROW_UP_RIGHT": 0.4, "GAZE_PAN": -6, "NECK_ROLL": -9, "NECK_TILT": 4}, 2.5)],
+        "LookUpThink": [
+            ({"GAZE_TILT": -12, "GAZE_PAN": 8, "BROW_UP_LEFT": 0.6, "BROW_UP_RIGHT": 0.4,
+              "NECK_TILT": -7, "NECK_ROLL": 6, "PHONE_OOH_Q": 0.3}, 2.8),
+            ({"GAZE_TILT": -6, "GAZE_PAN": -6, "BROW_UP_LEFT": 0.3, "NECK_TILT": -3, "NECK_ROLL": 10}, 2.4)],
+        "SlowDoubt": [
+            ({"PHONE_B_M_P": 0.4, "BROW_IN_LEFT": 0.6, "BROW_IN_RIGHT": 0.6, "EYE_SQUINT_LEFT": 0.4,
+              "EYE_SQUINT_RIGHT": 0.4, "NECK_PAN": 8, "NECK_ROLL": -8, "GAZE_PAN": 10}, 2.3),
+            ({"PHONE_B_M_P": 0.4, "BROW_IN_LEFT": 0.6, "BROW_IN_RIGHT": 0.6, "NECK_PAN": -8,
+              "NECK_ROLL": 8, "GAZE_PAN": -10}, 2.3)],
+        "ChinDownHmm": [
+            ({"PHONE_OOH_Q": 0.5, "BROW_DOWN_LEFT": 0.5, "BROW_DOWN_RIGHT": 0.5, "GAZE_TILT": 10,
+              "NECK_TILT": 8, "NECK_ROLL": 6}, 2.8),
+            ({"PHONE_OOH_Q": 0.3, "BROW_UP_LEFT": 0.5, "GAZE_PAN": 12, "NECK_TILT": 3, "NECK_ROLL": -6}, 2.4)],
     },
 }
 
+_thinking_task = None
+THINK_THIRD_AFTER = 12.0  # a third gesture only if thinking lasts this long (seconds)
+THINK_BUILD = (2.0, 3.0)        # first gesture: slow build-up from the idle pose
+THINK_MORPH = (2.0, 3.0)        # morph from one gesture into the next
+THINK_THIRD_AFTER = 12.0        # a third gesture only if thinking lasts this long (seconds)
+
+async def thinking_loop():
+    t0 = time.perf_counter()
+    pool = list(EMOTES["thinking"])
+    random.shuffle(pool)                                  # no repeats within one turn
+    for i in range(3):
+        if i == 2:                                        # third gesture only for long thinking
+            wait = THINK_THIRD_AFTER - (time.perf_counter() - t0)
+            if wait > 0:
+                await asyncio.sleep(wait)                 # keeps holding the second pose meanwhile
+        side = random.choice([-1, 1])
+        for j, (params, hold) in enumerate(EMOTES["thinking"][pool[i]]):
+            face, head = scale_params(params, 1.0, side)
+            dur = random.uniform(*(THINK_BUILD if (i == 0 and j == 0) else THINK_MORPH))
+            await asyncio.sleep(hold)                     # hold the gesture for its duration
+    await asyncio.Event().wait()                          # hold the last pose until stop_thinking()
+
+
+def start_thinking():
+    global _thinking_task
+    if _emote_task and not _emote_task.done():
+        _emote_task.cancel()
+    ui.log_event("thinking_start")
+    _thinking_task = asyncio.create_task(thinking_loop())
+
+async def stop_thinking():
+    global _thinking_task
+    if _thinking_task:
+        _thinking_task.cancel()
+        try:
+            await _thinking_task
+        except asyncio.CancelledError:
+            pass
+        _thinking_task = None
+        ui.log_event("thinking_end")
 
 
 async def speak_stream(text):
@@ -429,7 +477,7 @@ async def listening_loop():
         await asyncio.sleep(random.uniform(0.8, 1.5))
         while True:
             play_emote("thinking", k=0.6)
-            await asyncio.sleep(random.uniform(2.5, 4.5))
+            await asyncio.sleep(random.uniform(6, 10))
     except asyncio.CancelledError:
         pass
 
@@ -445,17 +493,15 @@ def scale_emote(confidence, tier):
 SIDE_KEYS = ("GAZE_PAN", "NECK_ROLL", "NECK_PAN")   # mirrored randomly left/right
 _emote_task = None
 
-SIDE_KEYS = ("GAZE_PAN", "NECK_ROLL", "NECK_PAN")   # mirrored randomly left/right
 
 # old head parameter -> (headpose axis, sign). Flip a sign if a movement goes the wrong way.
 HEAD_MAP = {"NECK_PAN": ("yaw", 1), "NECK_TILT": ("pitch", 1), "NECK_ROLL": ("roll", 1)}
-HEAD_GAIN = 1.6        # head movement size multiplier
-HEAD_MIN_K = 0.75      # head never drops below 75% of its written size
-HEAD_LIMIT = 30        # max degrees per axis
+HEAD_GAIN = 1.6      # was 1.6
+HEAD_MIN_K = 0.9      # head keeps 90% of its written size even at low intensity
+HEAD_LIMIT = 45       # max degrees per axis
 
 GAZE_KEYS = ("GAZE_PAN", "GAZE_TILT")
 GAZE_GAIN, GAZE_MIN_K = 1.5, 0.8
-GAZE_AS_LOOK = False   # set True if GAZE_PAN / GAZE_TILT don't work in your test: uses LOOK_* instead
 FACE_LIMITS = {"GAZE_PAN": (-30, 30), "GAZE_TILT": (-20, 20)}   # everything else is clamped to 0..1
 
 CONFLICTS = [
@@ -463,6 +509,7 @@ CONFLICTS = [
     ("BROW_DOWN_RIGHT", "BROW_UP_RIGHT"),
     ("SMILE_OPEN", "SMILE_CLOSED"),
 ]
+
 
 def scale_params(params, k, side):
     """Returns (face_params, head_angles)."""
@@ -479,12 +526,6 @@ def scale_params(params, k, side):
             v = val * max(k, GAZE_MIN_K) * GAZE_GAIN
             if key in SIDE_KEYS:
                 v *= side
-            if GAZE_AS_LOOK:                                   # convert to eye-direction parameters
-                amount = round(min(1.0, abs(v) / 20), 3)
-                name = (("LOOK_RIGHT" if v > 0 else "LOOK_LEFT") if key == "GAZE_PAN"
-                        else ("LOOK_UP" if v > 0 else "LOOK_DOWN"))
-                face[name] = max(face.get(name, 0), amount)
-                continue
             lo, hi = FACE_LIMITS[key]
         else:
             v, (lo, hi) = val * k, (0.0, 1.0)
@@ -494,113 +535,161 @@ def scale_params(params, k, side):
             del face[a if abs(face[a]) < abs(face[b]) else b]
     return face, head
 
-
-FPS = 25
-SMOOTH = 0.18          # fraction of the remaining distance covered per frame (lower = slower/smoother)
-SMOOTH_HEAD = 0.5    # head reaches its target quicker than the face
-face_now = {}          # values currently on the face
-face_target = {}       # values we are gliding towards (missing key = back to 0)
-
 AXES = ("yaw", "pitch", "roll")
-head_target = {a: 0 for a in AXES}      # where the head should be (degrees)
-head_eased = {a: 0.0 for a in AXES}     # where the easing currently is
-head_sent = {a: 0 for a in AXES}        # total degrees actually sent = the head's real position
+head_sent = {a: 0 for a in AXES}     # real head position = sum of all relative moves sent
+rest_head = {"yaw": 0, "pitch": 0, "roll": 0}
+face_raw = {}                        # last face pose in emote parameter names (used for gliding)
+face_sent = {}                       # parameter names currently on the face (used to clear leftovers)
+_emote_task = None
+_thinking_task = None
 
+# ---------- low-level: snap to a pose ----------
 async def head_move(yaw=0, pitch=0, roll=0):
-    """One relative move. head_sent is only updated when the call succeeded."""
     try:
         await furhat.request_face_headpose(yaw=yaw, pitch=pitch, roll=roll, relative=True)
-        head_sent["yaw"] += yaw; head_sent["pitch"] += pitch; head_sent["roll"] += roll
+        head_sent["yaw"] += yaw
+        head_sent["pitch"] += pitch
+        head_sent["roll"] += roll
     except Exception as e:
         print("Head pose failed:", repr(e))
 
-async def head_home():
-    """Move the head back to where it started, and clear the targets."""
-    await head_move(-head_sent["yaw"], -head_sent["pitch"], -head_sent["roll"])
-    for a in AXES:
-        head_target[a] = 0
-        head_eased[a] = 0.0
-
-async def send_head_step():
-    """Ease towards head_target and send only the integer difference to what was already sent."""
-    for a in AXES:
-        cur, tgt = head_eased[a], head_target[a]
-        head_eased[a] = tgt if abs(tgt - cur) < 0.5 else cur + (tgt - cur) * SMOOTH_HEAD
-    want = {a: round(head_eased[a]) for a in AXES}
-    delta = {a: want[a] - head_sent[a] for a in AXES}
+async def head_to(goal):
+    """Go to an absolute angle (degrees) with ONE relative move."""
+    delta = {a: int(round(goal.get(a, 0))) - head_sent[a] for a in AXES}
     if any(delta.values()):
         await head_move(**delta)
 
-async def face_loop():
-    delay = 1 / FPS
-    while True:
-        frame = {}
-        for key in set(face_now) | set(face_target):
-            cur = face_now.get(key, 0.0)
-            tgt = face_target.get(key, 0.0)
-            s = SMOOTH_HEAD if key in GAZE_KEYS else SMOOTH
-            new = tgt if abs(tgt - cur) < 0.01 else cur + (tgt - cur) * s
-            if new != cur:
-                frame[key] = round(new, 3)
-            if new == 0.0 and tgt == 0.0:
-                face_now.pop(key, None)
-            else:
-                face_now[key] = new
-        if frame:
-            try:
-                await furhat.request_face_params(frame)
-            except Exception as e:
-                print("Face update failed:", repr(e))
-        await send_head_step()
-        await asyncio.sleep(delay)
+async def head_home():
+    await head_to({})
 
-rest_head = {"yaw": 0, "pitch": 0, "roll": 0}
+async def _send_face(frame):
+    try:
+        await furhat.request_face_params(frame)
+    except Exception as e:
+        print("Face update failed:", repr(e))
 
-def new_rest_pose():
-    """Idle pose: slight sideways head tilt of 1-3 degrees, never 0."""
+async def show_pose(face, head):
+    """Snap straight into a pose: face and head in one go. Unmentioned head axes return to the idle tilt."""
+    global face_raw, face_sent
+    out = convert_face_params(face) if USE_FACECORE else dict(face)
+    frame = {k: 0.0 for k in face_sent if k not in out}     # clear leftovers of the previous pose
+    frame.update(out)
+    face_raw, face_sent = dict(face), out
+    jobs = [head_to({**rest_head, **head})]
+    if frame:
+        jobs.append(_send_face(frame))
+    await asyncio.gather(*jobs)
+
+
+async def wait_emote():
+    if _emote_task and not _emote_task.done():
+        await asyncio.wait({_emote_task})
+
+# ---------- idle pose ----------
+async def new_rest_pose():
+    """Idle: slight sideways head tilt of 1-3 degrees, never 0."""
     global rest_head
     rest_head = {"yaw": 0, "pitch": 0, "roll": random.choice([-3, -2, -1, 1, 2, 3])}
-    if not (_emote_task and not _emote_task.done()):
-        head_target.update(rest_head)
+    busy = (_emote_task and not _emote_task.done()) or (_thinking_task and not _thinking_task.done())
+    if not busy:
+        await show_pose({}, {})
+
 
 async def _play(steps, k):
     side = random.choice([-1, 1])
-    try:
-        for params, hold in steps:
-            face, head = scale_params(params, k, side)
-            face_target.clear()
-            face_target.update(face)
-            head_target.update(rest_head)       # axes the step doesn't mention return to the idle tilt
-            head_target.update(head)
-            await asyncio.sleep(hold)
-    finally:
-        if _emote_task is asyncio.current_task():   # only if no newer emote took over
-            face_target.clear()
-            head_target.update(rest_head)           # back to the idle tilt
+    for params, hold in steps:
+        face, head = scale_params(params, k, side)
+        await show_pose(face, head)
+        await asyncio.sleep(hold)
+    if _emote_task is asyncio.current_task():      # only go idle if no newer emote took over
+        await show_pose({}, {})
+
 
 def play_emote(category, confidence=None, k=None):
     """Starts an emote in the background (does not block speech)."""
     global _emote_task
-    if confidence is None:
-        confidence = current_confidence
+
+    if _thinking_task and not _thinking_task.done():     # a pensive loop must not run under a new emote
+        _thinking_task.cancel()
     if _emote_task and not _emote_task.done():
         _emote_task.cancel()
+
+    if confidence is None:
+        confidence = current_confidence
     if k is None:
-        k = scale_emote(confidence / 100, category)    # scale_emote expects 0-1
+        if category in ("low", "mid", "high"):
+            k = scale_emote(confidence / 100, category)
+        else:
+            k = 0.6                                       # listening etc. without an explicit k
+
     name = random.choice(list(EMOTES[category]))
-    # ui.log_event("emote", f"{category}/{name} k={k:.2f} conf={confidence}")
+    ui.log_event("emote", f"{category}/{name} k={k:.2f} conf={confidence}")
     _emote_task = asyncio.create_task(_play(EMOTES[category][name], k))
 
-async def express_confidence(confidence):
-    play_emote(confidence_tier(confidence), confidence)   # confidence_tier expects 0-100
 
-def react_to_answer(heard, confidence, was_guess=False):
-    words = set(re.findall(r"[a-z']+", heard.lower()))
-    if words & {"no", "nope", "nah", "wrong", "incorrect"}:
-        play_emote("wrong" if was_guess else "no",confidence, k=0.8)
-    elif words & {"yes", "yeah", "yep", "correct", "right", "yup"}:
-        play_emote("yes", confidence, k=0.6 + 0.4 * confidence / 100)
+def express_confidence(confidence):
+    play_emote(confidence_tier(confidence), confidence)
 
+
+def react_to_answer(interpretation, was_guess=False):
+    """interpretation comes from recognize_answer(): yes / no / uncertain / unknown."""
+    if interpretation == "no":
+        play_emote("wrong" if was_guess else "no", k=0.8)
+    elif interpretation == "yes":
+        play_emote("yes", k=0.6 + 0.4 * current_confidence / 100)
+
+
+# ---------- thinking: pensive pose, glide to a new one every 5 s ----------
+THINK_SWITCH = 5.0     # seconds in each pensive expression
+THINK_GLIDE = 2.0      # seconds the glide into the next one takes
+async def glide(face_goal, head_goal, dur, steps=10):
+    f0, h0 = dict(face_raw), dict(head_sent)
+    keys = set(f0) | set(face_goal)
+    h1 = {**rest_head, **head_goal}
+    for i in range(1, steps + 1):
+        t = i / steps
+        e = t * t * (3 - 2 * t)
+        face = {k: round(f0.get(k, 0.0) + (face_goal.get(k, 0.0) - f0.get(k, 0.0)) * e, 3) for k in keys}
+        head = {a: h0[a] + (h1.get(a, 0) - h0[a]) * e for a in AXES}
+        await show_pose(face, head)
+        await asyncio.sleep(dur / steps)
+
+
+async def thinking_loop():
+    await wait_emote()                                   # let the reaction to the answer finish first
+    names = list(EMOTES["thinking"])
+    last = None
+    first = True
+    while True:
+        random.shuffle(names)
+        if names[0] == last and len(names) > 1:          # never the same expression twice in a row
+            names.append(names.pop(0))
+        for name in names:
+            params = EMOTES["thinking"][name][0][0]      # one pose per expression
+            face, head = scale_params(params, 1.0, random.choice([-1, 1]))
+            if first:
+                await show_pose(face, head)              # first expression snaps in
+                first = False
+            else:
+                await glide(face, head, THINK_GLIDE)
+            last = name
+            await asyncio.sleep(THINK_SWITCH)
+
+def start_thinking():
+    global _thinking_task
+    ui.log_event("thinking_start")
+    _thinking_task = asyncio.create_task(thinking_loop())
+
+async def stop_thinking():
+    global _thinking_task
+    if _thinking_task:
+        _thinking_task.cancel()
+        try:
+            await _thinking_task
+        except asyncio.CancelledError:
+            pass
+        _thinking_task = None
+        ui.log_event("thinking_end")
 
         
 # ------------------------------------------------------------------ UI
@@ -621,9 +710,8 @@ class GameUI:
         self.root.geometry("500x300")
         self.start_frame = tk.Frame(self.root)
         self.start_frame.pack(fill="both", expand=True)
-        tk.Button(self.start_frame, text="Start the chat",
-                  font=("Arial", 28, "bold"), command=self._on_start
-                  ).pack(fill="both", expand=True, padx=20, pady=20)
+        tk.Button(self.start_frame, text="Start the chat", font=("Arial", 28, "bold"),
+                  command=self._on_start).pack(fill="both", expand=True, padx=20, pady=20)
 
     # ---- logging ----
     def log_event(self, kind, text=""):
@@ -654,40 +742,29 @@ class GameUI:
 
     def _build_chat(self):
         w, h = self.root.winfo_screenwidth(), self.root.winfo_screenheight()
-        self.root.geometry(f"{w//2}x{h}+{w//2}+0")   # right half of the screen
+        self.root.geometry(f"{w//2-10}x{h-10}+{w//2-10}+0")   # right half of the screen
 
         # bottom bar first so it always stays visible
         bar = tk.Frame(self.root)
-        bar.pack(side="bottom", fill="x", padx=10, pady=(0, 10))
-        tk.Button(bar, text=GUESS_BUTTON_TEXT, font=("Arial", 20, "bold"),
-                    height=2, command=self._on_guess_click).pack(fill="x")
-        tk.Button(bar, text="Stop game", font=("Arial", 11),
-                    command=self.stop_game).pack(pady=(8, 0))
+        bar.pack(side="bottom", fill="x", padx=50, pady=(0, 25))
+        tk.Button(bar, text="Stop game", font=("Arial", 11), command=self.stop_game).pack()
 
         # scrollable chat area
         container = tk.Frame(self.root)
         container.pack(side="top", fill="both", expand=True, padx=10, pady=10)
         self.canvas = tk.Canvas(container, bg=CHAT_BG, highlightthickness=0)
-        scrollbar = tk.Scrollbar(container, orient="vertical",
-                                    command=self.canvas.yview)
+        scrollbar = tk.Scrollbar(container, orient="vertical", command=self.canvas.yview)
         self.canvas.configure(yscrollcommand=scrollbar.set)
         scrollbar.pack(side="right", fill="y")
         self.canvas.pack(side="left", fill="both", expand=True)
 
         self.chat_frame = tk.Frame(self.canvas, bg=CHAT_BG)
-        self.chat_window = self.canvas.create_window(
-            (0, 0), window=self.chat_frame, anchor="nw")
-        self.chat_frame.bind(
-            "<Configure>",
-            lambda e: self.canvas.configure(scrollregion=self.canvas.bbox("all")))
+        self.chat_window = self.canvas.create_window((0, 0), window=self.chat_frame, anchor="nw")
+        self.chat_frame.bind("<Configure>",
+                             lambda e: self.canvas.configure(scrollregion=self.canvas.bbox("all")))
         self.canvas.bind("<Configure>", self._on_canvas_resize)
         self._wrap = 400
         self.chat_ready = True
-
-
-    def _on_guess_click(self):
-        self.log_event("guess_button_click")
-        self.add_message("System", "(button pressed)")
 
     def _on_canvas_resize(self, event):
         self.canvas.itemconfig(self.chat_window, width=event.width)
@@ -703,13 +780,11 @@ class GameUI:
         row.pack(fill="x", pady=4, padx=6)
 
         if speaker == "Furhat":        # left
-            tk.Label(row, text=msg, bg=FURHAT_BG, fg=FURHAT_FG,
-                     font=("Arial", 14), wraplength=self._wrap, justify="left",
-                     padx=12, pady=8).pack(side="left")
+            tk.Label(row, text=msg, bg=FURHAT_BG, fg=FURHAT_FG, font=("Arial", 14),
+                     wraplength=self._wrap, justify="left", padx=12, pady=8).pack(side="left")
         elif speaker == "User":        # right
-            tk.Label(row, text=msg, bg=USER_BG, fg=USER_FG,
-                     font=("Arial", 14), wraplength=self._wrap, justify="left",
-                     padx=12, pady=8).pack(side="right")
+            tk.Label(row, text=msg, bg=USER_BG, fg=USER_FG, font=("Arial", 14),
+                     wraplength=self._wrap, justify="left", padx=12, pady=8).pack(side="right")
         else:                          # system notes, centered and grey
             tk.Label(row, text=msg, bg=CHAT_BG, fg=SYSTEM_FG,
                      font=("Arial", 10, "italic")).pack(anchor="center")
@@ -735,6 +810,7 @@ class GameUI:
             await asyncio.sleep(0.01)
         self.running = False
         self.stop_event.set()
+
 
 # ------------------------------------------------------------------ Recognizing answers
 
@@ -1014,9 +1090,19 @@ async def retry(heard, note):
     history.pop(); history.pop()          # drop the rejected reply and the user message (ask_llm re-adds it)
     return await ask_llm(heard, note)
 
-async def ask_with_gate(heard, state):
-    result = await ask_llm(heard, status_line(state))
+async def ask_with_gate(heard, state, first_turn=False):
+    note = status_line(state)
 
+    if first_turn:
+        note += (
+            " This is the beginning of a new game. "
+            "The player has only indicated that they are ready. "
+            "You have NOT asked a question yet. "
+            "Do not say the player failed to answer a question. "
+            "Ask your first simple yes/no question."
+        )
+
+    result = await ask_llm(heard, note)
     trial = copy.deepcopy(state)
     update_state(trial, heard, result)    # what the score WOULD be after this answer
     thr = guess_threshold(trial)
@@ -1152,6 +1238,7 @@ async def speak(text):
 async def listen_once():
     await set_led(LED_LISTENING)
     ui.log_event("listen_start")
+    await new_rest_pose()
     listen_task = asyncio.create_task(listening_loop())
     try:
         result = await furhat.send_event_and_wait(
@@ -1205,7 +1292,9 @@ async def game():
         furhat.request_gesture_start("BigSmile", wait=False),
         furhat.request_voice_config(name="Niamh-Neural")
     )
-    face_task = asyncio.create_task(face_loop())
+
+    await new_rest_pose()
+    last_was_guess, prev_guesses = False, 0
     try:
         # greeting = """
         # <speak>
@@ -1225,8 +1314,9 @@ async def game():
         # await speak(greeting)
         await speak_stream(greeting)
         turn = 0
+        First = True
         while True:
-            new_rest_pose()
+            # new_rest_pose()
             heard = await listen_once()
             print("Heard: ", heard)
             # try:
@@ -1240,30 +1330,59 @@ async def game():
             if "goodbye" in heard.lower():
                 await speak("Goodbye!")
                 break
+            first_turn = First
 
-            play_emote("listening", k=0.6)            # thinking while the LLM generates
-
-            was_guess = state.pending_guess           # capture BEFORE update_state overwrites it
+            if first_turn:
+                play_emote("greeting")
+                First = False
+            else:
+                react_to_answer(recognize_answer(heard), was_guess=last_was_guess)
+           
+            # play_emote("listening", k=0.6)            # thinking while the LLM generates
+            
+            start_thinking()
             t0 = time.perf_counter()
-            result = await ask_with_gate(heard, state)
+
+            try:
+                result = await ask_with_gate(heard, state, first_turn=first_turn)
+            finally:
+                await stop_thinking()
+
             llm_s = time.perf_counter() - t0
 
             before = state.confidence
-            kind = update_state(state, heard, result)
+
+            if first_turn:
+                # Register Furhat's first question, without treating readiness as an answer.
+                state.pending_topic = check_topic(result.topic_asked, result.content)
+                state.pending_guess = result.is_guess
+                state.direction = result.direction.strip()
+                kind = "start"
+            else:
+                kind = update_state(state, heard, result)
+
+            current_confidence = state.confidence
+           
+            # interpretation = update_state(state, heard, result)
+            # current_confidence = state.confidence
+            # was_guess = state.pending_guess           # capture BEFORE update_state overwrites it
+
+            # kind = update_state(state, heard, result)
             current_confidence = state.confidence
             print("current confidence: ", current_confidence)
             turn += 1
             log_turn(turn, heard, kind, state, result, before, llm_s, round_no)
-            react_to_answer(heard, state.confidence, was_guess=was_guess)
-
+            # react_to_answer(heard, state.confidence, was_guess=was_guess)
             if state.wrong_guesses >= MAX_GUESSES:
                 await speak_stream("I'm out of guesses, you win this round! Who were you?")
                 state = reset_round() # Reset game when Furhat is out of guesses and start over
-                turn = 0; round_no += 1 # reset turn counter, increment round counter
+                turn = 0
+                round_no += 1 
                 continue
 
             await asyncio.sleep(1.5)
-            await express_confidence(current_confidence)    # Add expression 
+            await wait_emote()
+            express_confidence(current_confidence)    # Add expression 
             # await speak(result.content)             # speak response
             await speak_stream(result.content)
             if state.won:
@@ -1272,15 +1391,19 @@ async def game():
                 if not await ask_replay():
                     await speak("Okay, thanks for playing! Goodbye!") # No new game -> Goodbye!
                     break
-                state = reset_round(); turn = 0; round_no += 1 # Reset the game when Furhat has won, reset turn counter and increment round counter
+                # Reset the game when Furhat has won, reset turn counter and increment round counter
+                state = reset_round()
+                turn = 0
+                round_no += 1 
                 await speak_stream("Great! Think of something new and tell me when you're ready.") 
                 # New game -> Great, pick something new!
 
     finally:
-        face_task.cancel()
+        await stop_thinking()
+        await asyncio.sleep(0.1)       # let a request in flight finish before moving the head home
         try:
-            # await furhat.request_face_reset()
             await head_home()
+            await furhat.request_face_reset()
             await furhat.request_listen_stop()
         except Exception:
             pass
@@ -1318,15 +1441,17 @@ async def main():
         stop_wait = asyncio.create_task(ui.stop_event.wait())
         await asyncio.wait({game_task, stop_wait},
                            return_when=asyncio.FIRST_COMPLETED)
-
+        import traceback
         if not game_task.done():          # stopped by the user -> cancel the game
             game_task.cancel()
         try:
             await game_task
         except asyncio.CancelledError:
             pass
+
         except Exception as e:
             print("Game error:", repr(e))
+            traceback.print_exc()
             ui.log_event("error", repr(e))
         stop_wait.cancel()
 
@@ -1337,341 +1462,6 @@ async def main():
         ui.root.destroy()
     except tk.TclError:
         pass
-
-async def test_face(raw=True, emotes=True, categories=None, k=1.0, pause=1.0):
-    """Run in a notebook cell: await test_face()
-    categories: e.g. ["thinking", "wrong"], or None for all.
-    k: emote intensity to test (try 1.0, then 0.3 to see low-confidence scaling)."""
-    global ui, _emote_task
-
-    class _StubUI:                       # play_emote/_play expect a ui for logging
-        def log_event(self, *a, **kw): pass
-    if ui is None:
-        ui = _StubUI()
-
-    await furhat.connect()
-    await furhat.request_face_config(visibility=True, microexpressions=False)  # no built-in movement masking yours
-    await furhat.request_face_reset()
-
-    async def hold(params, label, secs=0.7):
-        print("  ", label, params)
-        await furhat.request_face_params(params)
-        await asyncio.sleep(secs)
-
-    try:
-        # ---------- 1. RAW: values sent directly, no easing or scaling ----------
-        if raw:
-            print("NOD (NECK_TILT)")
-            for _ in range(3):
-                await hold({"NECK_TILT": 15}, "down?")
-                await hold({"NECK_TILT": -10}, "up?")
-            await hold({"NECK_TILT": 0}, "neutral")
-
-            print("SHAKE (NECK_PAN)")
-            for _ in range(3):
-                await hold({"NECK_PAN": 20}, "left/right", 0.5)
-                await hold({"NECK_PAN": -20}, "right/left", 0.5)
-            await hold({"NECK_PAN": 0}, "neutral")
-
-            print("TILT (NECK_ROLL)")
-            await hold({"NECK_ROLL": 15}, "roll +", 1.2)
-            await hold({"NECK_ROLL": -15}, "roll -", 1.2)
-            await hold({"NECK_ROLL": 0}, "neutral")
-
-            print("GAZE (GAZE_PAN / GAZE_TILT / LOOK_*)")
-            await hold({"GAZE_PAN": 20}, "gaze pan +", 1.2)
-            await hold({"GAZE_PAN": -20}, "gaze pan -", 1.2)
-            await hold({"GAZE_PAN": 0, "GAZE_TILT": 15}, "gaze tilt +", 1.2)
-            await hold({"GAZE_TILT": -15}, "gaze tilt -", 1.2)
-            await hold({"GAZE_TILT": 0, "LOOK_LEFT": 1.0}, "LOOK_LEFT", 1.2)
-            await hold({"LOOK_LEFT": 0.0, "LOOK_UP": 1.0}, "LOOK_UP", 1.2)
-            await hold({"LOOK_UP": 0.0}, "neutral")
-
-            print("HEADPOSE (request_face_headpose)")
-            for kwargs in ({"pitch": 15}, {"pitch": -10}, {"yaw": 20}, {"yaw": -20}, {"roll": 15}):
-                print("  ", kwargs)
-                await furhat.request_face_headpose(
-                    yaw=kwargs.get("yaw", 0), pitch=kwargs.get("pitch", 0),
-                    roll=kwargs.get("roll", 0), relative=True)
-                await asyncio.sleep(1.0)
-            await furhat.request_face_headpose(yaw=0, pitch=0, roll=0, relative=True)
-            await furhat.request_face_reset()
-            await asyncio.sleep(0.5)
-
-        # ---------- 2. EMOTES: through your real code path ----------
-        if emotes:
-            face_task = asyncio.create_task(face_loop())
-            new_rest_pose()
-            try:
-                for category, group in EMOTES.items():
-                    if categories and category not in categories:
-                        continue
-                    for name, steps in group.items():
-                        print(f"{category}/{name}  (k={k})")
-                        await _play(steps, k)               # runs the steps, easing via face_loop
-                        face_target.clear()
-                        face_target.update(rest_pose)       # back to the rest tilt
-                        await asyncio.sleep(pause)
-            finally:
-                face_task.cancel()
-    finally:
-        await furhat.request_face_reset()
-        await furhat.request_face_config(microexpressions=True)
-        await furhat.disconnect()
-
-
-async def test():
-    await furhat.connect()
-
-    # await furhat.request_gesture_start("Shake")
-    # print("shake")
-    # await asyncio.sleep(10)
-    # await furhat.request_face_params({"NECK_TILT": 15, "NECK_ROLL": 15, "GAZE_PAN": 12})
-    # print("custom")
-    # await asyncio.sleep(20)
-    # await furhat.request_face_params({"NECK_TILT": 0, "NECK_ROLL": 0, "GAZE_PAN": 0})
-    await test_face(pause=3)                                   # everything
-    await test_face(raw=False, categories=["wrong"],pause=3)    # only the wrong-guess emotes
-    await test_face(raw=False, k=0.3)
-
-
-async def test_all_emotes():
-    print("\n" + "=" * 50)
-    print("FURHAT FACECORE EMOTE TEST")
-    print("=" * 50)
-    await furhat.connect()
-
-    await furhat.request_gesture_start("Shake")
-    print("shake")
-    await asyncio.sleep(5)
-    global _emote_task
-
-    for category, expressions in EMOTES.items():
-
-        print(f"\n### CATEGORY: {category.upper()} ###")
-
-        for name, steps in expressions.items():
-
-            print(f"\n[TEST] {category}/{name}")
-
-            for i, (params, hold) in enumerate(steps, 1):
-                converted = convert_facecore_params(
-                    scale_params(params, 1.0, 1)
-                )
-
-                print(f"  STEP {i}/{len(steps)}")
-                print(f"  Original: {params}")
-                print(f"  FaceCore: {converted}")
-                print(f"  Duration: {hold}s")
-
-            play_emote(category, confidence=100, k=1.0)
-
-            if _emote_task:
-                await _emote_task
-
-            print(f"[OK] Finished {category}/{name}")
-
-            await asyncio.sleep(0.5)
-
-    print("\nALL EMOTES TESTED")
-    new_rest_pose()
-
-
-async def test_facecore_api():
-    await furhat.connect()
-    print("\n===== FACECORE API TEST =====")
-
-    # Test 1: Eyebrow
-    print("[1] Raising eyebrows")
-    await furhat.request_face_params({
-        "BROW_OUTER_UP_LEFT": 0.9,
-        "BROW_OUTER_UP_RIGHT": 0.9
-    })
-    await asyncio.sleep(2)
-
-    # Test 2: Eyes
-    print("[2] Looking upwards")
-    await furhat.request_face_params({
-        "EYE_LOOK_UP_LEFT": 0.8,
-        "EYE_LOOK_UP_RIGHT": 0.8
-    })
-    await asyncio.sleep(2)
-
-    # Test 3: Smile
-    print("[3] Smiling")
-    await furhat.request_face_params({
-        "MOUTH_SMILE_LEFT": 0.8,
-        "MOUTH_SMILE_RIGHT": 0.8
-    })
-    await asyncio.sleep(2)
-
-    # Test 4: Head tilt
-    print("[4] Tilting head")
-    await furhat.request_face_headpose(
-        yaw=0,
-        pitch=0,
-        roll=15,
-        relative=True
-    )
-    await asyncio.sleep(2)
-
-    # Test 5: Nod
-    print("[5] Nodding")
-    await furhat.request_face_headpose(
-        yaw=0,
-        pitch=12,
-        roll=0,
-        relative=True
-    )
-    await asyncio.sleep(1)
-
-    await furhat.request_face_headpose(
-        yaw=0,
-        pitch=-8,
-        roll=0,
-        relative=True
-    )
-    await asyncio.sleep(1)
-
-    # Reset
-    print("[6] Resetting")
-
-    await furhat.request_face_reset()
-    await asyncio.sleep(0.5)
-
-    await furhat.request_face_headpose(
-        yaw=0,
-        pitch=0,
-        roll=0,
-        relative=True
-    )
-
-    print("===== TEST COMPLETE =====")
-
-# await main()
-
-async def test_nodding():
-    print("\n===== REPEATED HEADPOSE TEST =====")
-    await furhat.connect()
-    await furhat.request_attend_user(None)
-    await asyncio.sleep(0.5)
-    # IMPORTANT: Pause face_loop and other head-control tasks
-    # while running this test.
-
-    print("Starting repeated nod test")
-
-    await furhat.request_attend_user(None)
-
-    for i in range(5):
-
-        print(f"Nod {i+1}: down")
-
-        await furhat.request_face_headpose(
-            yaw=0, pitch=15, roll=0,
-            relative=True
-        )
-        await asyncio.sleep(1.5)
-
-        print(f"Nod {i+1}: up")
-
-        await furhat.request_face_headpose(
-            yaw=0, pitch=-10, roll=0,
-            relative=True
-        )
-        await asyncio.sleep(1.5)
-
-        print(f"Nod {i+1}: neutral")
-
-        await furhat.request_face_headpose(
-            yaw=0, pitch=0, roll=0,
-            relative=True
-        )
-        await asyncio.sleep(1.0)
-
-    print("Nodding test complete")
-
-
-
-
-def _collect_features():
-    """Every distinct parameter in EMOTES, with the strongest value used there."""
-    best = {}
-    for group in EMOTES.values():
-        for steps in group.values():
-            for params, _ in steps:
-                for key, val in params.items():
-                    if abs(val) > abs(best.get(key, 0)):
-                        best[key] = val
-    return best
-
-async def test_features(path="feature_test.csv", hold=1.5, headpose=True):
-    """Run in a cell: await test_features()
-    Answer per item: y = works, n = nothing visible, s = weak/subtle, r = replay, or type a note."""
-    await furhat.connect()
-    await furhat.request_face_config(visibility=True, microexpressions=False)  # no built-in movement masking
-    await furhat.request_face_reset()
-
-    # print("test headpose")
-    # await furhat.request_face_headpose(10,15,5, True)
-    # await furhat.request_face_headpose(yaw=15, pitch=10, roll=0, relative=True)
-    # await asyncio.sleep(20)
-
-    items = []
-    for key, val in sorted(_collect_features().items()):
-        if key.startswith(("NECK_", "GAZE_")):
-            items += [(key, abs(val)), (key, -abs(val))]
-        else:
-            items.append((key, min(1.0, abs(val))))
-    if headpose:
-        for axis in ("yaw", "pitch", "roll"):
-            items += [(f"headpose:{axis}", 15), (f"headpose:{axis}", -15)]
-
-    async def neutral():
-        await head_home()
-        await furhat.request_face_reset()
-        
-    async def show(key, val):
-        err = ""
-        try:
-            if key.startswith("headpose:"):
-                axis = key.split(":")[1]
-                await head_move(**{axis: val})
-            else:
-                await furhat.request_face_params({key: val})
-        except Exception as e:
-            err = repr(e)
-            print("  ERROR:", err)
-        await asyncio.sleep(hold)
-        await neutral()
-        return err
-
-    results = []
-    try:
-        for i, (key, val) in enumerate(items, 1):
-            print(f"\n[{i}/{len(items)}] {key} = {val}")
-            err = await show(key, val)
-            answer = input("  Worked? [y / n / s / r = replay / note]: ").strip()
-            while answer.lower() == "r":
-                err = await show(key, val)
-                answer = input("  Worked? [y / n / s / r = replay / note]: ").strip()
-            results.append({"parameter": key, "value": val, "result": answer, "error": err})
-            await asyncio.sleep(0.4)
-    finally:
-        try:
-            await neutral()
-            await furhat.request_face_config(microexpressions=True)
-        except Exception:
-            pass
-        await furhat.disconnect()
-        if results:
-            with open(path, "w", newline="", encoding="utf-8") as f:
-                w = csv.DictWriter(f, fieldnames=results[0].keys())
-                w.writeheader()
-                w.writerows(results)
-            bad = [r for r in results if r["result"].lower() not in ("y", "yes")]
-            print(f"\nSaved to {path}. Not clearly working ({len(bad)}):")
-            for r in bad:
-                print("  ", r["parameter"], r["value"], "->", r["result"] or "(blank)", r["error"])
 
 
 if __name__ == "__main__":

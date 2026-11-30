@@ -1,17 +1,58 @@
 t_seconds,wall_time,event,text
-0.0,2026-11-30T20:38:04.891,start,
-0.239,2026-11-30T20:38:05.130,furhat_speak_start,"Hi, I'm Lisa!"
-3.201,2026-11-30T20:38:08.091,furhat_speak_end,"Hi, I'm Lisa!"
-3.213,2026-11-30T20:38:08.104,furhat_speak_start,Let's play a game of “Who am I”!
-4.989,2026-11-30T20:38:09.879,furhat_speak_end,Let's play a game of “Who am I”!
-5.019,2026-11-30T20:38:09.910,furhat_speak_start,"Take any celebrity, fictional character, animal or object in mind and I will try to guess it."
-10.597,2026-11-30T20:38:15.488,furhat_speak_end,"Take any celebrity, fictional character, animal or object in mind and I will try to guess it."
-10.622,2026-11-30T20:38:15.513,furhat_speak_start,Let me know when you are ready to start!
-12.483,2026-11-30T20:38:17.374,furhat_speak_end,Let me know when you are ready to start!
-12.483,2026-11-30T20:38:17.374,listen_start,
-20.693,2026-11-30T20:38:25.584,listen_start,
-28.858,2026-11-30T20:38:33.749,listen_start,
-37.04,2026-11-30T20:38:41.931,listen_start,
-39.918,2026-11-30T20:38:44.809,user_speech,I'm ready
-84.57,2026-11-30T20:39:29.459,turn,"{""turn"": 1, ""heard"": ""I'm ready"", ""kind"": ""unknown"", ""conf_before"": 0, ""conf_after"": 0, ""fact_weight"": 0.0, ""stall"": 0, ""direction"": """", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 44.65}"
-85.563,2026-11-30T20:39:30.454,stop,
+0.0,2026-11-30T23:11:38.873,start,
+0.215,2026-11-30T23:11:39.087,furhat_speak_start,"Hi, I'm Lisa!"
+1.497,2026-11-30T23:11:40.370,furhat_speak_end,"Hi, I'm Lisa!"
+1.511,2026-11-30T23:11:40.384,furhat_speak_start,Let's play a game of “Who am I”!
+3.432,2026-11-30T23:11:42.305,furhat_speak_end,Let's play a game of “Who am I”!
+3.455,2026-11-30T23:11:42.328,furhat_speak_start,"Take any celebrity, fictional character, animal or object in mind and I will try to guess it."
+9.037,2026-11-30T23:11:47.910,furhat_speak_end,"Take any celebrity, fictional character, animal or object in mind and I will try to guess it."
+9.059,2026-11-30T23:11:47.931,furhat_speak_start,Let me know when you are ready to start!
+11.41,2026-11-30T23:11:50.283,furhat_speak_end,Let me know when you are ready to start!
+11.41,2026-11-30T23:11:50.283,listen_start,
+12.593,2026-11-30T23:11:51.466,emote,thinking/ChinDownHmm k=0.60 conf=0
+14.754,2026-11-30T23:11:53.627,user_speech,I'm ready
+14.754,2026-11-30T23:11:53.627,emote,greeting/Expecting k=0.60 conf=0
+14.754,2026-11-30T23:11:53.627,thinking_start,
+32.395,2026-11-30T23:12:11.269,thinking_end,
+32.396,2026-11-30T23:12:11.269,turn,"{""turn"": 1, ""heard"": ""I'm ready"", ""kind"": ""start"", ""conf_before"": 0, ""conf_after"": 0, ""fact_weight"": 0.0, ""stall"": 0, ""direction"": ""identifying topic"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 17.64}"
+33.908,2026-11-30T23:12:12.780,emote,low/Puzzled k=1.00 conf=0
+33.93,2026-11-30T23:12:12.802,furhat_speak_start,Yay!
+34.516,2026-11-30T23:12:13.389,furhat_speak_end,Yay!
+34.537,2026-11-30T23:12:13.408,furhat_speak_start,I am so excited to play.
+36.508,2026-11-30T23:12:15.381,furhat_speak_end,I am so excited to play.
+36.536,2026-11-30T23:12:15.409,furhat_speak_start,Are you an animal?
+37.599,2026-11-30T23:12:16.473,furhat_speak_end,Are you an animal?
+37.599,2026-11-30T23:12:16.473,listen_start,
+38.499,2026-11-30T23:12:17.372,emote,thinking/LookUpThink k=0.60 conf=0
+40.659,2026-11-30T23:12:19.532,user_speech,no
+40.659,2026-11-30T23:12:19.533,emote,no/Hmm k=0.80 conf=0
+40.659,2026-11-30T23:12:19.533,thinking_start,
+52.837,2026-11-30T23:12:31.710,thinking_end,
+52.838,2026-11-30T23:12:31.711,turn,"{""turn"": 2, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 0, ""conf_after"": 10, ""fact_weight"": 0.0, ""stall"": 0, ""direction"": ""identifying topic"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 12.18}"
+54.319,2026-11-30T23:12:33.192,emote,low/BrowFrown k=0.75 conf=10
+54.371,2026-11-30T23:12:33.243,furhat_speak_start,No problem!
+55.199,2026-11-30T23:12:34.072,furhat_speak_end,No problem!
+55.239,2026-11-30T23:12:34.112,furhat_speak_start,Let's keep going.
+56.321,2026-11-30T23:12:35.195,furhat_speak_end,Let's keep going.
+56.357,2026-11-30T23:12:35.230,furhat_speak_start,Are you a fictional character?
+57.934,2026-11-30T23:12:36.807,furhat_speak_end,Are you a fictional character?
+57.934,2026-11-30T23:12:36.807,listen_start,
+59.401,2026-11-30T23:12:38.274,emote,thinking/LookUpThink k=0.60 conf=10
+61.353,2026-11-30T23:12:40.227,user_speech,no
+61.354,2026-11-30T23:12:40.227,emote,no/Confused k=0.80 conf=10
+61.354,2026-11-30T23:12:40.227,thinking_start,
+68.096,2026-11-30T23:12:46.969,thinking_end,
+68.486,2026-11-30T23:12:47.359,turn,"{""turn"": 3, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 10, ""conf_after"": 20, ""fact_weight"": 0.0, ""stall"": 0, ""direction"": ""identifying topic"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 6.74}"
+69.996,2026-11-30T23:12:48.869,emote,low/Worried k=0.50 conf=20
+70.024,2026-11-30T23:12:48.896,furhat_speak_start,Got it!
+70.581,2026-11-30T23:12:49.453,furhat_speak_end,Got it!
+70.601,2026-11-30T23:12:49.474,furhat_speak_start,Let's try again.
+71.779,2026-11-30T23:12:50.652,furhat_speak_end,Let's try again.
+71.862,2026-11-30T23:12:50.735,furhat_speak_start,Are you a celebrity?
+73.222,2026-11-30T23:12:52.095,furhat_speak_end,Are you a celebrity?
+73.222,2026-11-30T23:12:52.095,listen_start,
+74.194,2026-11-30T23:12:53.067,emote,thinking/ChinDownHmm k=0.60 conf=20
+81.971,2026-11-30T23:13:00.844,emote,thinking/SlowDoubt k=0.60 conf=20
+83.764,2026-11-30T23:13:02.638,listen_start,
+85.175,2026-11-30T23:13:04.048,emote,thinking/PoutAndTilt k=0.60 conf=20
+87.007,2026-11-30T23:13:05.880,stop,
