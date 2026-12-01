@@ -1,0 +1,125 @@
+t_seconds,wall_time,event,text
+0.003,2026-12-01T16:43:09.517,start,
+0.144,2026-12-01T16:43:09.657,trial_start,Trial 1
+0.16,2026-12-01T16:43:09.673,furhat_speak_start,"Hi, I'm Lisa!"
+1.437,2026-12-01T16:43:10.950,furhat_speak_end,"Hi, I'm Lisa!"
+1.438,2026-12-01T16:43:10.952,furhat_utterance_duration,"1.278s | Hi, I'm Lisa!"
+1.462,2026-12-01T16:43:10.976,furhat_speak_start,Let's play a game of “Who am I”!
+1.463,2026-12-01T16:43:10.976,pause,furhat starts after 0.025s
+3.382,2026-12-01T16:43:12.896,furhat_speak_end,Let's play a game of “Who am I”!
+3.392,2026-12-01T16:43:12.904,furhat_utterance_duration,1.928s | Let's play a game of “Who am I”!
+3.426,2026-12-01T16:43:12.939,furhat_speak_start,"Take any celebrity, fictional character, animal or object in mind and I will try to guess it."
+3.428,2026-12-01T16:43:12.941,pause,furhat starts after 0.036s
+8.968,2026-12-01T16:43:18.481,furhat_speak_end,"Take any celebrity, fictional character, animal or object in mind and I will try to guess it."
+8.969,2026-12-01T16:43:18.482,furhat_utterance_duration,"5.542s | Take any celebrity, fictional character, animal or object in mind and I will try to guess it."
+9.009,2026-12-01T16:43:18.523,furhat_speak_start,Let me know when you are ready to start!
+9.011,2026-12-01T16:43:18.523,pause,furhat starts after 0.041s
+10.811,2026-12-01T16:43:20.325,furhat_speak_end,Let me know when you are ready to start!
+10.813,2026-12-01T16:43:20.326,furhat_utterance_duration,1.802s | Let me know when you are ready to start!
+10.815,2026-12-01T16:43:20.328,listen_start,
+12.228,2026-12-01T16:43:21.741,emote,thinking/LookUpThink k=0.60 conf=0
+13.139,2026-12-01T16:43:22.653,pause,user starts after 2.326s
+14.618,2026-12-01T16:43:24.131,user_utterance_duration,1.479s | I'm ready
+14.649,2026-12-01T16:43:24.162,user_speech,I'm ready
+14.651,2026-12-01T16:43:24.163,emote,greeting/Expecting k=0.60 conf=0
+14.652,2026-12-01T16:43:24.164,thinking_start,
+45.081,2026-12-01T16:43:54.594,thinking_end,
+45.084,2026-12-01T16:43:54.597,turn,"{""turn"": 1, ""heard"": ""I'm ready"", ""kind"": ""start"", ""conf_before"": 0, ""conf_after"": 0, ""fact_weight"": 0.0, ""stall"": 0, ""direction"": ""identifying topic"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 30.43}"
+46.584,2026-12-01T16:43:56.097,emote,low/GazeAway k=1.00 conf=0
+46.615,2026-12-01T16:43:56.127,furhat_speak_start,I am so ready!
+46.617,2026-12-01T16:43:56.131,pause,furhat starts after 31.999s
+47.709,2026-12-01T16:43:57.222,furhat_speak_end,I am so ready!
+47.711,2026-12-01T16:43:57.224,furhat_utterance_duration,1.093s | I am so ready!
+47.74,2026-12-01T16:43:57.253,furhat_speak_start,Let's get started.
+47.741,2026-12-01T16:43:57.254,pause,furhat starts after 0.031s
+48.879,2026-12-01T16:43:58.392,furhat_speak_end,Let's get started.
+48.88,2026-12-01T16:43:58.393,furhat_utterance_duration,1.139s | Let's get started.
+48.922,2026-12-01T16:43:58.435,furhat_speak_start,Are you an animal?
+48.924,2026-12-01T16:43:58.438,pause,furhat starts after 0.044s
+49.972,2026-12-01T16:43:59.484,furhat_speak_end,Are you an animal?
+49.974,2026-12-01T16:43:59.487,furhat_utterance_duration,1.050s | Are you an animal?
+49.975,2026-12-01T16:43:59.488,listen_start,
+50.985,2026-12-01T16:44:00.498,emote,thinking/SlowDoubt k=0.60 conf=0
+51.686,2026-12-01T16:44:01.199,pause,user starts after 1.713s
+53.016,2026-12-01T16:44:02.529,user_utterance_duration,1.329s | yes
+53.064,2026-12-01T16:44:02.577,user_speech,yes
+53.066,2026-12-01T16:44:02.579,emote,yes/HappyNod k=0.60 conf=0
+53.068,2026-12-01T16:44:02.581,thinking_start,
+67.972,2026-12-01T16:44:17.485,thinking_end,
+67.975,2026-12-01T16:44:17.488,turn,"{""turn"": 2, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 0, ""conf_after"": 30, ""fact_weight"": 0.0, ""stall"": 0, ""direction"": ""animal"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 14.9}"
+69.475,2026-12-01T16:44:18.988,emote,low/Worried k=0.25 conf=30
+69.527,2026-12-01T16:44:19.040,furhat_speak_start,Awesome!
+69.529,2026-12-01T16:44:19.042,pause,furhat starts after 16.513s
+70.12,2026-12-01T16:44:19.633,furhat_speak_end,Awesome!
+70.121,2026-12-01T16:44:19.635,furhat_utterance_duration,0.593s | Awesome!
+70.153,2026-12-01T16:44:19.665,furhat_speak_start,Does it live in the water?
+70.154,2026-12-01T16:44:19.668,pause,furhat starts after 0.033s
+71.486,2026-12-01T16:44:20.998,furhat_speak_end,Does it live in the water?
+71.487,2026-12-01T16:44:21.000,furhat_utterance_duration,1.333s | Does it live in the water?
+71.49,2026-12-01T16:44:21.002,listen_start,
+72.832,2026-12-01T16:44:22.345,emote,thinking/ChinDownHmm k=0.60 conf=30
+73.36,2026-12-01T16:44:22.874,pause,user starts after 1.873s
+74.767,2026-12-01T16:44:24.280,user_utterance_duration,1.406s | no
+74.807,2026-12-01T16:44:24.320,user_speech,no
+74.809,2026-12-01T16:44:24.323,emote,no/Hmm k=0.80 conf=30
+74.81,2026-12-01T16:44:24.324,thinking_start,
+88.297,2026-12-01T16:44:37.809,thinking_end,
+88.298,2026-12-01T16:44:37.812,turn,"{""turn"": 3, ""heard"": ""no"", ""kind"": ""no"", ""conf_before"": 30, ""conf_after"": 41, ""fact_weight"": 0.5, ""stall"": 1, ""direction"": ""animal"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 13.49}"
+89.798,2026-12-01T16:44:39.311,emote,mid/Thoughtful k=0.51 conf=41
+89.837,2026-12-01T16:44:39.350,furhat_speak_start,Got it!
+89.838,2026-12-01T16:44:39.352,pause,furhat starts after 15.072s
+90.346,2026-12-01T16:44:39.859,furhat_speak_end,Got it!
+90.348,2026-12-01T16:44:39.861,furhat_utterance_duration,0.509s | Got it!
+90.387,2026-12-01T16:44:39.900,furhat_speak_start,Does it have fur?
+90.388,2026-12-01T16:44:39.902,pause,furhat starts after 0.041s
+91.767,2026-12-01T16:44:41.279,furhat_speak_end,Does it have fur?
+91.769,2026-12-01T16:44:41.282,furhat_utterance_duration,1.381s | Does it have fur?
+91.771,2026-12-01T16:44:41.284,listen_start,
+93.074,2026-12-01T16:44:42.588,emote,thinking/LipPurseAway k=0.60 conf=41
+93.741,2026-12-01T16:44:43.255,pause,user starts after 1.972s
+95.108,2026-12-01T16:44:44.621,user_utterance_duration,1.366s | yes
+95.147,2026-12-01T16:44:44.660,user_speech,yes
+95.149,2026-12-01T16:44:44.662,emote,yes/BrightEyes k=0.76 conf=41
+95.151,2026-12-01T16:44:44.663,thinking_start,
+106.172,2026-12-01T16:44:55.685,thinking_end,
+106.176,2026-12-01T16:44:55.689,turn,"{""turn"": 4, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 41, ""conf_after"": 59, ""fact_weight"": 1.5, ""stall"": 0, ""direction"": ""animal"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 11.02}"
+107.674,2026-12-01T16:44:57.187,emote,mid/BrowRaise k=0.66 conf=59
+107.698,2026-12-01T16:44:57.211,furhat_speak_start,Yay!
+107.7,2026-12-01T16:44:57.213,pause,furhat starts after 12.592s
+108.236,2026-12-01T16:44:57.750,furhat_speak_end,Yay!
+108.237,2026-12-01T16:44:57.750,furhat_utterance_duration,0.537s | Yay!
+108.277,2026-12-01T16:44:57.791,furhat_speak_start,This is getting interesting.
+108.279,2026-12-01T16:44:57.793,pause,furhat starts after 0.042s
+109.716,2026-12-01T16:44:59.229,furhat_speak_end,This is getting interesting.
+109.718,2026-12-01T16:44:59.231,furhat_utterance_duration,1.438s | This is getting interesting.
+109.763,2026-12-01T16:44:59.275,furhat_speak_start,Is it a pet that people usually keep at home?
+109.764,2026-12-01T16:44:59.278,pause,furhat starts after 0.047s
+112.303,2026-12-01T16:45:01.816,furhat_speak_end,Is it a pet that people usually keep at home?
+112.305,2026-12-01T16:45:01.819,furhat_utterance_duration,2.541s | Is it a pet that people usually keep at home?
+112.307,2026-12-01T16:45:01.820,listen_start,
+113.642,2026-12-01T16:45:03.156,emote,thinking/ChinDownHmm k=0.60 conf=59
+113.852,2026-12-01T16:45:03.365,pause,user starts after 1.547s
+115.048,2026-12-01T16:45:04.562,user_utterance_duration,1.197s | yes
+115.101,2026-12-01T16:45:04.614,user_speech,yes
+115.102,2026-12-01T16:45:04.616,emote,yes/HappyNod k=0.84 conf=59
+115.104,2026-12-01T16:45:04.617,thinking_start,
+135.453,2026-12-01T16:45:24.965,thinking_end,
+135.458,2026-12-01T16:45:24.971,turn,"{""turn"": 5, ""heard"": ""yes"", ""kind"": ""yes"", ""conf_before"": 59, ""conf_after"": 71, ""fact_weight"": 2.5, ""stall"": 0, ""direction"": ""common home pet"", ""wrong_guesses"": 0, ""is_guess"": false, ""llm_s"": 20.35}"
+136.965,2026-12-01T16:45:26.478,emote,mid/BrowRaise k=0.77 conf=71
+137.007,2026-12-01T16:45:26.520,furhat_speak_start,I think I am getting closer!
+137.009,2026-12-01T16:45:26.522,pause,furhat starts after 21.960s
+138.672,2026-12-01T16:45:28.185,furhat_speak_end,I think I am getting closer!
+138.673,2026-12-01T16:45:28.187,furhat_utterance_duration,1.665s | I think I am getting closer!
+138.725,2026-12-01T16:45:28.239,furhat_speak_start,Is it a small animal that usually lives in a cage?
+138.728,2026-12-01T16:45:28.241,pause,furhat starts after 0.054s
+141.622,2026-12-01T16:45:31.135,furhat_speak_end,Is it a small animal that usually lives in a cage?
+141.625,2026-12-01T16:45:31.138,furhat_utterance_duration,2.897s | Is it a small animal that usually lives in a cage?
+141.628,2026-12-01T16:45:31.140,listen_start,
+143.089,2026-12-01T16:45:32.602,emote,thinking/SlowDoubt k=0.60 conf=71
+145.964,2026-12-01T16:45:35.478,pause,user starts after 4.339s
+147.451,2026-12-01T16:45:36.964,user_utterance_duration,1.487s | goodbye
+147.503,2026-12-01T16:45:37.016,user_speech,goodbye
+147.57,2026-12-01T16:45:37.083,furhat_speak_start,Goodbye!
+147.573,2026-12-01T16:45:37.085,pause,furhat starts after 0.122s
+148.184,2026-12-01T16:45:37.697,furhat_speak_end,Goodbye!
+148.188,2026-12-01T16:45:37.701,furhat_utterance_duration,0.615s | Goodbye!

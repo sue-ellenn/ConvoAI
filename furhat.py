@@ -16,6 +16,7 @@ import tkinter as tk
 from datetime import datetime
 from tkinter import messagebox, simpledialog
 from typing import Literal
+from pathlib import Path
 
 import ollama
 from pydantic import BaseModel, Field
@@ -706,6 +707,12 @@ class GameUI:
         self.log = []
         self.chat_ready = False
 
+        self.current_utterance_start = None
+        self.last_utterance_end = None
+
+        self.log = []
+        self.log_path = None
+
         # start screen: one big button
         self.root.geometry("500x300")
         self.start_frame = tk.Frame(self.root)
@@ -715,26 +722,75 @@ class GameUI:
 
     # ---- logging ----
     def log_event(self, kind, text=""):
-        if self.t0 is None:
+        if self.t0 is None or self.log_path is None:
             return
-        self.log.append({
+
+        entry = {
             "t_seconds": round(time.perf_counter() - self.t0, 3),
             "wall_time": datetime.now().isoformat(timespec="milliseconds"),
             "event": kind,
             "text": text,
-        })
+        }
 
-    def save_log(self, path="session_log.csv"):
-        if not self.log:
-            return
-        with open(path, "w", newline="", encoding="utf-8") as f:
-            w = csv.DictWriter(f, fieldnames=self.log[0].keys())
-            w.writeheader()
-            w.writerows(self.log)
+        self.log.append(entry)
+
+        with open(self.log_path, "a", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(
+                f,
+                fieldnames=["t_seconds", "wall_time", "event", "text"]
+            )
+            writer.writerow(entry)
+
+    def utterance_start(self, speaker):
+        now = time.perf_counter()
+
+        # Log the pause since the previous utterance
+        if hasattr(self, "last_utterance_end") and self.last_utterance_end is not None:
+            pause = now - self.last_utterance_end
+            self.log_event("pause", f"{speaker} starts after {pause:.3f}s")
+
+        self.current_utterance_start = now
+        self.current_speaker = speaker
+
+
+    def utterance_end(self, speaker, text=""):
+        now = time.perf_counter()
+
+        if self.current_utterance_start is not None:
+            duration = now - self.current_utterance_start
+            self.log_event(
+                f"{speaker}_utterance_duration",
+                f"{duration:.3f}s | {text}"
+            )
+
+        self.last_utterance_end = now
+        self.current_utterance_start = None
+
+    def start_new_log(self):
+        log_dir = Path(__file__).resolve().parent / "logs"
+        log_dir.mkdir(parents=True, exist_ok=True)
+
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")[:-3]
+        self.log_path = log_dir / f"session_log_{timestamp}.csv"
+
+        self.log = []
+
+        with open(self.log_path, "w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(
+                f,
+                fieldnames=["t_seconds", "wall_time", "event", "text"]
+            )
+            writer.writeheader()
+
+        print(f"Session log aangemaakt: {self.log_path}")
+
+    
+
 
     # ---- start screen -> chat screen ----
     def _on_start(self):
         self.t0 = time.perf_counter()
+        self.start_new_log()
         self.log_event("start")
         self.start_frame.destroy()
         self._build_chat()
@@ -1226,20 +1282,26 @@ async def set_led(color, label=""):
     _bg.add(t)
     t.add_done_callback(_bg.discard)
 
-
 async def speak(text):
     await set_led(LED_SPEAKING)
     shown = plain(text)
     ui.add_message("Furhat", shown)
+
     ui.log_event("furhat_speak_start", shown)
+    ui.utterance_start("furhat")
+
     await furhat.request_speak_text(text, wait=True)
+
     ui.log_event("furhat_speak_end", shown)
+    ui.utterance_end("furhat", shown)
 
 async def listen_once():
     await set_led(LED_LISTENING)
     ui.log_event("listen_start")
     await new_rest_pose()
+
     listen_task = asyncio.create_task(listening_loop())
+
     try:
         result = await furhat.send_event_and_wait(
             LISTEN_EVENT,
@@ -1248,9 +1310,18 @@ async def listen_once():
         )
     finally:
         listen_task.cancel()
+
     if isinstance(result, dict):
-        return result.get("text", "").strip()
+        heard = result.get("text", "").strip()
+        if heard:
+            ui.utterance_end("user", heard)
+        return heard
+
     return ""
+
+
+def on_hear_start(event):
+    ui.utterance_start("user")
 
 # ------------------------------------------------------------------ Logging
 def log_turn(turn, heard, kind, state, result, before, llm_s, round_no):
@@ -1287,6 +1358,8 @@ async def game():
     round_no = 1
     state = GameState()
     await furhat.connect()
+    furhat.add_handler(Events.response_hear_start, on_hear_start)
+
     await asyncio.gather(
         furhat.request_face_config(visibility=True, microexpressions=False),
         furhat.request_gesture_start("BigSmile", wait=False),
@@ -1304,6 +1377,7 @@ async def game():
         # </speak>
         # """
         state = reset_round() # Start with empty round
+        ui.log_event("trial_start", f"Trial {round_no}")
 
         greeting = """
                     Hi, I'm Lisa! Let's play a game of “Who am I”! 
@@ -1378,6 +1452,7 @@ async def game():
                 state = reset_round() # Reset game when Furhat is out of guesses and start over
                 turn = 0
                 round_no += 1 
+                ui.log_event("trial_start", f"Trial {round_no}")
                 continue
 
             await asyncio.sleep(1.5)
@@ -1395,6 +1470,7 @@ async def game():
                 state = reset_round()
                 turn = 0
                 round_no += 1 
+                ui.log_event("trial_start", f"Trial {round_no}")
                 await speak_stream("Great! Think of something new and tell me when you're ready.") 
                 # New game -> Great, pick something new!
 
@@ -1455,7 +1531,7 @@ async def main():
             ui.log_event("error", repr(e))
         stop_wait.cancel()
 
-    ui.save_log("session_log.csv")
+    # ui.save_log("session_log.csv")
     ui.running = False
     await asyncio.gather(ui_task, return_exceptions=True)
     try:
