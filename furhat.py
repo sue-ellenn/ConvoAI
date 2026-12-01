@@ -35,12 +35,18 @@ from pydantic import BaseModel, Field
 # print(r.status_code)
 # print([m["id"] for m in r.json()["data"]]) 
 
+# VERSION SELECTION:
+CONDITIONS = {
+    "X": {"emotes": True, "verbal": True},         # Expressive Furhat, verbal responses
+    "Y": {"emotes": False, "verbal": True},        # Non-expressive Furhat, verbal responses
+}
+COND = {"name": "-", **CONDITIONS["X"]}
 
 DATA_DIR = pathlib.Path.home() / "WhoAmI_data"
 DATA_DIR.mkdir(exist_ok=True)
-SESSION_ID = datetime.now().strftime("%Y%m%d_%H%M%S")
-SESSION_DIR = DATA_DIR / SESSION_ID
-SESSION_DIR.mkdir(parents=True, exist_ok=True)
+# SESSION_ID = datetime.now().strftime("%Y%m%d_%H%M%S")
+# SESSION_DIR = DATA_DIR / SESSION_ID
+# SESSION_DIR.mkdir(parents=True, exist_ok=True)
 CONFIG_PATH = DATA_DIR / "config.json"
 
 client = None
@@ -545,6 +551,24 @@ _emote_task = None
 _thinking_task = None
 
 # ---------- low-level: snap to a pose ----------
+async def reset_face():
+    """Return face, head and the tracking state to neutral."""
+    global face_raw, face_sent, rest_head
+    # stop any gesture still running from before
+    for t in (_emote_task, _thinking_task):
+        if t and not t.done():
+            t.cancel()
+    await asyncio.sleep(0)                      # let the cancellations take effect
+    try:
+        await furhat.request_face_reset()       # all facial parameters back to default
+        await furhat.request_face_headpose(yaw=0, pitch=0, roll=0, relative=False)   # absolute position
+    except Exception as e:
+        print("Face reset failed:", repr(e))
+    # the Python-side bookkeeping must match the real head again
+    head_sent.update({"yaw": 0, "pitch": 0, "roll": 0})
+    face_raw, face_sent = {}, {}
+    rest_head = {"yaw": 0, "pitch": 0, "roll": 0}
+
 async def head_move(yaw=0, pitch=0, roll=0):
     try:
         await furhat.request_face_headpose(yaw=yaw, pitch=pitch, roll=roll, relative=True)
@@ -590,6 +614,8 @@ async def wait_emote():
 async def new_rest_pose():
     """Idle: slight sideways head tilt of 1-3 degrees, never 0."""
     global rest_head
+    if not COND["emotes"]:
+            return
     rest_head = {"yaw": 0, "pitch": 0, "roll": random.choice([-3, -2, -1, 1, 2, 3])}
     busy = (_emote_task and not _emote_task.done()) or (_thinking_task and not _thinking_task.done())
     if not busy:
@@ -609,6 +635,9 @@ async def _play(steps, k):
 def play_emote(category, confidence=None, k=None):
     """Starts an emote in the background (does not block speech)."""
     global _emote_task
+
+    if not COND["emotes"]:
+        return
 
     if _thinking_task and not _thinking_task.done():     # a pensive loop must not run under a new emote
         _thinking_task.cancel()
@@ -678,6 +707,8 @@ async def thinking_loop():
 
 def start_thinking():
     global _thinking_task
+    if not COND["emotes"]:
+            return
     ui.log_event("thinking_start")
     _thinking_task = asyncio.create_task(thinking_loop())
 
@@ -714,12 +745,32 @@ class GameUI:
         self.log_path = None
 
         # start screen: one big button
-        self.root.geometry("500x300")
+        self.root.geometry("500x420")
         self.start_frame = tk.Frame(self.root)
         self.start_frame.pack(fill="both", expand=True)
-        tk.Button(self.start_frame, text="Start the chat", font=("Arial", 28, "bold"),
-                  command=self._on_start).pack(fill="both", expand=True, padx=20, pady=20)
 
+        tk.Label(self.start_frame, text="Participant ID", font=("Arial", 14)).pack(pady=(20, 0))
+        self.pid_var = tk.StringVar()
+        tk.Entry(self.start_frame, textvariable=self.pid_var, font=("Arial", 14),
+                justify="center").pack()
+
+        tk.Label(self.start_frame, text="Version", font=("Arial", 14)).pack(pady=(20, 0))
+        self.version_var = tk.StringVar(value="")            # nothing preselected
+        row = tk.Frame(self.start_frame); row.pack()
+        for v in ("X", "Y"):
+            tk.Radiobutton(row, text=f"Version {v}", value=v, variable=self.version_var,
+                        font=("Arial", 16)).pack(side="left", padx=15)
+
+        self.start_btn = tk.Button(self.start_frame, text="Start the chat", font=("Arial", 28, "bold"),
+                                state="disabled", command=self._on_start)
+        self.start_btn.pack(fill="both", expand=True, padx=20, pady=20)
+        self.pid_var.trace_add("write", self._check_ready)
+        self.version_var.trace_add("write", self._check_ready)
+
+    def _check_ready(self, *_):
+        ok = self.version_var.get() in CONDITIONS and self.pid_var.get().strip() != ""
+        self.start_btn.config(state="normal" if ok else "disabled")
+    
     # ---- logging ----
     def log_event(self, kind, text=""):
         if self.t0 is None or self.log_path is None:
@@ -766,32 +817,49 @@ class GameUI:
         self.last_utterance_end = now
         self.current_utterance_start = None
 
+    # def start_new_log(self):
+    #     log_dir = Path(__file__).resolve().parent / "logs"
+    #     log_dir.mkdir(parents=True, exist_ok=True)
+
+    #     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")[:-3]
+    #     self.log_path = log_dir / f"session_log_{timestamp}.csv"
+
+    #     self.log = []
+
+    #     with open(self.log_path, "w", newline="", encoding="utf-8") as f:
+    #         writer = csv.DictWriter(
+    #             f,
+    #             fieldnames=["t_seconds", "wall_time", "event", "text"]
+    #         )
+    #         writer.writeheader()
+
+    #     print(f"Session log aangemaakt: {self.log_path}")
     def start_new_log(self):
-        log_dir = Path(__file__).resolve().parent / "logs"
-        log_dir.mkdir(parents=True, exist_ok=True)
-
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")[:-3]
-        self.log_path = log_dir / f"session_log_{timestamp}.csv"
-
+        self.log_path = SESSION_DIR / "session_log.csv"
         self.log = []
-
         with open(self.log_path, "w", newline="", encoding="utf-8") as f:
-            writer = csv.DictWriter(
-                f,
-                fieldnames=["t_seconds", "wall_time", "event", "text"]
-            )
-            writer.writeheader()
-
-        print(f"Session log aangemaakt: {self.log_path}")
+            csv.DictWriter(f, fieldnames=["t_seconds", "wall_time", "event", "text"]).writeheader()
+        print(f"Session log: {self.log_path}")
 
     
 
 
     # ---- start screen -> chat screen ----
     def _on_start(self):
+        global SESSION_ID, SESSION_DIR, COND
+        pid = re.sub(r"[^A-Za-z0-9_-]", "", self.pid_var.get().strip()) or "unknown"
+        ver = self.version_var.get()
+        COND = {"name": ver, **CONDITIONS[ver]}
+
+        SESSION_ID = f"{datetime.now():%Y%m%d_%H%M%S}_P{pid}_{ver}"
+        SESSION_DIR = DATA_DIR / SESSION_ID
+        SESSION_DIR.mkdir(parents=True, exist_ok=True)
+
         self.t0 = time.perf_counter()
         self.start_new_log()
         self.log_event("start")
+        self.log_event("condition", f"version={ver} participant={pid} "
+                                    f"emotes={COND['emotes']} verbal={COND['verbal']}")
         self.start_frame.destroy()
         self._build_chat()
         self.start_event.set()
@@ -1127,7 +1195,7 @@ import copy
 def status_line(s):
     left = MAX_GUESSES - s.wrong_guesses
     thr = guess_threshold(s)
-    verbal_confidence = VERBAL_CONFIDENCE[confidence_tier(s.confidence)]
+    verbal_confidence = VERBAL_CONFIDENCE[confidence_tier(s.confidence)] if COND["verbal"] else ""
 
     if s.confidence >= thr:
         advice = "You may make ONE specific final guess if you have a concrete candidate."
@@ -1358,13 +1426,22 @@ async def game():
     round_no = 1
     state = GameState()
     await furhat.connect()
+    await reset_face()      # reset face to defaullt pose
     furhat.add_handler(Events.response_hear_start, on_hear_start)
 
-    await asyncio.gather(
-        furhat.request_face_config(visibility=True, microexpressions=False),
-        furhat.request_gesture_start("BigSmile", wait=False),
-        furhat.request_voice_config(name="Niamh-Neural")
-    )
+    # await asyncio.gather(
+    #     furhat.request_face_config(visibility=True, microexpressions=False),
+    #     furhat.request_gesture_start("BigSmile", wait=False),
+    #     furhat.request_voice_config(name="Niamh-Neural")
+    # )
+
+    setup = [
+    furhat.request_face_config(visibility=True, microexpressions=False),
+    furhat.request_voice_config(name="Niamh-Neural"),
+]
+    if COND["emotes"]:
+        setup.append(furhat.request_gesture_start("BigSmile", wait=False))
+    await asyncio.gather(*setup)
 
     await new_rest_pose()
     last_was_guess, prev_guesses = False, 0
@@ -1459,10 +1536,10 @@ async def game():
             await wait_emote()
             express_confidence(current_confidence)    # Add expression 
             # await speak(result.content)             # speak response
-            await speak_stream(result.content)
+            # await speak_stream(result.content)
             if state.won:
-                if "again" not in result.content.lower():
-                    await speak("Do you want to play another round?") # Ask for a new game
+                await speak("Yay, I got it!")
+                await speak("Do you want to play another round?") # Ask for a new game
                 if not await ask_replay():
                     await speak("Okay, thanks for playing! Goodbye!") # No new game -> Goodbye!
                     break
@@ -1473,13 +1550,16 @@ async def game():
                 ui.log_event("trial_start", f"Trial {round_no}")
                 await speak_stream("Great! Think of something new and tell me when you're ready.") 
                 # New game -> Great, pick something new!
+            else:
+                await speak_stream(result.content)             # speak response
 
     finally:
         await stop_thinking()
         await asyncio.sleep(0.1)       # let a request in flight finish before moving the head home
         try:
-            await head_home()
-            await furhat.request_face_reset()
+            # await head_home()
+            # await furhat.request_face_reset()
+            await reset_face()
             await furhat.request_listen_stop()
         except Exception:
             pass
